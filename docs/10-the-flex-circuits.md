@@ -11,6 +11,8 @@ hide:
 
 [PCB build shopping checklist →](09a-pcb-build-bom.md){ .md-button }
 
+[Compare every flex revision, including the later W65-R1 bands, in the PCB Explorer →](pcb-explorer/index.html#board=upper-flex)
+
 The checklist includes the two user-applied mounting adhesives, mating plugs and wires needed alongside these manufactured flexes.
 
 The main board in [Doc 9](09-understand-the-pcb.md) now consolidates six radial LED sockets into one locking interface. Everything its

@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PCB Explorer · Engineered Lighting</title>
+<meta name="description" content="Every circuit board in the Engineered Lighting fixture, drawn from its native CAD: the main controller, the downward-light carrier, the flex interconnects and the radial LED wrap, with revision and build status.">
+<link rel="icon" href="../assets/el-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site/site.css">
+<link rel="stylesheet" href="explorer.css">
+<!-- pcb-viewer.js does nothing on this page except share its pan/zoom core (window.elPcbKit). -->
+<script src="../js/pcb-viewer.js" defer></script>
+<script src="explorer.js" defer></script>
+</head>
+<body>
+<main class="pcbx" id="pcbx" data-manifest="../assets/pcb-explorer/manifest.json" data-state="nojs">
+
+  <header class="page-head">
+    <a href="../hardware/" class="back-link"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8H3M7.25 3.75 3 8l4.25 4.25" stroke="currentColor" stroke-width="1.5"></path></svg>Hardware</a>
+    <nav aria-label="Site" class="site-nav">
+      <a href="../vision/">Vision</a>
+      <a href="../hardware/">Hardware</a>
+      <a href="../software/">Software</a>
+    </nav>
+  </header>
+
+  <div class="pcbx-intro">
+    <h1>PCB Explorer</h1>
+    <p class="pcbx-lede">Every board in the fixture, drawn from its native CAD. Choose a board, then hover or tap a part to see what it is, what it does there, and where it connects.</p>
+    <p class="pcbx-meta label label--meta">Layout from the native board files · status from the latest build records · nothing here is a photograph or a measurement</p>
+  </div>
+
+  <div class="pcbx-app" hidden>
+    <nav class="pcbx-catalog" aria-label="Boards">
+      <div class="pcbx-catalog__list" data-pcbx="catalog"></div>
+    </nav>
+
+    <section class="pcbx-stage" aria-label="Board layout">
+      <div class="pcbx-bar" data-pcbx="bar">
+        <div class="pcbx-bar__title">
+          <span class="pcbx-bar__board" data-pcbx="board-title"></span>
+          <label class="pcbx-rev"><span class="vh">Revision</span><select data-pcbx="rev"></select></label>
+          <span class="pcbx-status" data-pcbx="status"></span>
+        </div>
+        <div class="pcbx-bar__tools">
+          <div class="pcbx-seg" role="group" aria-label="Side" data-pcbx="sides"></div>
+          <details class="pcbx-pop" data-pcbx="layers-pop">
+            <summary class="pcbx-btn">Layers</summary>
+            <div class="pcbx-pop__body" data-pcbx="layers"></div>
+          </details>
+          <details class="pcbx-pop" data-pcbx="show-pop">
+            <summary class="pcbx-btn">Show</summary>
+            <div class="pcbx-pop__body" data-pcbx="kinds"></div>
+          </details>
+          <span class="pcbx-bar__zoom">
+            <button type="button" class="pcbx-btn pcbx-btn--icon" data-pcbx="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <button type="button" class="pcbx-btn pcbx-btn--icon" data-pcbx="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button type="button" class="pcbx-btn" data-pcbx="fit" title="Fit the whole board (0)">Fit</button>
+          </span>
+        </div>
+        <div class="pcbx-groups" data-pcbx="groups" hidden></div>
+      </div>
+      <div class="pcbx-canvas-wrap">
+        <div class="pcbx-canvas" data-pcbx="canvas" tabindex="0" role="application" aria-roledescription="board view"
+             aria-label="Board view. Arrow keys pan, plus and minus zoom, 0 fits, F flips the board, Escape clears the pinned part."
+             aria-describedby="pcbx-hint"></div>
+        <div class="pcbx-tip" data-pcbx="tip" hidden></div>
+        <div class="pcbx-loading" data-pcbx="loading" hidden>Loading the board…</div>
+      </div>
+      <p class="pcbx-hint" id="pcbx-hint">Drag to pan · scroll or pinch to zoom · hover to preview · click or tap to pin · arrow keys pan · F flips · 0 fits</p>
+      <p class="vh" aria-live="polite" data-pcbx="live"></p>
+    </section>
+
+    <aside class="pcbx-inspector" aria-label="Inspector">
+      <div class="pcbx-detail" data-pcbx="detail" aria-live="polite"></div>
+      <div class="pcbx-parts">
+        <label class="pcbx-search">
+          <span class="label label--meta">Find a part or feature</span>
+          <input type="search" data-pcbx="search" autocomplete="off" spellcheck="false" placeholder="Reference, part, net or role">
+        </label>
+        <p class="pcbx-parts__count label label--meta" data-pcbx="count"></p>
+        <ul class="pcbx-parts__list" data-pcbx="list"></ul>
+      </div>
+    </aside>
+  </div>
+
+  <div class="pcbx-static" data-pcbx="static">
+    <p class="pcbx-static__note" data-pcbx="fallback-note">The interactive explorer needs JavaScript. Every board, revision and status is listed below, each with a still drawing from its native file.</p>
+<!-- pcbx:catalog:start (generated by tools/pcb/pcbx_build.py; do not edit by hand) -->
+<section class="pcbx-static-family" aria-labelledby="pcbx-s-controller">
+<h2 id="pcbx-s-controller">Controller</h2>
+<article class="pcbx-static-board">
+<h3>Main controller (C12)</h3>
+<p>The fixture's one integrated board: 24 V entry and protection, the ESP32-C6 radio, PWM drivers for seven tunable-white zones, three constant-current spotlight drivers and two CAN motor outputs.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=c12&amp;rev=light-v0.2">LIGHT v0.2 · grouped arm connectors and branding</a> <span class="pcbx-status" data-status="built">Built · bring-up</span> Assembled boards arrived in October 2026. One has been powered on the bench and runs flashed firmware. LED, CAN, loaded, thermal and Zigbee acceptance are not done yet. <a class="pcbx-static-preview" href="../assets/pcb-explorer/../pcb/light-v0.1/assembly/assembly-top.svg">Still view (SVG)</a></li>
+<li><a href="#board=c12&amp;rev=arm-connector-candidate">LIGHT v0.2 candidate · grouped arm connectors</a> <span class="pcbx-status" data-status="archive">Archive</span> Quote package only, 8 September 2026. Replaced the same day by the branded release, which changed only the back legend. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/c12/arm-connector-candidate/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=c12&amp;rev=central-led-candidate">LIGHT v0.2 candidate · central LED connector</a> <span class="pcbx-status" data-status="archive">Archive</span> Sent for quotation on 8 September 2026, never ordered, and withdrawn when the grouped-connector revision replaced it. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/c12/central-led-candidate/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=c12&amp;rev=light-v0.1">LIGHT v0.1 · enclosure revision</a> <span class="pcbx-status" data-status="archive">Archive</span> Uploaded for a quotation on 7 September 2026, never paid for, and withdrawn on 8 September. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/c12/light-v0.1/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=c12&amp;rev=rev-a-draft">Rev A · first draft</a> <span class="pcbx-status" data-status="archive">Archive</span> The first integrated layout, 6 September 2026. Never uploaded or quoted. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/c12/rev-a-draft/preview.svg">Still view (SVG)</a></li>
+</ul>
+<p class="pcbx-static-links"><a href="../09-understand-the-pcb/">Doc 9 · Understand the PCB</a> · <a href="../09a-pcb-build-bom/">Doc 9a · PCB build shopping list</a> · <a href="../hardware/">Hardware</a></p>
+</article>
+</section>
+<section class="pcbx-static-family" aria-labelledby="pcbx-s-downward">
+<h2 id="pcbx-s-downward">Downward light</h2>
+<article class="pcbx-static-board">
+<h3>Zone 7 pentagon carrier</h3>
+<p>A 139 mm ring that carries five LED tape sections face-down under the fixture as one zone, fed from the main board's J8.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=z7-pentagon&amp;rev=r1">EL-Z7-PENTAGON-R1</a> <span class="pcbx-status" data-status="delivered">Delivered bare</span> Bare boards were delivered by 1 December 2026: standard TG150 FR-4 with white solder mask on both faces, J1 pads bare. The J1 header is fitted separately; no fitting or installation is recorded yet. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/z7-pentagon/r1/preview.svg">Still view (SVG)</a></li>
+</ul>
+</article>
+</section>
+<section class="pcbx-static-family" aria-labelledby="pcbx-s-flex">
+<h2 id="pcbx-s-flex">Flex interconnects</h2>
+<article class="pcbx-static-board">
+<h3>Upper radial flex</h3>
+<p>A passive polyimide band that wraps the cylinder above the LED strips and feeds all six radial zones, four rails each, from the main board. Strip ends solder straight onto it.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=upper-flex&amp;rev=w65-r1">W65-R1 · wide-slot upper band</a> <span class="pcbx-status" data-status="fabricated">Fabricated · tried</span> Approved for fabrication in November 2026, five of each band. The made flexes were tried on the fixture and attaching the LED strips stayed difficult, which is what led to the populated radial wrap. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/upper-flex/w65-r1/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=upper-flex&amp;rev=v0.3">Upper v0.3 · 30-contact insertion tail</a> <span class="pcbx-status" data-status="ordered">Ordered</span> Ordered with the first assembled main boards in October 2026. No fitting or installation is recorded. Doc 10's &quot;not built&quot; describes 8 September. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/upper-flex/v0.3/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=upper-flex&amp;rev=v0.2">Upper v0.2 · six wired input tabs</a> <span class="pcbx-status" data-status="archive">Archive</span> Sent for quotation on 8 September 2026 and replaced by v0.3 the same week. Never ordered. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/upper-flex/v0.2/preview.svg">Still view (SVG)</a></li>
+</ul>
+<p class="pcbx-static-links"><a href="../10-the-flex-circuits/">Doc 10 · The flex circuits</a></p>
+</article>
+<article class="pcbx-static-board">
+<h3>Lower radial flex</h3>
+<p>The band below the strips. It has no tail: it bridges pairs of strip ends so each zone's four rails form a ladder with the upper band.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=lower-flex&amp;rev=w65-r1">W65-R1 · wide-slot lower band</a> <span class="pcbx-status" data-status="fabricated">Fabricated · tried</span> Made with the W65-R1 upper band in November 2026 and tried on the fixture. Strip attachment stayed difficult, which led to the populated wrap. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/lower-flex/w65-r1/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=lower-flex&amp;rev=v0.2">Lower v0.2 · strip-end bridges</a> <span class="pcbx-status" data-status="ordered">Ordered</span> Ordered with the first assembled main boards in October 2026. No fitting or installation is recorded. Doc 10's &quot;not built&quot; describes 8 September. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/lower-flex/v0.2/preview.svg">Still view (SVG)</a></li>
+</ul>
+<p class="pcbx-static-links"><a href="../10-the-flex-circuits/">Doc 10 · The flex circuits</a></p>
+</article>
+<article class="pcbx-static-board">
+<h3>Gimbal arm ribbon</h3>
+<p>A one-layer static ribbon that carries motor power, the CAN pair and three spotlight pairs along the gimbal arm. It never flexes in service; ordinary wires cross the moving joints.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=gimbal-flex&amp;rev=v0.2">Gimbal static v0.2 · arm ribbon</a> <span class="pcbx-status" data-status="ordered">Ordered</span> The revision that was ordered, with the first assembled main boards in October 2026: one copper layer on a 0.10 mm base with seven back stiffeners. No fitting or installation is recorded. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/gimbal-flex/v0.2/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=gimbal-flex&amp;rev=v0.1">Gimbal static v0.1 · editable draft</a> <span class="pcbx-status" data-status="archive">Archive</span> An editable design draft. Never released for fabrication or sent for quotation. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/gimbal-flex/v0.1/preview.svg">Still view (SVG)</a></li>
+</ul>
+<p class="pcbx-static-links"><a href="../10-the-flex-circuits/">Doc 10 · The flex circuits</a></p>
+</article>
+</section>
+<section class="pcbx-static-family" aria-labelledby="pcbx-s-wrap">
+<h2 id="pcbx-s-wrap">Radial LED wrap</h2>
+<article class="pcbx-static-board">
+<h3>Six-zone radial LED wrap</h3>
+<p>A populated four-layer flex that wraps once around the 101.6 mm cylinder: 1,728 emitters in six zones, three white channels per zone, every string with its own ballast resistor. It plugs straight into the main board's J2.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=radial-wrap&amp;rev=r2">R2 · staggered columns, 1,728 emitters</a> <span class="pcbx-status" data-status="design">Design · quote stage</span> Quote and design-for-manufacture review only. Nothing has been ordered or built, and no optical result has been measured. The frozen files list 1800, 2700 and 3500 K; the later procurement direction makes the third channel 3000 K, pending a corrected production BOM and qualification. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/radial-wrap/r2/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=radial-wrap&amp;rev=r1">R1 · aligned columns, 1,728 emitters</a> <span class="pcbx-status" data-status="design">Design · quote stage</span> Quote and design-for-manufacture review only, superseded by R2. Nothing has been ordered or built. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/radial-wrap/r1/preview.svg">Still view (SVG)</a></li>
+</ul>
+</article>
+</section>
+<!-- pcbx:catalog:end -->
+  </div>
+
+  <footer class="site-foot">
+    <span>Engineered lighting · PCB explorer</span>
+    <span>Layout, pads and nets from the native KiCad files · not an as-built photo</span>
+  </footer>
+</main>
+</body>
+</html>
