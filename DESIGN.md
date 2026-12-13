@@ -197,6 +197,15 @@ with the den's colours, from `docs/stylesheets/component-library-demos.css`. Gei
 self-hosted in `docs/assets/component-library/fonts/`; only the demos and the tokens
 page's type specimens use it, so no other page downloads it. The frame, its caption and the page around stay this site's.
 
+## 6c · CAD imagery in the PCB Explorer
+
+Orthographic board renders made from the pinned CAD may appear as board content.
+Use transparent backgrounds on the true-black stage, with captions in site type.
+Keep the CAD drawing available and use CAD coordinates for placement, hotspots and
+connectivity. Label the image “Rendered from CAD · not a photograph” and disclose
+any assumed finishes or proxy parts. Keep shadows off the stage and omit glow.
+(Owner-approved 2026-12-13.)
+
 ## 7 · Verified constraints & flagged conflicts
 
 **Verified:** 21 token pairs contrast-checked programmatically — every text/interactive
