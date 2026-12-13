@@ -681,3 +681,36 @@ architecture page (it would need the same place-name pass); whether the films ar
 the v3 renders; whether the rebuilt den scan is fine to publish; first-load size on a
 phone (~42 MB desktop cloud + 11.5 MB den). Push, PR and deploy wait for the owner's
 word.
+
+## 2026-12-13 — The component library section
+
+**What landed (branch `claude/component-library-2026-12-12`, from `main` at d685d20).**
+`/component-library/` documents the den app's components as a notebook section:
+29 pages in seven groups (Foundations; Controls; Feedback and navigation; Scan and
+graph; Fixture controls; Tray and details; Composed), a token reference (234 tokens
+as `--den-*` custom properties) and a change log. Every page prints its version,
+"Library 2026.12.12 · revision 7", and keeps the same anchors (`#anatomy` to
+`#changes`), so links to a board stay stable. Nine examples are interactive; every
+write is mocked and each has a no-JavaScript sentence. Sources in the repo: the
+Markdown pages, `captures.json` and `tools/component-library/` (see its README).
+DESIGN.md §6b records how the section keeps the notebook's identity.
+
+**Privacy.** Every room picture is a generated room with the den's layout, every
+person the synthetic stand-in and the camera picture a drawn low-poly still; no scan,
+photo or capture of the real room ships. The 116 images were checked by eye and by
+text recognition and carry no metadata. `tests/e2e/test_component_library.py` guards
+the generic rules (local paths and hosts, Home Assistant ids, claude.ai links,
+prototype references); the owner and place-name rules live outside the repo and run
+locally through `CL_PRIVATE_RULES` (a repository secret would let CI run them too).
+Geist is self-hosted; the section adds no outside request.
+
+**Alongside.** A separate session built `/pcb-explorer/` on its own branch from the
+same base. Shell files (mkdocs.yml, docs/.pages, DESIGN.md, README.md, site.css,
+workflows, requirements) are owned by this section's session; the explorer adds only
+a "PCB Explorer" entry under "Understand the boards" and one link on `/hardware/`.
+The two branches merge without conflicts and build together.
+
+**Next.** The library is moving to revision 8 for the EL-1 custom fixture (its look
+in the scan and its ray, Sweep and Spot controls); the EL-1 pages get new pictures
+from the generated room then. The owner's open app and library decisions are tracked
+outside this repo.

@@ -2,6 +2,9 @@ nav:
   - notebook.md
   - bom-checklist.md
   - 00b-ai-native-workflow.md
+  # The component library is reference, not part of the build sequence, so it sits
+  # with the unnumbered pages above the chapters. Its own .pages orders the section.
+  - component-library
   - Understand the choices:
       - 01-how-we-got-here.md
       - 02-choosing-the-motors.md

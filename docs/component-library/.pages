@@ -1,0 +1,40 @@
+title: Component library
+# Slugs are flat and never nest by group, so regrouping a component never
+# breaks its link. The groups below are nav sections only.
+nav:
+  - index.md
+  - Foundations:
+      - foundations.md
+  - Controls:
+      - button.md
+      - segmented.md
+      - switch.md
+      - slider.md
+      - choices.md
+      - text-field.md
+  - Feedback and navigation:
+      - status.md
+      - notices.md
+      - navigation.md
+  - Scan and graph:
+      - scan-label.md
+      - scan-aim.md
+      - scan-sensing.md
+      - scan-camera.md
+      - graph.md
+  - Fixture controls:
+      - scan-fixture.md
+      - el1-fixture.md
+      - hue-scan-fixture.md
+  - Tray and details:
+      - tray.md
+      - view-menu.md
+      - rows.md
+      - fixture-row.md
+      - detail.md
+      - device-blocks.md
+      - chat.md
+  - Composed:
+      - composed.md
+  - tokens.md
+  - changelog.md

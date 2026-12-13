@@ -180,6 +180,23 @@ front pages link into chapters, and Material's logo links back to `/`. Their
 JavaScript lives in `docs/assets/site/js/`, separate from the notebook's
 `docs/js/`, which Hardware reuses for the Doc 9 board viewer.
 
+## 6b · The component library
+
+`/component-library/` is a notebook section, so it keeps this identity: black ground,
+warm ink, amber links, mono chrome labels, no shadows. Its stylesheet,
+`docs/stylesheets/component-library.css`, is scoped: every rule hangs on a `.cl-*`
+class only those pages use. The den app's own colours appear only as specimens
+(token swatches, type samples) through the `--den-*` properties of the generated
+`tokens.css`, never as this site's chrome. Board captures are framed as dark sheets,
+not the white wiring sheets of §1; demo mounts reserve their height so a demo never
+moves the page.
+
+The demos inside those mounts are the one place the den's own look is drawn whole:
+`docs/js/component-library.js` (scoped to pages with a `.cl-demo`) draws each in Geist
+with the den's colours, from `docs/stylesheets/component-library-demos.css`. Geist is
+self-hosted in `docs/assets/component-library/fonts/`; only the demos and the tokens
+page's type specimens use it, so no other page downloads it. The frame, its caption and the page around stay this site's.
+
 ## 7 · Verified constraints & flagged conflicts
 
 **Verified:** 21 token pairs contrast-checked programmatically — every text/interactive

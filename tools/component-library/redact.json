@@ -1,0 +1,169 @@
+{
+  "about": "What a capture must mask or replace before it is taken from its board. Every capture is public: it shows an authored room and an authored stand-in person, never the real den.",
+  "kinds": {
+    "scan": "Draw the authored room in place of any scan of a real room.",
+    "person": "Draw the authored stand-in body in an authored pose in place of any measured person.",
+    "camera picture": "Show an authored still in place of any camera picture.",
+    "entity ids": "Mask every Home Assistant entity or device id the frame prints, such as an Entity row or a copyable id."
+  },
+  "captures": {
+    "navigation/top-band": [
+      "scan"
+    ],
+    "navigation/phone": [
+      "scan"
+    ],
+    "scan-label/live": [
+      "scan",
+      "person"
+    ],
+    "scan-label/anatomy": [
+      "scan"
+    ],
+    "scan-label/tones": [
+      "scan"
+    ],
+    "scan-label/states": [
+      "scan"
+    ],
+    "scan-label/phone": [
+      "scan"
+    ],
+    "scan-aim/shared-model": [
+      "scan"
+    ],
+    "scan-aim/aim-gesture": [
+      "scan"
+    ],
+    "scan-aim/spot-beam": [
+      "scan"
+    ],
+    "scan-aim/zone-painter": [
+      "scan"
+    ],
+    "scan-sensing/live": [
+      "scan",
+      "person"
+    ],
+    "scan-sensing/sensor-marks": [
+      "scan"
+    ],
+    "scan-sensing/pulse-sequence": [
+      "scan",
+      "person"
+    ],
+    "scan-sensing/person": [
+      "person"
+    ],
+    "scan-sensing/phone": [
+      "scan"
+    ],
+    "scan-camera/room-surface": [
+      "scan"
+    ],
+    "scan-camera/lens-preview": [
+      "scan"
+    ],
+    "scan-camera/camera-view": [
+      "scan",
+      "camera picture"
+    ],
+    "scan-camera/status-line": [
+      "camera picture"
+    ],
+    "graph/rail": [
+      "scan"
+    ],
+    "graph/connectors": [
+      "scan",
+      "person"
+    ],
+    "graph/phone-strip": [
+      "scan"
+    ],
+    "scan-fixture/ring-at-rest": [
+      "scan"
+    ],
+    "scan-fixture/level-drag": [
+      "scan"
+    ],
+    "scan-fixture/light": [
+      "scan"
+    ],
+    "el1-fixture/housing": [
+      "scan"
+    ],
+    "el1-fixture/ring-and-spot": [
+      "scan"
+    ],
+    "hue-scan-fixture/desktop-editor": [
+      "scan"
+    ],
+    "hue-scan-fixture/phone-editor": [
+      "scan"
+    ],
+    "tray/tray": [
+      "scan"
+    ],
+    "tray/sheet": [
+      "scan"
+    ],
+    "tray/app-shell": [
+      "scan"
+    ],
+    "view-menu/corners": [
+      "scan"
+    ],
+    "view-menu/view-menu": [
+      "scan"
+    ],
+    "view-menu/gestures-keys": [
+      "scan"
+    ],
+    "view-menu/phone": [
+      "scan"
+    ],
+    "detail/station": [
+      "entity ids"
+    ],
+    "detail/fixture": [
+      "entity ids"
+    ],
+    "detail/pages": [
+      "entity ids"
+    ],
+    "detail/picture": [
+      "camera picture",
+      "entity ids"
+    ],
+    "device-blocks/device": [
+      "entity ids"
+    ],
+    "device-blocks/setup": [
+      "entity ids"
+    ],
+    "device-blocks/aim": [
+      "entity ids"
+    ],
+    "composed/arrive": [
+      "scan",
+      "person",
+      "camera picture"
+    ],
+    "composed/controls-open": [
+      "scan",
+      "person",
+      "camera picture"
+    ],
+    "composed/phone-sheet": [
+      "scan",
+      "person",
+      "camera picture"
+    ],
+    "composed/phone": [
+      "scan",
+      "person",
+      "camera picture"
+    ]
+  }
+}

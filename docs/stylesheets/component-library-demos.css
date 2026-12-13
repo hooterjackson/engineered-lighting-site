@@ -1,0 +1,1101 @@
+/* ==========================================================================
+   COMPONENT LIBRARY DEMOS — docs/stylesheets/component-library-demos.css
+
+   The working examples that docs/js/component-library.js mounts in the
+   .cl-demo frames of docs/component-library/. Inside a frame the demo is drawn
+   in the den app's own look: Geist, its greys and roles, its radii, through
+   the --den-* properties of tokens.css. The frame itself, its caption and
+   everything around it stay in this site's look (component-library.css).
+
+   Every rule hangs on .dl-* classes, which only the demo script creates, so
+   nothing here reaches another page. Phone sizes follow the app's own
+   breakpoint (layout.breakpoint.phone, 760 px): 44 px controls below it.
+   ========================================================================== */
+
+/* Geist and Geist Mono, self-hosted (SIL Open Font License 1.1; the licence
+   is fonts/OFL.txt beside the files). A browser fetches a face only when text
+   uses it, and only the demos do, so other pages never download them. */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/component-library/fonts/geist-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/component-library/fonts/geist-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/component-library/fonts/geist-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Geist Mono";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("../assets/component-library/fonts/geist-mono-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* --------------------------------------------------------------------------
+   §1 · THE STAGE — a slice of the den's panel inside the site's frame
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-stage {
+  --dl-spring: var(--den-motion-spring-control-easing, cubic-bezier(.2, .8, .2, 1));
+  --dl-confirm: var(--den-motion-spring-confirm-easing, cubic-bezier(.2, .8, .2, 1));
+  --dl-quick: var(--den-motion-fade-quick-duration, 120ms);
+  --dl-base: var(--den-motion-fade-base-duration, 200ms);
+  --dl-control: var(--den-motion-spring-control-duration, 279ms);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding: 16px;
+  box-sizing: border-box;
+  background: var(--den-color-surface-panel);
+  border: 1px solid var(--den-color-line-default);
+  border-radius: var(--den-radius-container);
+  color: var(--den-color-text-default);
+  font: var(--den-type-body-font);
+  letter-spacing: -0.005em;
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+/* Resets at the lowest weight (:where), so every component rule below wins. */
+.md-typeset .cl-demo .dl-stage :where(*) { box-sizing: border-box; }
+.md-typeset .cl-demo .dl-stage :where(button, input, textarea) {
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  margin: 0;
+}
+.md-typeset .cl-demo .dl-stage :where(button) { -webkit-appearance: none; appearance: none; }
+.md-typeset .cl-demo .dl-stage :where(:focus) { outline: none; }
+
+/* Visually hidden: the polite and assertive regions, hidden labels. */
+.md-typeset .cl-demo .dl-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The demo's own switches (Fail next send, Disabled...): Secondary toggles,
+   as the library's boards draw them in a Live row. */
+.md-typeset .cl-demo .dl-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.md-typeset .cl-demo .dl-tools__label {
+  font: var(--den-type-meta-font);
+  color: var(--den-color-text-muted);
+  margin-right: 4px;
+}
+.md-typeset .cl-demo .dl-meta {
+  font: var(--den-type-meta-font);
+  color: var(--den-color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   §2 · ICONS AND GLYPHS — one 16 grid, stroke 1.5, currentColor
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  max-width: none;   /* Material caps svg at its box; glyphs keep their size */
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  overflow: visible;
+}
+.md-typeset .cl-demo .dl-icon--12 { width: 12px; height: 12px; }
+.md-typeset .cl-demo .dl-busy { animation: dl-spin 800ms linear infinite; transform-origin: 50% 50%; }
+.md-typeset .cl-demo .dl-check-draw path {
+  stroke-dasharray: 16 18;
+  animation: dl-draw var(--den-motion-spring-confirm-duration, 368ms) var(--dl-confirm) both;
+}
+@keyframes dl-spin { to { transform: rotate(360deg); } }
+@keyframes dl-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+@keyframes dl-draw { from { stroke-dashoffset: 17; } to { stroke-dashoffset: 0; } }
+@keyframes dl-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dl-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* --------------------------------------------------------------------------
+   §3 · BUTTONS — Primary, Secondary, Red, Ghost, Link (button spec)
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--den-radius-control);
+  background-color: transparent;
+  color: var(--den-color-text-default);
+  font: 500 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--dl-quick) ease-out, border-color var(--dl-quick) ease-out,
+              color var(--dl-quick) ease-out, transform var(--dl-control) var(--dl-spring);
+}
+.md-typeset .cl-demo .dl-btn > * { grid-area: 1 / 1; }
+.md-typeset .cl-demo .dl-btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-btn__glyph {
+  display: inline-flex;
+  opacity: 0;
+  transition: opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-btn[data-glyph] .dl-btn__label { opacity: 0; }
+.md-typeset .cl-demo .dl-btn[data-glyph] .dl-btn__glyph { opacity: 1; }
+.md-typeset .cl-demo .dl-btn[aria-busy="true"] { cursor: progress; }
+.md-typeset .cl-demo .dl-btn--icon { width: 32px; padding: 0; }
+.md-typeset .cl-demo .dl-btn:focus-visible {
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--den-color-focus-gap);
+}
+/* A press shows on the first frame: the fill steps at 0 ms, the scale springs. */
+.md-typeset .cl-demo .dl-btn:not(:disabled):not([aria-busy="true"]):active {
+  transform: scale(0.97);
+  transition: background-color 0ms, border-color 0ms, color 0ms, transform var(--dl-control) var(--dl-spring);
+}
+
+/* Primary */
+.md-typeset .cl-demo .dl-btn--primary {
+  background-color: var(--den-color-text-strong);
+  border-color: var(--den-color-text-strong);
+  color: #000000;
+}
+.md-typeset .cl-demo .dl-btn--primary:not(:disabled):not([aria-busy="true"]):active {
+  background-color: var(--den-color-text-muted);
+  border-color: var(--den-color-text-muted);
+}
+.md-typeset .cl-demo .dl-btn--primary:disabled,
+.md-typeset .cl-demo .dl-btn--primary[aria-disabled="true"] {
+  background-color: var(--den-color-fill-track);
+  border-color: var(--den-color-line-strong);
+  color: var(--den-color-text-disabled);
+  cursor: default;
+}
+/* Secondary */
+.md-typeset .cl-demo .dl-btn--secondary { border-color: var(--den-color-line-default); }
+.md-typeset .cl-demo .dl-btn--secondary:not(:disabled):not([aria-busy="true"]):active { background-color: var(--den-color-fill-active); }
+.md-typeset .cl-demo .dl-btn--secondary[aria-pressed="true"] {
+  background-color: var(--den-color-fill-active);
+  border-color: var(--den-color-line-selected);
+  color: var(--den-color-text-strong);
+}
+.md-typeset .cl-demo .dl-btn--secondary[aria-pressed="true"]:not(:disabled):active { background-color: var(--den-color-fill-active-pressed); }
+.md-typeset .cl-demo .dl-btn--secondary:disabled { border-color: var(--den-color-line-subtle); color: var(--den-color-text-disabled); cursor: default; }
+/* Red: the fix beside a fault */
+.md-typeset .cl-demo .dl-btn--red { border-color: var(--den-color-role-wrong-7); color: var(--den-color-role-wrong); }
+.md-typeset .cl-demo .dl-btn--red:not(:disabled):not([aria-busy="true"]):active { background-color: var(--den-color-role-wrong-3); }
+.md-typeset .cl-demo .dl-btn--red:disabled { border-color: var(--den-color-line-subtle); color: var(--den-color-text-disabled); cursor: default; }
+.md-typeset .cl-demo .dl-btn--red[aria-busy="true"] { border-color: var(--den-color-line-default); color: var(--den-color-text-default); }
+/* Ghost */
+.md-typeset .cl-demo .dl-btn--ghost:not(:disabled):not([aria-busy="true"]):active { background-color: var(--den-color-fill-active); }
+.md-typeset .cl-demo .dl-btn--ghost[aria-pressed="true"] {
+  background-color: var(--den-color-fill-active);
+  border-color: var(--den-color-line-selected);
+  color: var(--den-color-text-strong);
+}
+.md-typeset .cl-demo .dl-btn--ghost:disabled { color: var(--den-color-text-disabled); cursor: default; }
+
+/* Hover only with a fine pointer; busy and disabled show none. */
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-btn--primary:not(:disabled):not([aria-busy="true"]):not([aria-disabled="true"]):hover {
+    background-color: var(--den-color-text-default);
+    border-color: var(--den-color-text-default);
+  }
+  .md-typeset .cl-demo .dl-btn--primary:not(:disabled):not([aria-busy="true"]):not([aria-disabled="true"]):hover:active {
+    background-color: var(--den-color-text-muted);
+    border-color: var(--den-color-text-muted);
+  }
+  .md-typeset .cl-demo :is(.dl-btn--secondary, .dl-btn--ghost):not(:disabled):not([aria-busy="true"]):not([aria-pressed="true"]):hover { background-color: var(--den-color-fill-hover); }
+  .md-typeset .cl-demo :is(.dl-btn--secondary, .dl-btn--ghost):not(:disabled):not([aria-busy="true"]):not([aria-pressed="true"]):hover:active { background-color: var(--den-color-fill-active); }
+  .md-typeset .cl-demo .dl-btn--secondary[aria-pressed="true"]:not(:disabled):hover { background-color: var(--den-color-fill-active-hover); }
+  .md-typeset .cl-demo .dl-btn--secondary[aria-pressed="true"]:not(:disabled):hover:active { background-color: var(--den-color-fill-active-pressed); }
+  .md-typeset .cl-demo .dl-btn--red:not(:disabled):not([aria-busy="true"]):hover { background-color: var(--den-color-role-wrong-2); }
+  .md-typeset .cl-demo .dl-btn--red:not(:disabled):not([aria-busy="true"]):hover:active { background-color: var(--den-color-role-wrong-3); }
+}
+
+/* Link: goes somewhere, changes nothing. A 12 px chevron 6 from the word. */
+.md-typeset .cl-demo .dl-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--den-color-text-default);
+  font: 500 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: 2px solid transparent;
+  transition: color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-link .dl-link__chev {
+  color: var(--den-color-text-muted);
+  transition: color var(--dl-quick) ease-out, transform var(--dl-control) var(--dl-spring);
+}
+.md-typeset .cl-demo .dl-link::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 24px;
+  margin-top: -12px;
+  border-radius: var(--den-radius-mark);
+  pointer-events: none;
+}
+.md-typeset .cl-demo .dl-link:active::after { background-color: var(--den-color-fill-active); }
+.md-typeset .cl-demo .dl-link:focus-visible::after { box-shadow: inset 0 0 0 2px var(--den-color-focus-ring); }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-link:hover { color: var(--den-color-text-strong); }
+  .md-typeset .cl-demo .dl-link:hover .dl-link__chev { color: var(--den-color-text-default); transform: translateX(2px); }
+}
+
+/* Inline actions in a line: Undo (Ghost) and Try again (Red), 12/16 · 500,
+   underlined at offset 3; a 24 px box that overhangs the 16 px line by 4. */
+.md-typeset .cl-demo .dl-inline {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  margin: -4px 0;
+  padding: 0 4px;
+  border: 0;
+  border-radius: var(--den-radius-mark);
+  background: transparent;
+  color: var(--den-color-text-default);
+  font: 500 12px/16px var(--den-type-family-sans);
+  letter-spacing: 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--den-color-line-boundary);
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: 2px solid transparent;
+}
+.md-typeset .cl-demo .dl-inline--red { color: var(--den-color-role-wrong); text-decoration-color: var(--den-color-role-wrong-7); }
+.md-typeset .cl-demo .dl-inline:active { background-color: var(--den-color-fill-active); }
+.md-typeset .cl-demo .dl-inline--red:active { background-color: var(--den-color-role-wrong-3); }
+.md-typeset .cl-demo .dl-inline:focus-visible { box-shadow: inset 0 0 0 2px var(--den-color-focus-ring); }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-inline:hover { text-decoration-color: currentColor; }
+}
+
+/* --------------------------------------------------------------------------
+   §4 · THE STATUS LINE — glyph slot, words, at most one action
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-line {
+  display: flex;
+  align-items: center;
+  height: 16px;
+  min-width: 0;
+  font: 400 12px/16px var(--den-type-family-sans);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.md-typeset .cl-demo .dl-line__in {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+  height: 16px;
+}
+.md-typeset .cl-demo .dl-line__slot { flex: none; display: inline-flex; width: 12px; height: 12px; }
+.md-typeset .cl-demo .dl-line__words { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.md-typeset .cl-demo .dl-tone-default { color: var(--den-color-text-default); }
+.md-typeset .cl-demo .dl-tone-you { color: var(--den-color-role-you); }
+.md-typeset .cl-demo .dl-tone-wrong { color: var(--den-color-role-wrong); }
+.md-typeset .cl-demo .dl-tone-muted { color: var(--den-color-text-muted); }
+.md-typeset .cl-demo .dl-tone-you .dl-inline,
+.md-typeset .cl-demo .dl-tone-default .dl-inline { color: var(--den-color-text-default); }
+.md-typeset .cl-demo .dl-in { animation: dl-fade-in var(--dl-base) ease-out both; }
+.md-typeset .cl-demo .dl-out { animation: dl-fade-out var(--dl-quick) ease-out both; pointer-events: none; }
+.md-typeset .cl-demo .dl-out .dl-inline { text-decoration-color: transparent; }
+.md-typeset .cl-demo .dl-glyph-in { animation: dl-fade-in var(--dl-quick) ease-out both; }
+
+/* --------------------------------------------------------------------------
+   §5 · SLIDER — a fat monochrome track, a 4 px grip, a tabular readout
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-slhead { display: grid; grid-template-rows: 18px 16px; row-gap: 4px; }
+.md-typeset .cl-demo .dl-name {
+  font: 560 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  color: var(--den-color-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.md-typeset .cl-demo .dl-name__id { color: var(--den-color-text-muted); font-weight: 400; margin-right: 8px; font-variant-numeric: tabular-nums; }
+.md-typeset .cl-demo .dl-slgroup { display: flex; flex-direction: column; gap: 12px; max-width: 348px; }
+.md-typeset .cl-demo .dl-slrows { display: flex; flex-direction: column; gap: 8px; }
+.md-typeset .cl-demo .dl-slrow {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 48px;
+  column-gap: 8px;
+  align-items: center;
+}
+.md-typeset .cl-demo .dl-sl__label {
+  font: 400 12px/16px var(--den-type-family-sans);
+  letter-spacing: 0;
+  color: var(--den-color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: default;
+}
+.md-typeset .cl-demo .dl-sl {
+  position: relative;
+  height: 32px;
+  border: 1px solid var(--den-color-line-subtle);
+  border-radius: var(--den-radius-control);
+  background-color: var(--den-color-fill-track);
+  touch-action: pan-y;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-sl.is-drag { background-color: var(--den-color-fill-active); transition: background-color 0ms; }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-sl:not(.is-drag):hover { background-color: var(--den-color-fill-hover); }
+}
+/* The ring is for keyboard focus: never a press, and back with a step key after a click. */
+.md-typeset .cl-demo .dl-sl:not(.is-ptr):has(.dl-sl__input:focus-visible),
+.md-typeset .cl-demo .dl-sl.is-kb:has(.dl-sl__input:focus) {
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--den-color-focus-gap);
+}
+.md-typeset .cl-demo .dl-sl__in { position: absolute; inset: 1px; pointer-events: none; }
+.md-typeset .cl-demo .dl-sl__fill,
+.md-typeset .cl-demo .dl-sl__band,
+.md-typeset .cl-demo .dl-sl__ghost { position: absolute; top: 0; bottom: 0; left: 0; }
+.md-typeset .cl-demo .dl-sl__fill {
+  border-radius: 6px;
+  background-color: var(--den-color-fill-active-pressed);
+  transition: width var(--dl-control) var(--dl-spring), border-radius var(--dl-quick) ease-out, opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-sl__band {
+  border-radius: 0 6px 6px 0;
+  background-color: #7c7c7c;   /* white 0.45 composited on the panel: solid, so it covers the ghost */
+  transition: left var(--dl-control) var(--dl-spring), width var(--dl-control) var(--dl-spring), opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-sl--warmth .dl-sl__band { border-radius: 6px; }
+.md-typeset .cl-demo .dl-sl__ghost {
+  border-radius: 0 6px 6px 0;
+  background-color: var(--den-color-fill-active);
+  transition: left var(--dl-control) var(--dl-spring), width var(--dl-control) var(--dl-spring), opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-sl__rail {
+  position: absolute;
+  top: 50%;
+  left: 6px;
+  right: 6px;
+  height: 4px;
+  margin-top: -2px;
+  border-radius: 2px;
+}
+.md-typeset .cl-demo .dl-sl__grip {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 16px;
+  margin-top: -8px;
+  border-radius: 2px;
+  background-color: var(--den-color-text-default);
+  transform-origin: 50% 50%;
+  transition: left var(--dl-control) var(--dl-spring), transform var(--dl-control) var(--dl-spring), background-color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-sl.is-drag .dl-sl__grip {
+  background-color: var(--den-color-text-strong);
+  transform: scaleY(1.25);
+  transition: left var(--dl-control) var(--dl-spring), transform var(--dl-control) var(--dl-spring), background-color 0ms;
+}
+/* Under the hand the grip and bars follow 1:1; only things the hand did not do spring. */
+.md-typeset .cl-demo .dl-sl.is-follow :is(.dl-sl__fill, .dl-sl__band, .dl-sl__ghost) { transition-property: opacity, border-radius; }
+.md-typeset .cl-demo .dl-sl.is-follow .dl-sl__grip { transition-property: transform, background-color; }
+.md-typeset .cl-demo .dl-sl__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.md-typeset .cl-demo .dl-sl__val {
+  display: flex;
+  justify-content: flex-end;
+  font: 400 12px/16px var(--den-type-family-sans);
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+  color: var(--den-color-text-default);
+  white-space: nowrap;
+  transition: color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-sl__val.is-yours { color: var(--den-color-text-strong); }
+.md-typeset .cl-demo .dl-reel {
+  display: inline-block;
+  height: 16px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 3px, #000 13px, transparent);
+  mask-image: linear-gradient(transparent, #000 3px, #000 13px, transparent);
+}
+.md-typeset .cl-demo .dl-reel__strip { display: flex; flex-direction: column; }
+.md-typeset .cl-demo .dl-reel__strip > span { display: block; height: 16px; text-align: center; }
+.md-typeset .cl-demo .dl-sl__val.is-roll .dl-reel__strip { transition: transform var(--dl-control) var(--dl-spring); }
+
+/* --------------------------------------------------------------------------
+   §6 · SWITCH — the knob asks, the track confirms
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-rows { display: flex; flex-direction: column; max-width: 348px; }
+.md-typeset .cl-demo .dl-swrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 62px;
+  padding: 12px 0;
+}
+.md-typeset .cl-demo .dl-swrow + .dl-swrow { border-top: 1px solid var(--den-color-line-subtle); }
+.md-typeset .cl-demo .dl-swrow__text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; justify-content: center; }
+.md-typeset .cl-demo .dl-swrow__line {
+  height: 0;
+  overflow: hidden;
+  transition: height var(--dl-control) var(--dl-spring);
+}
+.md-typeset .cl-demo .dl-swrow__line.is-open { height: 20px; }
+.md-typeset .cl-demo .dl-swrow__line .dl-line { margin-top: 4px; }
+.md-typeset .cl-demo .dl-switch {
+  position: relative;
+  flex: none;
+  width: 40px;
+  height: 32px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.md-typeset .cl-demo .dl-switch__track {
+  display: block;
+  width: 40px;
+  height: 24px;
+  border: 1px solid transparent;
+  border-radius: var(--den-radius-full);
+  background-color: var(--den-color-fill-active);
+  transition: background-color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-switch__knob {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin: 1px;
+  border-radius: var(--den-radius-full);
+  background-color: var(--den-color-text-muted);
+  color: var(--den-color-surface-panel);
+  transition: transform var(--dl-control) var(--dl-spring), width var(--dl-control) var(--dl-spring),
+              background-color var(--dl-quick) ease-out, color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-switch__glyph { display: inline-flex; opacity: 0; transition: opacity var(--dl-quick) ease-out; }
+.md-typeset .cl-demo .dl-switch[data-glyph] .dl-switch__glyph { opacity: 1; }
+.md-typeset .cl-demo .dl-switch[aria-checked="true"] .dl-switch__knob { transform: translateX(16px); }
+.md-typeset .cl-demo .dl-switch[data-confirmed="on"] .dl-switch__track { background-color: var(--den-color-text-default); }
+.md-typeset .cl-demo .dl-switch[data-confirmed="on"] .dl-switch__knob { background-color: var(--den-color-surface-panel); color: var(--den-color-text-default); }
+.md-typeset .cl-demo .dl-switch:not(:disabled):active .dl-switch__track { transition: background-color 0ms; background-color: var(--den-color-fill-active-pressed); }
+.md-typeset .cl-demo .dl-switch[data-confirmed="on"]:not(:disabled):active .dl-switch__track { background-color: var(--den-color-text-strong); }
+.md-typeset .cl-demo .dl-switch:not(:disabled):active .dl-switch__knob { width: 24px; }
+.md-typeset .cl-demo .dl-switch[aria-checked="true"]:not(:disabled):active .dl-switch__knob { transform: translateX(12px); }
+.md-typeset .cl-demo .dl-switch:focus-visible .dl-switch__track {
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--den-color-focus-gap);
+}
+/* Virtual: the track carries the role in ice; the knob stays neutral. */
+.md-typeset .cl-demo .dl-switch--virtual .dl-switch__track { background-color: var(--den-color-role-virtual-3); }
+.md-typeset .cl-demo .dl-switch--virtual[data-confirmed="on"] .dl-switch__track { background-color: var(--den-color-role-virtual); }
+.md-typeset .cl-demo .dl-switch--virtual:not(:disabled):active .dl-switch__track { background-color: var(--den-color-role-virtual-5); }
+.md-typeset .cl-demo .dl-switch--virtual[data-confirmed="on"]:not(:disabled):active .dl-switch__track { background-color: var(--den-color-role-virtual-10); }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-switch:not(:disabled):hover .dl-switch__track { background-color: var(--den-color-fill-active-hover); }
+  .md-typeset .cl-demo .dl-switch[data-confirmed="on"]:not(:disabled):hover .dl-switch__track { background-color: var(--den-color-text-strong); }
+  .md-typeset .cl-demo .dl-switch--virtual:not(:disabled):hover .dl-switch__track { background-color: var(--den-color-role-virtual-4); }
+  .md-typeset .cl-demo .dl-switch--virtual[data-confirmed="on"]:not(:disabled):hover .dl-switch__track { background-color: var(--den-color-role-virtual-10); }
+  .md-typeset .cl-demo .dl-switch:not(:disabled):hover:active .dl-switch__track { background-color: var(--den-color-fill-active-pressed); }
+  .md-typeset .cl-demo .dl-switch[data-confirmed="on"]:not(:disabled):hover:active .dl-switch__track { background-color: var(--den-color-text-strong); }
+  .md-typeset .cl-demo .dl-switch--virtual:not(:disabled):hover:active .dl-switch__track { background-color: var(--den-color-role-virtual-5); }
+}
+
+/* --------------------------------------------------------------------------
+   §7 · SEGMENTED — equal options, one pill that only slides
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-segwrap { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.md-typeset .cl-demo .dl-segwrap--fill { align-items: stretch; max-width: 348px; }
+.md-typeset .cl-demo .dl-seg {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(32px, 1fr);
+  column-gap: 2px;
+  min-width: max-content;
+  height: 32px;
+  padding: 1px;
+  border: 1px solid var(--den-color-line-subtle);
+  border-radius: var(--den-radius-control);
+  background-color: var(--den-color-fill-track);
+}
+.md-typeset .cl-demo .dl-seg--fill { display: grid; grid-auto-columns: minmax(0, 1fr); min-width: 0; width: 100%; }
+.md-typeset .cl-demo .dl-seg__opt {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  height: 28px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--den-radius-inner);
+  background-color: transparent;
+  color: var(--den-color-text-muted);
+  font: 500 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dl-quick) ease-out, color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-seg__opt::before { content: ""; position: absolute; top: -2px; bottom: -2px; left: -1px; right: -1px; }
+.md-typeset .cl-demo .dl-seg__opt:first-of-type::before { left: -2px; }
+.md-typeset .cl-demo .dl-seg__opt:last-of-type::before { right: -2px; }
+.md-typeset .cl-demo .dl-seg__opt:focus-visible { z-index: 2; outline: 2px solid var(--den-color-focus-ring); outline-offset: -2px; }
+.md-typeset .cl-demo .dl-seg__opt:not([aria-pressed="true"]):active {
+  background-color: var(--den-color-fill-active);
+  color: var(--den-color-text-default);
+  transition: background-color 0ms, color 0ms;
+}
+.md-typeset .cl-demo .dl-seg__opt[aria-pressed="true"] { color: var(--den-color-text-strong); cursor: default; transition: color var(--dl-quick) ease-out; }
+.md-typeset .cl-demo .dl-seg__label { display: block; overflow: hidden; text-overflow: ellipsis; }
+.md-typeset .cl-demo .dl-seg__pill {
+  position: absolute;
+  top: 1px;
+  z-index: 0;
+  height: 28px;
+  border: 1px solid var(--den-color-line-selected);
+  border-radius: var(--den-radius-inner);
+  background-color: var(--den-color-fill-active);
+  pointer-events: none;
+}
+.md-typeset .cl-demo .dl-seg__pill--ghost { opacity: 0; }
+.md-typeset .cl-demo .dl-seg--virtual .dl-seg__opt:not([aria-pressed="true"]):active { background-color: var(--den-color-role-virtual-3); color: var(--den-color-role-virtual); }
+.md-typeset .cl-demo .dl-seg--virtual .dl-seg__opt[aria-pressed="true"] { color: var(--den-color-role-virtual); }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-seg__opt:not([aria-pressed="true"]):hover { background-color: var(--den-color-fill-hover); color: var(--den-color-text-default); }
+  .md-typeset .cl-demo .dl-seg__opt:not([aria-pressed="true"]):hover:active { background-color: var(--den-color-fill-active); }
+  .md-typeset .cl-demo .dl-seg--virtual .dl-seg__opt:not([aria-pressed="true"]):hover { background-color: var(--den-color-role-virtual-2); color: var(--den-color-role-virtual); }
+  .md-typeset .cl-demo .dl-seg--virtual .dl-seg__opt:not([aria-pressed="true"]):hover:active { background-color: var(--den-color-role-virtual-3); }
+}
+
+/* --------------------------------------------------------------------------
+   §8 · CHOICES — chips that answer, checkbox rows that show or hide
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-choices { display: flex; flex-wrap: wrap; gap: 24px 32px; align-items: flex-start; }
+.md-typeset .cl-demo .dl-chipstrip { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.md-typeset .cl-demo .dl-chipstrip .dl-line__words.is-question { font-weight: 500; }
+.md-typeset .cl-demo .dl-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.md-typeset .cl-demo .dl-chip { padding: 0 12px; }
+.md-typeset .cl-demo .dl-chip .dl-chip__in { display: inline-flex; align-items: center; position: relative; transition: transform var(--dl-control) var(--dl-spring); }
+.md-typeset .cl-demo .dl-chip .dl-chip__glyph {
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  display: inline-flex;
+  margin: -6px 4px 0 0;
+  opacity: 0;
+  transition: opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-chip[data-glyph] .dl-chip__in { transform: translateX(8px); }
+.md-typeset .cl-demo .dl-chip[data-glyph] .dl-chip__glyph { opacity: 1; }
+.md-typeset .cl-demo .dl-menu {
+  display: flex;
+  flex-direction: column;
+  width: 252px;
+  max-width: 100%;
+  padding: 3px;
+  border: var(--den-color-surface-glass-edge);
+  border-radius: var(--den-radius-container);
+  background-color: var(--den-color-surface-glass);
+  -webkit-backdrop-filter: var(--den-color-surface-glass-blur);
+  backdrop-filter: var(--den-color-surface-glass-blur);
+}
+.md-typeset .cl-demo .dl-check {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  height: 32px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: var(--den-radius-control);
+  background-color: transparent;
+  color: var(--den-color-text-default);
+  font: 500 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-check__box {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--den-color-line-boundary);
+  border-radius: var(--den-radius-mark);
+  color: var(--den-color-surface-panel);
+  transition: background-color var(--dl-quick) ease-out, border-color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-check__box .dl-icon { opacity: 0; transition: opacity var(--dl-quick) ease-out; }
+.md-typeset .cl-demo .dl-check[aria-checked="true"] .dl-check__box { background-color: var(--den-color-text-default); border-color: var(--den-color-text-default); }
+.md-typeset .cl-demo .dl-check[aria-checked="true"] .dl-check__box .dl-icon { opacity: 1; }
+.md-typeset .cl-demo .dl-check:active { background-color: var(--den-color-fill-active); transition: background-color 0ms; }
+.md-typeset .cl-demo .dl-check:focus-visible {
+  background-color: var(--den-color-fill-hover);
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: -2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-check:hover { background-color: var(--den-color-fill-hover); }
+  .md-typeset .cl-demo .dl-check:hover:active { background-color: var(--den-color-fill-active); }
+  .md-typeset .cl-demo .dl-check[aria-checked="true"]:hover .dl-check__box { background-color: var(--den-color-text-strong); border-color: var(--den-color-text-strong); }
+}
+
+/* --------------------------------------------------------------------------
+   §9 · TEXT FIELD — the composer and its command list
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo .dl-chat { display: flex; flex-direction: column; gap: 12px; max-width: 348px; }
+/* The transcript is tall enough to hold the command list, which opens over it. */
+.md-typeset .cl-demo .dl-log {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 4px;
+  height: 176px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, #000 24px);
+  mask-image: linear-gradient(transparent, #000 24px);
+}
+.md-typeset .cl-demo .dl-msg {
+  max-width: 75%;
+  padding: 8px 12px;
+  border-radius: var(--den-radius-container);
+  background-color: var(--den-color-fill-hover);
+  color: var(--den-color-text-default);
+  font: 400 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.md-typeset .cl-demo .dl-msg.is-new { animation: dl-rise var(--dl-control) var(--dl-spring) both, dl-fade-in var(--dl-base) ease-out both; }
+@keyframes dl-rise { from { transform: translateY(46px); } to { transform: none; } }
+.md-typeset .cl-demo .dl-log__empty { align-self: stretch; font: var(--den-type-meta-font); color: var(--den-color-text-muted); }
+.md-typeset .cl-demo .dl-composer { position: relative; display: flex; flex-direction: column; gap: 8px; }
+.md-typeset .cl-demo .dl-box {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  padding: 3px;
+  border: 1px solid var(--den-color-line-boundary);
+  border-radius: var(--den-radius-container);
+  background-color: var(--den-color-fill-track);
+  background-clip: padding-box;
+  cursor: text;
+}
+.md-typeset .cl-demo .dl-box[data-kbd-focus] {
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--den-color-focus-gap);
+}
+.md-typeset .cl-demo .dl-box__text { position: relative; flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; }
+.md-typeset .cl-demo .dl-ta {
+  display: block;
+  width: 100%;
+  height: 32px;
+  min-height: 32px;
+  padding: 7px 0 7px 8px;
+  border: 0;
+  border-radius: var(--den-radius-control);
+  background: transparent;
+  color: var(--den-color-text-default);
+  caret-color: var(--den-color-caret);
+  font: 400 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  resize: none;
+  overflow: hidden;
+  transition: height var(--dl-control) var(--dl-spring), background-color var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-ta::placeholder { color: var(--den-color-text-muted); opacity: 1; }
+.md-typeset .cl-demo .dl-ta::selection { background: var(--den-color-fill-selection); color: var(--den-color-text-strong); }
+.md-typeset .cl-demo .dl-ta[readonly] { caret-color: transparent; }
+.md-typeset .cl-demo .dl-ta.is-scroll {
+  overflow-y: auto;
+  -webkit-mask-image: linear-gradient(transparent, #000 24px);
+  mask-image: linear-gradient(transparent, #000 24px);
+}
+.md-typeset .cl-demo .dl-ta-leaving {
+  position: absolute;
+  inset: 0 0 auto 0;
+  padding: 7px 0 7px 8px;
+  overflow: hidden;
+  color: var(--den-color-text-default);
+  font: 400 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  pointer-events: none;
+  animation: dl-fade-out var(--dl-quick) ease-out both;
+}
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-box:not(:focus-within) .dl-ta:hover { background-color: var(--den-color-fill-hover); }
+}
+/* The "/" keycap: 8 after the placeholder, while the composer is focused and empty, fine pointers only. */
+.md-typeset .cl-demo .dl-kcap {
+  position: absolute;
+  top: 6px;
+  left: 8px;
+  display: none;
+  align-items: center;
+  pointer-events: none;
+  white-space: pre;
+  font: 400 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+}
+.md-typeset .cl-demo .dl-kcap__ghost { visibility: hidden; margin-right: 8px; }
+.md-typeset .cl-demo .dl-kcap kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 4px;
+  border: 1px solid var(--den-color-line-strong);
+  border-radius: var(--den-radius-mark);
+  background: none;
+  box-shadow: none;
+  color: var(--den-color-text-muted);
+  font: 400 12px/16px var(--den-type-family-sans);
+  font-variant-numeric: tabular-nums;
+  vertical-align: top;
+}
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-box:has(.dl-ta:focus:placeholder-shown) .dl-kcap { display: flex; }
+}
+.md-typeset .cl-demo .dl-box .dl-btn--icon { flex: none; }
+/* The list sits over the transcript, exactly the box's width, 8 from its edge
+   (12 when the box wears the keyboard ring, which reaches 4 beyond it). */
+.md-typeset .cl-demo .dl-cmds {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: calc(100% + 9px);
+  cursor: default;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: minmax(80px, max-content) minmax(0, 1fr);
+  max-height: 198px;
+  overflow-y: auto;
+  padding: 3px;
+  border: 1px solid var(--den-color-line-default);
+  border-radius: var(--den-radius-container);
+  background-color: var(--den-color-surface-raised);
+  transform-origin: 50% 100%;
+  animation: dl-fade-in var(--dl-base) ease-out both, dl-grow var(--dl-control) var(--dl-spring) both;
+}
+@keyframes dl-grow { from { transform: scale(0.98); } to { transform: none; } }
+.md-typeset .cl-demo .dl-cmds.is-leaving { animation: dl-fade-out var(--dl-quick) ease-out both; pointer-events: none; }
+.md-typeset .cl-demo .dl-box[data-kbd-focus] .dl-cmds { bottom: calc(100% + 13px); }
+.md-typeset .cl-demo .dl-cmd {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  align-items: center;
+  column-gap: 8px;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: var(--den-radius-control);
+  cursor: pointer;
+}
+.md-typeset .cl-demo .dl-cmd__name { font: 500 13px/18px var(--den-type-family-sans); letter-spacing: -0.005em; color: var(--den-color-text-default); }
+.md-typeset .cl-demo .dl-cmd__desc { font: 400 12px/16px var(--den-type-family-sans); color: var(--den-color-text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.md-typeset .cl-demo .dl-cmd[aria-selected="true"] { background-color: var(--den-color-fill-active); border-color: var(--den-color-line-selected); }
+.md-typeset .cl-demo .dl-cmd--none { cursor: default; color: var(--den-color-text-muted); font: 400 12px/16px var(--den-type-family-sans); }
+@media (hover: hover) and (pointer: fine) {
+  .md-typeset .cl-demo .dl-cmd:not(.dl-cmd--none):not([aria-selected="true"]):hover { background-color: var(--den-color-fill-hover); }
+}
+
+/* --------------------------------------------------------------------------
+   §10 · SENSING — the sensor mark on an authored still, and the pulse player
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo[data-demo="markers"] .dl-stage,
+.md-typeset .cl-demo[data-demo="pulse"] .dl-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  background: var(--den-color-surface-page);
+}
+.md-typeset .cl-demo .dl-scene { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+.md-typeset .cl-demo .dl-scene__room { position: absolute; inset: 0; width: 100%; height: 100%; }
+.md-typeset .cl-demo .dl-scene__still { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.md-typeset .cl-demo .dl-scene__state {
+  position: absolute;
+  left: 12px;
+  bottom: 10px;
+  font: var(--den-type-meta-font);
+  color: var(--den-color-text-muted);
+  text-shadow: var(--den-color-black-outline), var(--den-color-black-halo);
+}
+.md-typeset .cl-demo .dl-mark {
+  position: absolute;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--den-radius-control);
+  background: transparent;
+  cursor: default;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: translate(-50%, -50%);
+}
+.md-typeset .cl-demo .dl-mark:focus-visible {
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--den-color-focus-gap);
+}
+.md-typeset .cl-demo .dl-mark svg { position: absolute; left: 50%; top: 50%; width: 60px; height: 70px; max-width: none; overflow: visible; pointer-events: none; }
+.md-typeset .cl-demo .dl-mark__under { fill: none; stroke: var(--den-color-black-understroke); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.md-typeset .cl-demo .dl-mark__line { fill: none; stroke: var(--den-color-text-muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.md-typeset .cl-demo .dl-mark :is(.dl-mark__under, .dl-mark__line) {
+  transition: stroke-dasharray var(--dl-quick) ease-out, stroke var(--dl-quick) ease-out, opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-mark.is-arming :is(.dl-mark__under, .dl-mark__line) { transition: stroke-dasharray var(--den-motion-hold-arm, 420ms) linear, stroke var(--dl-quick) ease-out; }
+/* A touch drawing in keeps the 0.60 outline; #ffffff only once the hold completes and the pulse plays. */
+.md-typeset .cl-demo .dl-mark:is([data-look="hover"], [data-look="pressed"]) .dl-mark__line { stroke: var(--den-color-scan-line-rest); }
+.md-typeset .cl-demo .dl-mark:is([data-look="focus"], [data-look="playing"]) .dl-mark__line { stroke: var(--den-color-scan-line-active); }
+.md-typeset .cl-demo .dl-mark__chev { opacity: 0; transition: opacity var(--dl-quick) ease-out; }
+.md-typeset .cl-demo .dl-mark__full { opacity: 0; transition: opacity var(--dl-quick) ease-out; }
+.md-typeset .cl-demo .dl-mark.is-arming .dl-mark__full { transition: opacity var(--den-motion-hold-arm, 420ms) linear; }
+.md-typeset .cl-demo .dl-mark:not([data-look="rest"]) .dl-mark__chev { opacity: 1; }
+/* The pulse, drawn plainly: a band of the sweep's blue, added as light. Its size and opacity come from the script. */
+.md-typeset .cl-demo .dl-sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.md-typeset .cl-demo .dl-sweep__wave {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, transparent calc(100% - 40px), var(--den-color-radar-sweep-wake) calc(100% - 8px), var(--den-color-radar-sweep-front) calc(100% - 1.5px), transparent 100%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.md-typeset .cl-demo .dl-tag {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -100%);
+  pointer-events: none;
+  white-space: nowrap;
+  text-shadow: var(--den-color-black-outline), var(--den-color-black-halo);
+  opacity: 0;
+  transition: opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-tag.is-shown { opacity: 1; }
+.md-typeset .cl-demo .dl-tag.is-below { transform: translate(-50%, 0); }
+.md-typeset .cl-demo .dl-tag.is-below .dl-tag__name { transform: none; }
+.md-typeset .cl-demo .dl-tag__name {
+  font: 560 13px/18px var(--den-type-family-sans);
+  letter-spacing: -0.005em;
+  color: var(--den-color-text-strong);
+  transition: transform var(--dl-control) var(--dl-spring);
+  transform: translateY(20px);
+}
+.md-typeset .cl-demo .dl-tag__two {
+  margin-top: 4px;
+  font: 400 12px/16px var(--den-type-family-sans);
+  color: var(--den-color-role-virtual);
+  opacity: 0;
+  transition: opacity var(--dl-quick) ease-out;
+}
+.md-typeset .cl-demo .dl-tag.has-two .dl-tag__name { transform: none; }
+.md-typeset .cl-demo .dl-tag.has-two .dl-tag__two { opacity: 1; }
+
+.md-typeset .cl-demo .dl-player {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--den-color-surface-page);
+  cursor: default;
+  touch-action: manipulation;
+}
+.md-typeset .cl-demo .dl-player:focus-visible {
+  outline: 2px solid var(--den-color-focus-ring);
+  outline-offset: -4px;
+}
+.md-typeset .cl-demo .dl-player img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 0ms;
+}
+.md-typeset .cl-demo .dl-player img.is-shown { opacity: 1; }
+.md-typeset .cl-demo .dl-player img.is-leaving { opacity: 0; transition: opacity var(--dl-base) ease-out; }
+.md-typeset .cl-demo .dl-player .dl-tag { left: 50%; top: auto; bottom: 12px; transform: translateX(-50%); }
+
+/* --------------------------------------------------------------------------
+   §11 · PHONE, TOUCH, REDUCED MOTION, FORCED COLOURS
+   -------------------------------------------------------------------------- */
+/* The app's phone: every control is 44 and is its own hit. */
+@media (max-width: 759px) {
+  .md-typeset .cl-demo .dl-stage { padding: 12px; }
+  .md-typeset .cl-demo .dl-btn { height: 44px; padding: 0 16px; }
+  .md-typeset .cl-demo .dl-btn--icon { width: 44px; min-width: 44px; padding: 0; }
+  .md-typeset .cl-demo .dl-chip { padding: 0 16px; }
+  .md-typeset .cl-demo .dl-link { height: 44px; min-width: 44px; }
+  .md-typeset .cl-demo .dl-inline { height: 44px; min-width: 44px; justify-content: center; margin: -14px 0; }
+  .md-typeset .cl-demo .dl-sl { height: 44px; }
+  .md-typeset .cl-demo .dl-sl__rail { left: 8px; right: 8px; }
+  .md-typeset .cl-demo .dl-sl__grip { height: 24px; margin-top: -12px; }
+  .md-typeset .cl-demo .dl-sl.is-drag .dl-sl__grip { transform: scaleY(1.1667); }
+  .md-typeset .cl-demo .dl-slrows { gap: 12px; }
+  .md-typeset .cl-demo .dl-slgroup { gap: 20px; }
+  .md-typeset .cl-demo .dl-swrow { height: 68px; }
+  .md-typeset .cl-demo .dl-switch::before { content: ""; position: absolute; inset: -6px -2px; }
+  .md-typeset .cl-demo .dl-seg { height: 44px; }
+  .md-typeset .cl-demo .dl-seg__opt { height: 40px; padding: 0 14px; }
+  .md-typeset .cl-demo .dl-seg__pill { height: 40px; }
+  .md-typeset .cl-demo .dl-seg { grid-auto-columns: minmax(44px, 1fr); }
+  .md-typeset .cl-demo .dl-seg--fill { grid-auto-columns: minmax(0, 1fr); }
+  .md-typeset .cl-demo .dl-check { height: 44px; padding: 0 12px; }
+  .md-typeset .cl-demo .dl-ta { height: 44px; min-height: 44px; padding: 13px 0 13px 12px; }
+  .md-typeset .cl-demo .dl-ta-leaving { padding: 13px 0 13px 12px; }
+  .md-typeset .cl-demo .dl-kcap { left: 12px; top: 12px; }
+  .md-typeset .cl-demo .dl-cmd { height: 44px; }
+  .md-typeset .cl-demo .dl-log { height: 148px; }
+  .md-typeset .cl-demo .dl-cmds { max-height: 171px; grid-template-columns: minmax(84px, max-content) minmax(0, 1fr); }
+  .md-typeset .cl-demo .dl-mark { min-width: 44px; min-height: 44px; }
+}
+/* Touch on a wide layout: the visuals stay, the hits reach 44. */
+@media (min-width: 760px) and (pointer: coarse) {
+  .md-typeset .cl-demo .dl-btn::before { content: ""; position: absolute; inset: -6px; }
+  .md-typeset .cl-demo .dl-inline::before { content: ""; position: absolute; inset: -10px -6px; }
+  .md-typeset .cl-demo .dl-sl::before { content: ""; position: absolute; inset: -7px -1px; }
+  .md-typeset .cl-demo .dl-slrows { gap: 12px; }
+  .md-typeset .cl-demo .dl-slgroup { gap: 20px; }
+  .md-typeset .cl-demo .dl-switch::before { content: ""; position: absolute; inset: -6px -2px; }
+  .md-typeset .cl-demo .dl-seg__opt::before { top: -8px; bottom: -8px; }
+  .md-typeset .cl-demo .dl-check::before { content: ""; position: absolute; inset: -6px 0; }
+  .md-typeset .cl-demo .dl-mark { min-width: 44px; min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .cl-demo .dl-busy { animation: dl-pulse 1s ease-in-out infinite alternate; }
+  .md-typeset .cl-demo .dl-check-draw path { stroke-dasharray: none; animation: dl-fade-in var(--dl-quick) ease-out both; }
+  .md-typeset .cl-demo .dl-btn,
+  .md-typeset .cl-demo .dl-btn:not(:disabled):not([aria-busy="true"]):active { transform: none; }
+  .md-typeset .cl-demo .dl-link .dl-link__chev { transition: color var(--dl-quick) ease-out; }
+  .md-typeset .cl-demo :is(.dl-sl__fill, .dl-sl__band, .dl-sl__ghost) { transition-property: opacity, border-radius; }
+  .md-typeset .cl-demo .dl-sl__grip,
+  .md-typeset .cl-demo .dl-sl.is-drag .dl-sl__grip { transition: background-color 0ms; }
+  .md-typeset .cl-demo .dl-sl__val.is-roll .dl-reel__strip { transition: none; }
+  .md-typeset .cl-demo .dl-switch__knob { transition: background-color var(--dl-quick) ease-out, color var(--dl-quick) ease-out; }
+  .md-typeset .cl-demo .dl-swrow__line { transition: none; }
+  .md-typeset .cl-demo .dl-chip .dl-chip__in { transition: none; }
+  .md-typeset .cl-demo .dl-ta { transition: background-color var(--dl-quick) ease-out; }
+  .md-typeset .cl-demo .dl-msg.is-new { animation: dl-fade-in var(--dl-base) ease-out both; }
+  .md-typeset .cl-demo .dl-cmds { animation: dl-fade-in var(--dl-base) ease-out both; }
+  .md-typeset .cl-demo .dl-mark :is(.dl-mark__under, .dl-mark__line) { transition: stroke var(--dl-quick) ease-out, opacity var(--dl-quick) ease-out; }
+  .md-typeset .cl-demo .dl-tag__name,
+  .md-typeset .cl-demo .dl-tag.has-two .dl-tag__name { transform: none; transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .md-typeset .cl-demo .dl-menu { background-color: var(--den-color-surface-panel); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (forced-colors: active) {
+  .md-typeset .cl-demo .dl-sl { border-color: CanvasText; }
+  .md-typeset .cl-demo .dl-sl__fill { background-color: CanvasText; }
+  .md-typeset .cl-demo .dl-sl__band { background-color: Highlight; }
+  .md-typeset .cl-demo .dl-sl__ghost { background-color: GrayText; }
+  .md-typeset .cl-demo .dl-sl__grip { background-color: Canvas; outline: 1px solid CanvasText; }
+  .md-typeset .cl-demo .dl-switch__track { border-color: CanvasText; }
+  .md-typeset .cl-demo .dl-seg__pill { border-color: Highlight; }
+}
+@media print {
+  .md-typeset .cl-demo .dl-stage { display: none; }
+}
