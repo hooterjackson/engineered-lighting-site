@@ -44,6 +44,10 @@ PINS = {
     ("lower-flex", "v0.2"): "21db9dba94c6b4fd992e7c361f79d360b84270ea8c3a89099156e5972f7d6379",
     ("gimbal-flex", "v0.2"): "7136c5c343da3194c0ada81330edd99336b3078152bb8f1ce47f5da158f2287d",
     ("gimbal-flex", "v0.1"): "b777b9eb492a1968bc6caa11f8d45c4e4808b16b5edb01ee9a8412cb2e2a0ee0",
+    ("pan-rotor", "r2"): "70c9c277320e309ec5f732deee589e9c700fb908d493ac3b809248105c52d2f6",
+    ("pan-rotor", "r1"): "bb4b8f78c38ced3db3398f41c165ef126d6c75f19081a6183e82f60eb9425138",
+    ("pan-stator", "r2"): "52bf10880fb6dea003bb65633717deeca5262e89321d40ab82b77aa7a75cd86a",
+    ("pan-stator", "r1"): "84443807450034c05f0bb22afd92cd3a7f143e57a624f2b72228f25d691dd02d",
     ("radial-wrap", "r2"): "177e6ea48b8770a651eace0d91e73572cb473c14b58bafff078b3a2ad7f118d1",
     ("radial-wrap", "r1"): "2e67f7c1870fdf5f076ca882f696650854b523d60bbfea32415707bfe052e8f5",
 }
@@ -52,9 +56,10 @@ STATUS = {
     ("z7-pentagon", "r1"): "delivered",
     ("upper-flex", "w65-r1"): "fabricated", ("lower-flex", "w65-r1"): "fabricated",
     ("upper-flex", "v0.3"): "ordered", ("lower-flex", "v0.2"): "ordered", ("gimbal-flex", "v0.2"): "ordered",
+    ("pan-rotor", "r2"): "design", ("pan-stator", "r2"): "design",
     ("radial-wrap", "r2"): "design", ("radial-wrap", "r1"): "design",
 }
-FAMILIES = ["Controller", "Downward light", "Flex interconnects", "Radial LED wrap"]
+FAMILIES = ["Controller", "Downward light", "Flex interconnects", "Pan joint", "Radial LED wrap"]
 
 # Landmarks: world mm -> the reference that must answer there.
 # IPC-D-356 units are 0.0001 in with Y up; these are converted to KiCad mm, Y down.
@@ -155,6 +160,40 @@ def test_every_pad_was_checked_against_kicads_own_export(manifest):
         assert cc["max_deviation_mm"] <= 0.003, key
 
 
+def test_pan_cam_crosscheck_and_catalog(manifest):
+    revs = {(b["id"], r["id"]): r for _, b, r in revisions(manifest)}
+    rotor = revs[("pan-rotor", "r2")]
+    stator = revs[("pan-stator", "r2")]
+    for release, pads, holes, files in [(rotor, 12, 12, 12), (stator, 42, 36, 13)]:
+        crosscheck = release["crosscheck"]
+        assert (crosscheck["pads"], crosscheck["holes"]) == (pads, holes)
+        assert crosscheck["max_mm"] <= 0.005
+        source = release["source"]
+        assert source["format"] == "Gerber and Excellon"
+        assert len(source["files"]) == files
+        data = board_data(release)
+        assert data["frame"]["cam_to_world"]["y"] == "100 - Y_cam"
+        assert data["frame"]["back"] == "matrix(-1 0 0 1 100 0)"
+        assert "Nothing has been ordered or built" in release["status"]["detail"]
+        assert not release.get("downloads")
+    assert rotor["crosscheck"]["artwork"] == {
+        "GTL": {"regions": 10, "area_mm2": 1530.369},
+        "GBL": {"regions": 12, "area_mm2": 28.402},
+        "GTS": {"regions": 1, "area_mm2": 2317.170},
+        "GBS": {"regions": 12, "area_mm2": 18.980},
+    }
+    tracks = rotor["crosscheck"]["tracks"]
+    assert [(t["radius_mm"], t["width_mm"]) for t in tracks] == [
+        (27.2, .68), (28.22, .68), (29.24, .68), (30.26, .68), (31.28, .68),
+        (32.3, .68), (33.32, .68), (34.34, .68), (35.55, 1.05), (37, 1.05),
+    ]
+    links = [(tuple(link["from"]), tuple(link["to"])) for link in manifest["links"] if link.get("to")]
+    assert {(("c12", connector), ("pan-stator", "J1")) for connector in ("J9", "J12", "J13")} <= set(links)
+    for source, destination in links:
+        boards = {source[0], destination[0]}
+        assert "gimbal-flex" not in boards or not boards & {"pan-rotor", "pan-stator"}
+
+
 def test_feature_census_per_geometry_family(manifest):
     revs = {(b["id"], r["id"]): r for _, b, r in revisions(manifest)}
     wrap = board_data(revs[("radial-wrap", "r2")])
@@ -205,13 +244,37 @@ def test_feature_census_per_geometry_family(manifest):
     assert list(gimbal["sides"]) == ["F"], "the arm ribbon has one physical copper layer"
     assert sum(1 for f in gimbal["features"] if f["family"] == "lane") == 10
 
+    rotor = board_data(revs[("pan-rotor", "r2")])
+    stator = board_data(revs[("pan-stator", "r2")])
+    assert sum(f["family"] == "track" for f in rotor["features"]) == 10
+    assert sum(f["family"] == "via" for f in rotor["features"]) == 12
+    for family, count in {"connector": 2, "wiper": 20, "post": 4, "distribution": 10, "bypass": 4}.items():
+        assert sum(f["family"] == family for f in stator["features"]) == count
+
 
 def test_static_catalog_lists_every_revision(manifest):
     html = (DOCS / "pcb-explorer" / "index.html").read_text(encoding="utf-8")
     block = html.split("pcbx:catalog:start", 1)[1].split("pcbx:catalog:end", 1)[0]
+    assert block.count('class="pcbx-static-board"') == 8
     for _, b, r in revisions(manifest):
         assert f'#board={b["id"]}&amp;rev={r["id"]}' in block, (b["id"], r["id"])
         assert r["status"]["label"] in block
+
+
+def test_every_render_has_a_verified_asset_and_registration_receipt(manifest):
+    import pcbx_render_manifest as render
+
+    files = {}
+    face_count = 0
+    for _, board, rev in revisions(manifest):
+        faces = render.load_revision(OUT, board["id"], rev, files, required=True)
+        assert faces == rev["render"], (board["id"], rev["id"])
+        assert len(faces) == len(rev["sides"])
+        face_count += len(faces)
+    assert face_count == 36
+    committed = {p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file() and "renders" in p.parts}
+    assert set(files) == committed, "an image or receipt bypassed the manifest"
+    assert render.verify_total(files) <= render.TOTAL_BUDGET
 
 
 def test_disclosure_scan_of_the_explorer_output():
@@ -283,7 +346,7 @@ def test_catalog_and_revision_selection(page):
     assert st(page)["board"] == "c12" and st(page)["rev"] == "light-v0.2"
     labels = page.locator(".pcbx-fam__label").all_text_contents()
     assert labels == FAMILIES
-    assert page.locator(".pcbx-board").count() == 6
+    assert page.locator(".pcbx-board").count() == 8
     page.locator('.pcbx-board[data-board="radial-wrap"]').click()
     page.wait_for_function("window.elPcbExplorer.state().loaded && window.elPcbExplorer.state().board === 'radial-wrap'")
     assert "board=radial-wrap&rev=r2" in page.url
@@ -303,7 +366,7 @@ def test_status_labels_in_catalog_and_inspector(page):
     open_page(page)
     chips = page.eval_on_selector_all(".pcbx-board", "bs => bs.map(b => [b.dataset.board, b.querySelector('.pcbx-status').dataset.status])")
     assert dict(chips) == {"c12": "built", "z7-pentagon": "delivered", "upper-flex": "fabricated", "lower-flex": "fabricated",
-                           "gimbal-flex": "ordered", "radial-wrap": "design"}
+                           "gimbal-flex": "ordered", "pan-rotor": "design", "pan-stator": "design", "radial-wrap": "design"}
     load(page, "radial-wrap", "r2")
     detail = page.locator('[data-pcbx="detail"]').text_content()
     assert "Design · quote stage" in detail and "3000 K" in detail and "177e6ea4" in detail
@@ -358,6 +421,27 @@ def test_staggered_r2_emitter_and_its_string(page):
     assert "cool emitter, zone 1" in detail.text_content()
     page.get_by_role("button", name=re.compile(r"Show all 3 parts of Z1T01_C1")).click()
     assert page.locator(".pcbx-mark.is-set").count() == 2, "the other emitter and the ballast"
+
+
+def test_pan_cam_landmarks_and_mirrored_faces(page):
+    open_page(page, "#board=pan-rotor&rev=r2&view=drawing")
+    assert "R2 concept" in page.locator('[data-pcbx="rev"] option:checked').text_content()
+    assert "R1 · six tracks" in page.locator('[data-pcbx="rev"] option[value=r1]').text_content()
+    assert_landmarks(page, {"T10": (87, 50)})
+    assert page.evaluate("window.elPcbExplorer.hitTest(80.8, 55.625, 0)") != "J2"
+    page.evaluate("window.elPcbExplorer.setFace('B')")
+    assert_landmarks(page, {"J2": (80.8, 55.625)}, "B")
+    assert page.evaluate("window.elPcbExplorer.hitTest(87, 50, 0)") != "T10"
+
+    load(page, "pan-stator", "r2")
+    assert "R2 concept" in page.locator('[data-pcbx="rev"] option:checked').text_content()
+    assert "R1 · six tracks" in page.locator('[data-pcbx="rev"] option[value=r1]').text_content()
+    page.evaluate("window.elPcbExplorer.setFace('F')")
+    holes = {"A1": (77.2, 55.1), "H1": (71.2132, 28.7868)}
+    assert_landmarks(page, {"J1": (58.125, 79.85), **holes}, "F")
+    page.evaluate("window.elPcbExplorer.setFace('B')")
+    assert_landmarks(page, holes, "B")
+    assert page.evaluate("window.elPcbExplorer.hitTest(58.125, 79.85, 0)") != "J1"
 
 
 def test_hover_previews_and_click_pins(page):
@@ -454,21 +538,24 @@ def test_no_console_errors_or_failed_requests(page):
     failures = []
     page.on("requestfailed", lambda r: failures.append(r.url))
     errors = open_page(page)
-    for b in ("z7-pentagon", "upper-flex", "lower-flex", "gimbal-flex", "radial-wrap", "c12"):
+    for b in ("z7-pentagon", "upper-flex", "lower-flex", "gimbal-flex", "pan-rotor", "pan-stator", "radial-wrap", "c12"):
         load(page, b)
         page.evaluate("window.elPcbExplorer.setFace('B')") if b != "gimbal-flex" else None
     assert errors == [] and failures == []
 
 
-def test_mobile_layout(page, context, base_url):
+@pytest.mark.parametrize("board", sorted({board for board, _ in PINS}))
+def test_mobile_layout(context, base_url, board):
     ctx = context.browser.new_context(has_touch=True, is_mobile=True, base_url=base_url, viewport={"width": 390, "height": 844})
     p = ctx.new_page()
-    open_page(p, "#board=radial-wrap&rev=r2")
+    open_page(p, f"#board={board}&view=drawing")
     assert p.evaluate("document.documentElement.scrollWidth") <= 390, "no sideways page scroll"
     canvas = p.locator('[data-pcbx="canvas"]').bounding_box()
     assert canvas["height"] >= 300 and canvas["width"] >= 380
-    for sel in ['[data-pcbx="fit"]', ".pcbx-seg__btn", ".pcbx-chip", ".pcbx-board"]:
+    for sel in ['[data-pcbx="fit"]', ".pcbx-seg__btn", ".pcbx-board"]:
         assert p.locator(sel).first.bounding_box()["height"] >= 44, sel
+    for group in p.locator(".pcbx-chip").all():
+        assert group.bounding_box()["height"] >= 44
     order = p.evaluate("['[data-pcbx=catalog]','[data-pcbx=canvas]','[data-pcbx=detail]'].map(s => document.querySelector(s).getBoundingClientRect().top)")
     assert order == sorted(order), "catalog, then board, then inspector"
     ctx.close()
@@ -479,7 +566,7 @@ def test_without_javascript_the_static_catalog_works(context, base_url, manifest
     p = ctx.new_page()
     p.goto(PAGE)
     assert p.locator(".pcbx-static").is_visible() and not p.locator(".pcbx-app").is_visible()
-    assert p.locator(".pcbx-static-board").count() == 6
+    assert p.locator(".pcbx-static-board").count() == 8
     for href in p.eval_on_selector_all(".pcbx-static-preview", "as => as.map(a => a.href)"):
         assert p.request.get(href).status == 200, href
     ctx.close()

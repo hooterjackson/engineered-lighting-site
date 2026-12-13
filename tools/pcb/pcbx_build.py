@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the PCB Explorer's catalog, board data and layer art.
 
-    python tools/pcb/pcbx_build.py build --hardware "<hardware repository root>"
+    python tools/pcb/pcbx_build.py build --hardware "<hardware repository root>" --source "pan-r2=<R2 working files>"
     python tools/pcb/pcbx_build.py check
 
 `build` reads each native board named in pcbx_content.REVISIONS from the
@@ -37,6 +37,9 @@ sys.path.insert(0, str(HERE))
 
 import pcbx_kicad as K  # noqa: E402
 import pcbx_content as C  # noqa: E402
+import pcbx_pan as PAN  # noqa: E402
+
+import pcbx_render_manifest as R  # noqa: E402
 
 LAYER_IDS = K.LAYER_IDS
 
@@ -68,7 +71,12 @@ class Writer:
         keep = set(self.files)
         if OUT.exists():
             for p in sorted(OUT.rglob("*"), reverse=True):
-                rel = p.relative_to(OUT).as_posix()
+                relative = p.relative_to(OUT)
+                # The renderer publishes these independently. A CAD rebuild
+                # checks complete receipts and leaves those files to that tool.
+                if "renders" in relative.parts:
+                    continue
+                rel = relative.as_posix()
                 if p.is_file() and rel not in keep:
                     p.unlink()
                 elif p.is_dir() and not any(p.iterdir()):
@@ -168,7 +176,8 @@ def build_native(w: Writer, hardware, rev):
         "source": {k: rev["source"][k] for k in ("path", "sha256") if k in rev["source"]} | {"bytes": len(raw)},
         "kicad": {"version": board.version, "thickness_mm": board.thickness,
                   "copper_layers": len(board.copper), "footprints": len(board.footprints),
-                  "title_block": {k: v for k, v in board.title.items() if k in ("title", "rev", "date")}},
+                  "title_block": {k: v for k, v in board.title.items()
+                                  if k in ("title", "rev", "date") and not rev.get("omit_title_block")}},
         "frame": {"view": view, "board": [round(v, 4) for v in box], "mirror": mirror,
                   "outline": K.outline_d(board),
                   "back": f"matrix(-1 0 0 1 {mirror} 0)"},
@@ -271,7 +280,18 @@ def crosscheck(hardware, spec, pads_by_ref) -> dict:
 # The catalog
 
 
-def build(hardware: Path | None):
+def render_world_view(revision, outputs=None):
+    data = revision["data"]
+    if revision["loader"] == "el-pcb":
+        raw = (OUT / data / "board.json").read_bytes()
+    else:
+        raw = outputs[data] if outputs is not None else (OUT / data).read_bytes()
+    frame = json.loads(raw)["frame"]
+    return frame["fit"] if revision["loader"] == "el-pcb" else frame["view"]
+
+
+def build(hardware: Path | None, sources=None):
+    sources = sources or {}
     w = Writer()
     built = {}
     for rev in C.REVISIONS:
@@ -279,19 +299,32 @@ def build(hardware: Path | None):
             built[rev["key"]] = build_native(w, hardware, rev)
         elif rev.get("kind") == "el-pcb":
             built[rev["key"]] = verify_el_pcb(rev)
+        elif rev.get("kind") == "cam":
+            built[rev["key"]] = PAN.build_cam(w, sources, rev, C.GENERATED, dump_json)
         if rev.get("d356"):
             built[rev["key"]]["crosscheck"] = crosscheck(hardware, rev["d356"], built[rev["key"]].pop("_pads"))
         else:
             built[rev["key"]].pop("_pads", None)
     manifest = C.manifest(built)
+    renders = {}
+    try:
+        for family in manifest["families"]:
+            for board in family["boards"]:
+                for r in board["revisions"]:
+                    if faces := R.load_revision(OUT, board["id"], r, renders, required=False,
+                                                world_view=render_world_view(r, w.files)):
+                        r["render"] = faces
+        R.verify_total(renders)
+    except ValueError as error:
+        raise SystemExit(str(error)) from error
     w.put("manifest.json", dump_json(manifest))
     w.put(".gitattributes", "# Generated, hash-pinned files: keep their exact bytes on every checkout\n"
                             "# (core.autocrlf would otherwise break the SHA-256 in manifest.json).\n* -text\n")
     w.flush()
     write_static_catalog(manifest)
     scan_output()
-    total = sum(len(v) for v in w.files.values())
-    print(f"pcb-explorer: {len(w.files)} files, {total / 1e6:.2f} MB, {len(C.REVISIONS)} revisions")
+    total = sum(len(v) for v in w.files.values()) + sum(len(v) for v in renders.values())
+    print(f"pcb-explorer: {len(w.files) + len(renders)} files, {total / 1e6:.2f} MB, {len(C.REVISIONS)} revisions")
 
 
 def verify_el_pcb(rev):
@@ -401,6 +434,22 @@ def scan_output(extra_rules: Path | None = None, site: Path | None = None):
             rel = p.relative_to(SITE).as_posix()
         except ValueError:
             rel = p.relative_to(site).as_posix() if site else p.name
+        if p.suffix.lower() in (".avif", ".webp"):
+            try:
+                metadata = R.image_metadata(raw, p.suffix.lower())
+            except ValueError as error:
+                bad.append(f"{rel}: {error}")
+                continue
+            for name, value in metadata:
+                bad.append(f"{rel}: image metadata ({name})")
+                text = value.decode("utf-8", errors="replace")
+                for rx, what in SCAN_PATTERNS:
+                    if rx.search(text):
+                        bad.append(f"{rel}: image metadata contains {what}")
+                for rx, kind, _ in private:
+                    if rx.search(text):
+                        bad.append(f"{rel}: image metadata contains private rule ({kind})")
+            continue
         if is_text and not rel.endswith((".kicad_pcb",)):
             for rx, what in SCAN_PATTERNS:
                 for m in rx.finditer(text):
@@ -430,9 +479,17 @@ def _allowed_token(s: str) -> bool:
 def check():
     manifest = json.loads((OUT / "manifest.json").read_text(encoding="utf-8"))
     problems = []
+    renders = {}
     for fam in manifest["families"]:
         for b in fam["boards"]:
             for r in b["revisions"]:
+                try:
+                    faces = R.load_revision(OUT, b["id"], r, renders, required=True,
+                                            world_view=render_world_view(r))
+                    if faces != r.get("render"):
+                        problems.append(f"{b['id']}/{r['id']}: manifest differs from its render receipts")
+                except ValueError as error:
+                    problems.append(str(error))
                 for key in ("data", "preview"):
                     rel = r.get(key)
                     if not rel or rel.startswith("../"):
@@ -449,6 +506,13 @@ def check():
                             problems.append(f"{r['data']}: missing layer {l['file']}")
                         elif sha256(p.read_bytes()) != l["sha256"]:
                             problems.append(f"{l['file']}: layer hash differs")
+    try:
+        R.verify_total(renders)
+    except ValueError as error:
+        problems.append(str(error))
+    on_disk = {p.relative_to(OUT).as_posix() for p in OUT.rglob("*") if p.is_file() and "renders" in p.parts}
+    for rel in sorted(on_disk - renders.keys()):
+        problems.append(f"{rel}: render file is not covered by a receipt")
     scan_output()
     if problems:
         raise SystemExit("\n".join(problems))
@@ -460,13 +524,21 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--hardware", type=Path, help="root of the hardware repository checkout")
+    b.add_argument("--source", action="append", default=[], metavar="NAME=PATH",
+                   help="named additional source root (pan-r2 for the fabrication artwork and tables)")
     sub.add_parser("check")
     s = sub.add_parser("scan")
     s.add_argument("--rules", type=Path, help="the owner's private rules JSON (never committed)")
     s.add_argument("--site", type=Path, help="a built site/ folder to scan as well")
     args = ap.parse_args(argv)
     if args.cmd == "build":
-        build(args.hardware)
+        sources = {}
+        for option in args.source:
+            name, sep, folder = option.partition("=")
+            if not sep or name != PAN.CAM_ROOT or not folder or name in sources:
+                b.error(f"expected one --source {PAN.CAM_ROOT}=<R2 working files>")
+            sources[name] = Path(folder)
+        build(args.hardware, sources)
     elif args.cmd == "check":
         check()
     else:

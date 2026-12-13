@@ -24,6 +24,7 @@ import re
 from dataclasses import dataclass
 
 import pcbx_kicad as K
+import pcbx_pan as PAN
 
 GENERATED = "2026-12-13"
 
@@ -213,6 +214,8 @@ REVISIONS = [
      "default_layers": {"F": ["Edge_Cuts", "F_Cu", "F_Silkscreen", "Dwgs_User"]},
      "sides": {"F": "Copper face"}},
 
+    *PAN.REVISIONS,
+
     # --------------------------------------------------------------- radial wrap
     {"key": "wrap-r2", "d356": {"path": "deliverables/radial-wrap-1728-r2/a15fcbbc8a2bfcfc/EL-RADIAL-WRAP-1728-R2-FAB-DFM-QUOTE-ONLY.zip", "member": "EL-RADIAL-WRAP-1728-R2.d356", "sha256": "e34856642d437b41065f37fb9c64f316a9d021019987099a91c878fdfd20b3af"}, "board": "radial-wrap", "id": "r2", "kind": "native",
      "label": "R2 · staggered columns, 1,728 emitters", "short": "R2",
@@ -251,7 +254,9 @@ FAMILIES = [
          "connects": [
              {"label": "J2 → radial LED flex or wrap tail", "to": ["radial-wrap", "upper-flex"]},
              {"label": "J8 → downward zone 7 carrier", "to": ["z7-pentagon"]},
-             {"label": "J9, J12, J13 → spotlight and the pan/tilt motors over CAN", "to": ["gimbal-flex"]}],
+             {"label": "J9 → spotlight; J12 and J13 → CAN motor ports", "to": []},
+             {"label": "J9 and J13 → gimbal arm ribbon by wire", "to": ["gimbal-flex"]},
+             {"label": "Proposed adapter from J9, J12 and J13 → fixed pan slip ring", "to": ["pan-stator"]}],
          "chapters": [{"label": "Doc 9 · Understand the PCB", "href": "../09-understand-the-pcb/"},
                       {"label": "Doc 9a · PCB build shopping list", "href": "../09a-pcb-build-bom/"},
                       {"label": "Hardware", "href": "../hardware/"}],
@@ -279,6 +284,7 @@ FAMILIES = [
          "connects": [{"label": "Input bank J1 ← main board J9, J13 (spotlight, tilt motor) by wire", "to": ["c12"]}],
          "chapters": [{"label": "Doc 10 · The flex circuits", "href": "../10-the-flex-circuits/"}],
          "revisions": ["gimbal-v0.2", "gimbal-v0.1"]}]},
+    PAN.FAMILY,
     {"id": "wrap", "label": "Radial LED wrap", "boards": [
         {"id": "radial-wrap", "label": "Six-zone radial LED wrap",
          "purpose": "A populated four-layer flex that wraps once around the 101.6 mm cylinder: 1,728 emitters in six zones, three white channels per zone, every string with its own ballast resistor. It plugs straight into the main board's J2.",
@@ -295,6 +301,7 @@ LINKS = [
     {"from": ["c12", "J2"], "to": ["radial-wrap", "J100"], "label": "Takes the radial wrap's tail"},
     {"from": ["c12", "J2"], "to": ["upper-flex", "J100"], "label": "Takes the upper flex's tail"},
     {"from": ["upper-flex", "J100"], "to": ["c12", "J2"], "label": "Plugs into the main board's J2"},
+    *PAN.link_specs(),
 ]
 
 
@@ -320,7 +327,7 @@ def manifest(built: dict) -> dict:
                     "status": {"code": r["status"]["code"], "label": STATUS[r["status"]["code"]],
                                "detail": r["status"]["detail"], "evidence": r["status"]["evidence"]},
                     "changed": r.get("changed", ""),
-                    "source": {"path": r["source"]["path"], "sha256": r["source"]["sha256"]},
+                    "source": info.get("source", {k: r["source"][k] for k in ("path", "sha256")}),
                     "loader": "el-pcb" if r["kind"] == "el-pcb" else "pcbx",
                     "data": info.get("data"),
                     "features": info.get("features"), "layers": info.get("layers"),
@@ -331,6 +338,10 @@ def manifest(built: dict) -> dict:
                     entry["source"]["bundle"] = r["source"]["bundle"]
                 if r.get("concept"):
                     entry["concept"] = r["concept"]
+                if r.get("open"):
+                    entry["open"] = r["open"]
+                if r.get("connects"):
+                    entry["connects"] = r["connects"]
                 if info.get("crosscheck"):
                     entry["crosscheck"] = info["crosscheck"]
                 if info.get("data_meta"):
@@ -360,8 +371,18 @@ def comp(fp_: K.Footprint, family: str, kind: str = "electrical", **extra):
     """A footprint as a feature. id defaults to ref and kind to the family's kind
     in the browser, so they are written only when they differ."""
     fp = fp_
-    f = {"ref": fp.ref, "family": family, "side": fp.side,
-         "bbox": K.footprint_box(fp), "pads": [K.pad_record(p) for p in fp.pads]}
+    pads = [K.pad_record(pad) for pad in fp.pads]
+    faces = [fp.side if pad.through else
+             ("".join(face for face in ("F", "B") if K.pad_on(pad, face + ".Cu")) or fp.side)
+             for pad in fp.pads]
+    # A front-placed flex tail can put every contact on the back copper.
+    # Mixed-face footprints, such as plated slots with surface anchors, keep their body face.
+    side = faces[0] if faces and faces[0] in ("F", "B") and all(face == faces[0] for face in faces) else fp.side
+    for pad, face in zip(pads, faces):
+        if face != side:
+            pad["side"] = face
+    f = {"ref": fp.ref, "family": family, "side": side,
+         "bbox": K.footprint_box(fp), "pads": pads}
     if kind != "electrical":
         f["kind"] = kind
     if any(p.through for p in fp.pads):
@@ -447,7 +468,7 @@ def shapes_box(shapes):
 
 def features_for(ctx: Context):
     fn = {"pentagon": pentagon, "wrap": wrap, "archive_main": archive_main,
-          "flexband": flexband, "gimbal": gimbal}[ctx.rev["content"]]
+          "flexband": flexband, "gimbal": gimbal, "pan-archive": pan_archive}[ctx.rev["content"]]
     return fn(ctx)
 
 
@@ -833,3 +854,42 @@ def gimbal(ctx: Context):
                       "here": f"Carries {LANES.get(net, net)} ({net}) from the input bank to every termination bank.",
                       "facts": [["Width", ", ".join(f"{w:g} mm" for w in widths)]]})
     return families, feats, []
+
+
+def pan_archive(ctx: Context):
+    """Teach the archived six-circuit board from its own KiCad artwork."""
+    families = {
+        "track": {"label": "Sliding track", "kind": "electrical"},
+        "termination": {"label": "Hand-wired termination", "kind": "electrical"},
+        "post": {"label": "Mounting hole", "kind": "mechanical"},
+    }
+    features = []
+    for footprint in ctx.board.footprints:
+        ref = footprint.ref
+        if ref == "W1":
+            what, here = ("Six solder lands for the stator wiper roots.",
+                          "One bank terminates six hand-wired spotlight circuits. The matching stator bank runs in parallel.")
+        elif ref.startswith("H"):
+            what, here = ("A non-plated mounting hole.", "It locates the termination board on the proposed fixed carrier.")
+        else:
+            what, here = (("Six rear solder lands for spotlight wiring." if ctx.rev["board"] == "pan-rotor" else
+                           "Six plated holes for the incoming spotlight harness."),
+                          "These lands terminate the six separate spotlight conductors at the moving output."
+                          if ctx.rev["board"] == "pan-rotor" else
+                          "These lands connect the fixed J9 harness to this termination board’s wiper roots.")
+        family = "post" if ref.startswith("H") else "termination"
+        features.append(comp(footprint, family, kind=families[family]["kind"], what=what, here=here,
+                             title=f"{ref} · {footprint.value}"))
+    if ctx.rev["board"] == "pan-rotor":
+        circles = {}
+        for layer, width, _path, net, _box, points in ctx.board.tracks:
+            if layer == "F.Cu" and len(points) == 3:
+                radius = math.dist(PAN.CENTER, points[0])
+                circles[net] = (radius, width)
+        for i, (net, (radius, width)) in enumerate(sorted(circles.items(), key=lambda item: item[1][0]), 1):
+            features.append(PAN.ring_feature(f"T{i}", "track", "F", radius, width,
+                                             title=f"T{i} · {net.replace('_', ' ')}",
+                                             value=f"R{radius:.2f} mm × {width:.2f} mm",
+                                             what="A continuous copper track in the archived six-circuit rotor.",
+                                             here=f"It carries one spotlight conductor between C12 J9 and rear solder land {i}."))
+    return families, features, []

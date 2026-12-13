@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PCB Explorer · Engineered Lighting</title>
-<meta name="description" content="Every circuit board in the Engineered Lighting fixture, drawn from its native CAD: the main controller, the downward-light carrier, the flex interconnects and the radial LED wrap, with revision and build status.">
+<meta name="description" content="Explore the Engineered Lighting fixture's boards, including the controller, downward light, flex interconnects, pan joint and radial LED wrap. Drawings, CAD renders and revision status.">
 <link rel="icon" href="../assets/el-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site/site.css">
 <link rel="stylesheet" href="explorer.css">
@@ -44,6 +44,10 @@
         </div>
         <div class="pcbx-bar__tools">
           <div class="pcbx-seg" role="group" aria-label="Side" data-pcbx="sides"></div>
+          <div class="pcbx-seg" role="group" aria-label="Board appearance" data-pcbx="appearance">
+            <button type="button" class="pcbx-seg__btn" data-view="rendered" aria-pressed="false">Rendered</button>
+            <button type="button" class="pcbx-seg__btn" data-view="drawing" aria-pressed="true">Drawing</button>
+          </div>
           <details class="pcbx-pop" data-pcbx="layers-pop">
             <summary class="pcbx-btn">Layers</summary>
             <div class="pcbx-pop__body" data-pcbx="layers"></div>
@@ -67,11 +71,16 @@
         <div class="pcbx-tip" data-pcbx="tip" hidden></div>
         <div class="pcbx-loading" data-pcbx="loading" hidden>Loading the board…</div>
       </div>
+      <p class="pcbx-render-caption label label--meta" data-pcbx="render-caption" hidden>Rendered from CAD · not a photograph<span data-pcbx="render-note"></span></p>
       <p class="pcbx-hint" id="pcbx-hint">Drag to pan · scroll or pinch to zoom · hover to preview · click or tap to pin · arrow keys pan · F flips · 0 fits</p>
       <p class="vh" aria-live="polite" data-pcbx="live"></p>
     </section>
 
     <aside class="pcbx-inspector" aria-label="Inspector">
+      <details class="pcbx-render-source" data-pcbx="render-source" hidden>
+        <summary>How this image was made</summary>
+        <dl class="pcbx-facts pcbx-facts--receipt" data-pcbx="render-facts"></dl>
+      </details>
       <div class="pcbx-detail" data-pcbx="detail" aria-live="polite"></div>
       <div class="pcbx-parts">
         <label class="pcbx-search">
@@ -143,6 +152,25 @@
 <p class="pcbx-static-links"><a href="../10-the-flex-circuits/">Doc 10 · The flex circuits</a></p>
 </article>
 </section>
+<section class="pcbx-static-family" aria-labelledby="pcbx-s-pan-joint">
+<h2 id="pcbx-s-pan-joint">Pan joint</h2>
+<article class="pcbx-static-board">
+<h3>Pan slip ring · rotor</h3>
+<p>The rotating half of the pan-joint slip ring. It carries circuits from the fixed fixture to the moving spotlight and tilt motor.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=pan-rotor&amp;rev=r2">R2 · ten tracks (concept)</a> <span class="pcbx-status" data-status="design">Design · quote stage</span> Concept, 13 December 2026. CAM generated and self-checked (0 failed checks, 1 review note). A fabrication quote package was prepared but has not been sent. Nothing has been ordered or built. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/pan-rotor/r2/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=pan-rotor&amp;rev=r1">R1 · six tracks, spotlight only</a> <span class="pcbx-status" data-status="archive">Archive</span> Prepared for a quotation on 13 December 2026 and replaced the same day. The mount did not fit inside the tube, and it carried only the six spotlight circuits. No record that it was sent. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/pan-rotor/r1/preview.svg">Still view (SVG)</a></li>
+</ul>
+</article>
+<article class="pcbx-static-board">
+<h3>Pan slip ring · stator</h3>
+<p>The fixed half of the pan-joint slip ring. Its wipers touch the rotor tracks as the fixture pans.</p>
+<ul class="pcbx-static-revs">
+<li><a href="#board=pan-stator&amp;rev=r2">R2 · ten tracks (concept)</a> <span class="pcbx-status" data-status="design">Design · quote stage</span> Concept, 13 December 2026. CAM generated and self-checked (0 failed checks, 1 review note). A fabrication quote package was prepared but has not been sent. Nothing has been ordered or built. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/pan-stator/r2/preview.svg">Still view (SVG)</a></li>
+<li><a href="#board=pan-stator&amp;rev=r1">R1 · six tracks, spotlight only</a> <span class="pcbx-status" data-status="archive">Archive</span> Prepared for a quotation on 13 December 2026 and replaced the same day. The mount did not fit inside the tube, and it carried only the six spotlight circuits. No record that it was sent. <a class="pcbx-static-preview" href="../assets/pcb-explorer/boards/pan-stator/r1/preview.svg">Still view (SVG)</a></li>
+</ul>
+</article>
+</section>
 <section class="pcbx-static-family" aria-labelledby="pcbx-s-wrap">
 <h2 id="pcbx-s-wrap">Radial LED wrap</h2>
 <article class="pcbx-static-board">
@@ -159,7 +187,7 @@
 
   <footer class="site-foot">
     <span>Engineered lighting · PCB explorer</span>
-    <span>Layout, pads and nets from the native KiCad files · not an as-built photo</span>
+    <span>Layout, pads and nets from pinned CAD, CAM and circuit records</span>
   </footer>
 </main>
 </body>

@@ -4,12 +4,12 @@
  * come from docs/assets/pcb-explorer/manifest.json, written by
  * tools/pcb/pcbx_build.py. Two kinds of board data are read:
  *
- *   pcbx/1   boards drawn by the explorer's own exporter from native KiCad files
+ *   pcbx/1   boards drawn by the explorer's exporter from pinned CAD or CAM
  *   el-pcb/1 the main board's published Doc 9 data (board, teaching and BOM JSON),
  *            read in place through a small adapter so the explorer never copies it
  *
  * Coordinate contract, shared with docs/js/pcb-viewer.js:
- *   - world space is native KiCad millimetres, x right, y down, unmirrored
+ *   - world space is board millimetres, x right, y down, unmirrored
  *   - the root <svg> viewBox is the pan/zoom state, in world units
  *   - the back view is ONE transform, matrix(-1 0 0 1 M 0), on the group that
  *     holds every layer, highlight and hit shape; nothing else is mirrored
@@ -27,6 +27,8 @@
   var KIND_WORD = { electrical: "Electrical", mechanical: "Mechanical", material: "Material" };
   var Z = { edge: 90, holes: 80, material: 70, silk: 60, fab: 55, mask: 50, copper: 40, courtyard: 30 };
   var LIST_LIMIT = 80;
+  // A 1 × 1 transparent-film probe. Decoding it tests AVIF in the browser's image path.
+  var AVIF_PROBE = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAAGGbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAACxpbG9jAAAAAEQAAAIAAQAAAAEAAAG/AAAAGgACAAAAAQAAAa4AAAARAAAAQmlpbmYAAAAAAAIAAAAaaW5mZQIAAAAAAQAAYXYwMUNvbG9yAAAAABppbmZlAgAAAAACAABhdjAxQWxwaGEAAAAAGmlyZWYAAAAAAAAADmF1eGwAAgABAAEAAADDaXBycAAAAJ1pcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAAA5waXhpAAAAAAEIAAAADGF2MUOBABwAAAAAOGF1eEMAAAAAdXJuOm1wZWc6bXBlZ0I6Y2ljcDpzeXN0ZW1zOmF1eGlsaWFyeTphbHBoYQAAAAAeaXBtYQAAAAAAAAACAAEEAQKDBAACBAEFhgcAAAAzbWRhdBIACgQYAAYVMgcUAAwxAAFIEgAKBRgABgQgMg8UAAMMMMQAAHlM0sFdOxA=";
 
   var root = document.getElementById("pcbx");
   if (!root) return;
@@ -69,12 +71,14 @@
   var state = {
     manifest: null, manifestURL: null,
     board: null, rev: null, entry: null, data: null,
-    face: "F", layers: {}, kinds: { electrical: true, mechanical: true, material: true },
+    face: "F", appearance: "drawing", preference: null, layers: {}, layerChoices: {},
+    kinds: { electrical: true, mechanical: true, material: true },
     hover: null, pinned: null, setOn: null, query: "", group: null,
     reduced: false, loadToken: 0
   };
   var ui = {};
   var pz = null;
+  var renderFrame = null, imageProbe = null, imageFormat = null;
 
   function boot() {
     kit = window.elPcbKit;
@@ -87,18 +91,28 @@
       state.manifest = m;
       buildShell();
       var want = readHash();
-      var first = locateEntry(want.board, want.rev) || defaultEntry();
+      var linked = locateEntry(want.board, want.rev);
+      var first = linked || defaultEntry();
       root.querySelector(".pcbx-app").hidden = false;
       q("static").hidden = true;
-      return selectBoard(first.board.id, first.rev.id, want);
+      return selectBoard(first.board.id, first.rev.id, want, linked ? "rendered" : "drawing");
     }).then(function () {
       root.dataset.state = "ready";
       window.addEventListener("hashchange", function () {
         var want = readHash();
-        var hit = locateEntry(want.board, want.rev);
-        if (!hit) return;
-        if (!state.entry || hit.board.id !== state.board.id || hit.rev.id !== state.rev.id) selectBoard(hit.board.id, hit.rev.id, want);
-        else applyWant(want);
+        var linked = locateEntry(want.board, want.rev);
+        var hit = linked || defaultEntry();
+        var appearance = linked ? "rendered" : "drawing";
+        if (!state.data || hit.board.id !== state.board.id || hit.rev.id !== state.rev.id) {
+          selectBoard(hit.board.id, hit.rev.id, want, appearance);
+        } else {
+          chooseAppearance(want, appearance);
+          if ((want.side || "F") !== state.face) setFace(want.side || "F", true);
+          applyWant(want);
+          if (state.appearance === "drawing") clearRender();
+          syncAppearance();
+          queueRender();
+        }
       });
     }).catch(function (err) { fail("The explorer could not load its board list.", err); });
   }
@@ -143,6 +157,11 @@
     ui.live = q("live");
     ui.rev = q("rev");
     ui.sides = q("sides");
+    ui.appearance = q("appearance");
+    ui.renderCaption = q("render-caption");
+    ui.renderNote = q("render-note");
+    ui.renderSource = q("render-source");
+    ui.renderFacts = q("render-facts");
     ui.layers = q("layers");
     ui.kinds = q("kinds");
     ui.groups = q("groups");
@@ -164,6 +183,9 @@
     });
 
     ui.rev.addEventListener("change", function () { selectBoard(state.board.id, ui.rev.value, {}); pushHash(); });
+    ui.appearance.querySelectorAll("button").forEach(function (button) {
+      button.addEventListener("click", function () { setAppearance(button.dataset.view); });
+    });
     q("zoom-in").addEventListener("click", function () { pz && pz.zoomBy(1 / 1.3); });
     q("zoom-out").addEventListener("click", function () { pz && pz.zoomBy(1.3); });
     q("fit").addEventListener("click", function () { fit(); });
@@ -193,6 +215,8 @@
       });
     });
     wireCanvas();
+    window.addEventListener("resize", queueRender);
+    if (window.ResizeObserver) new ResizeObserver(queueRender).observe(ui.canvas);
   }
 
   function markCatalog() {
@@ -204,11 +228,13 @@
   }
 
   /* ------------------------------------------------------------- loading */
-  function selectBoard(boardId, revId, want) {
+  function selectBoard(boardId, revId, want, defaultAppearance) {
     var hit = locateEntry(boardId, revId);
     if (!hit) return Promise.resolve();
     var token = ++state.loadToken;
+    chooseAppearance(want, defaultAppearance);
     state.board = hit.board; state.rev = hit.rev; state.entry = hit;
+    state.face = want.side === "B" && hit.rev.sides.B ? "B" : "F";
     state.pinned = null; state.hover = null; state.setOn = null; state.group = null;
     state.query = ""; ui.search.value = "";
     markCatalog();
@@ -354,10 +380,15 @@
 
   /* ----------------------------------------------------------------- draw */
   function dropDrawing() {
-    clear(ui.canvas);
-    ui.tip.hidden = true;
     state.data = null;
     pz = null;
+    clearRender();
+    clear(ui.canvas);
+    ui.photoRoot = null;
+    state.layers = {};
+    state.layerChoices = {};
+    hideTip();
+    syncAppearance();
     clear(ui.list); clear(ui.layers); ui.count.textContent = "";
   }
 
@@ -366,6 +397,7 @@
     ui.svg = svg("svg", { class: "pcbx-svg", role: "img", "aria-label": state.board.label + ", " + state.rev.short + ": layout drawn from the native board file", preserveAspectRatio: "xMidYMid meet" }, ui.canvas);
     ui.world = svg("g", { class: "pcbx-world" }, ui.svg);
     if (d.outline) svg("path", { class: "pcbx-substrate", d: d.outline, "fill-rule": "evenodd" }, ui.world);
+    ui.photoRoot = svg("g", { class: "pcbx-render", "aria-hidden": "true" }, ui.world);
     ui.layerRoot = svg("g", { class: "pcbx-layers" }, ui.world);
     ui.hl = svg("g", { class: "pcbx-hl" }, ui.world);
     ui.layerGroups = {};
@@ -376,7 +408,7 @@
     });
     pz = new kit.PanZoom(ui.svg, d.view.slice(), { reduced: state.reduced, minW: Math.max(1, d.view[2] / 400) });
     pz.frameNode = ui.world;
-    pz.onApply = function () { positionTip(); };
+    pz.onApply = function () { positionTip(); queueRender(); };
     buildLayerMenu();
     buildKindMenu();
     buildGroups();
@@ -403,21 +435,21 @@
     if (!d || !d.sides[face]) return;
     var prev = state.face;
     state.face = face;
+    if (prev !== face) clearRender();
     root.dataset.face = face;
     ui.world.setAttribute("transform", face === "B" ? "matrix(-1 0 0 1 " + d.mirror + " 0)" : "");
     if (pz && prev !== face && pz.view) {
       var v = pz.view;
       pz.set({ x: d.mirror - v.x - v.w, y: v.y, w: v.w, h: v.h });
     }
-    if (applyDefaults) {
-      var want = (d.defaults && d.defaults[face]) || [];
-      Object.keys(ui.layerGroups).forEach(function (id) { setLayer(id, want.indexOf(id) >= 0); });
-    }
+    if (applyDefaults) applyLayers();
     orderLayers();
     renderSides();
     if (state.hover && !visibleFeature(state.hover)) state.hover = null;
     drawHighlights();
     say("Showing the " + (face === "F" ? "front" : "back") + ": " + d.sides[face] + (face === "B" ? ", mirrored as seen from behind." : "."));
+    syncAppearance();
+    queueRender();
   }
 
   function layerRank(l) {
@@ -475,7 +507,23 @@
       var input = el("input", { type: "checkbox", value: l.id }, lab);
       el("span", { class: "pcbx-swatch", "data-layer": l.id, "data-kind": l.kind, "aria-hidden": "true" }, lab);
       text("span", "", l.label, lab);
-      input.addEventListener("change", function () { setLayer(l.id, input.checked); });
+      input.addEventListener("change", function () {
+        var key = state.face + root.dataset.view;
+        var choice = state.layerChoices[key] || (state.layerChoices[key] = {});
+        choice[l.id] = input.checked;
+        setLayer(l.id, input.checked);
+      });
+    });
+  }
+
+  function defaultLayers() { return (state.data.defaults && state.data.defaults[state.face]) || []; }
+  function applyLayers() {
+    if (!state.data) return;
+    var appearance = root.dataset.view;
+    var defaults = appearance === "rendered" ? [] : defaultLayers();
+    var overrides = state.layerChoices[state.face + appearance] || {};
+    Object.keys(ui.layerGroups).forEach(function (id) {
+      setLayer(id, id in overrides ? overrides[id] : defaults.indexOf(id) >= 0);
     });
   }
 
@@ -534,15 +582,214 @@
     }
   }
 
+  /* ------------------------------------------------------------- CAD render */
+  function chooseAppearance(want, implicit) {
+    if (want.view || implicit) state.preference = want.view || null;
+    state.appearance = state.preference || implicit || "rendered";
+  }
+
+  function setAppearance(appearance) {
+    state.preference = appearance;
+    state.appearance = appearance;
+    if (appearance === "drawing" || (ui.photo && ui.photo.failed)) clearRender();
+    syncAppearance();
+    replaceHash();
+    queueRender();
+    if (appearance === "drawing") say("Showing the CAD drawing.");
+  }
+
+  function renderEntry() {
+    var renders = state.data && state.rev.render;
+    return renders && renders[state.face === "F" ? "front" : "back"];
+  }
+
+  function syncAppearance() {
+    var render = renderEntry();
+    var requested = state.appearance === "rendered" && render && !(ui.photo && ui.photo.failed);
+    var photo = requested && ui.photo && ui.photo.shown;
+    var appearance = photo ? "rendered" : "drawing";
+    var changed = root.dataset.view !== appearance;
+    root.dataset.view = appearance;
+    var renderedButton = ui.appearance.querySelector('[data-view="rendered"]');
+    renderedButton.disabled = !render;
+    renderedButton.setAttribute("aria-pressed", requested ? "true" : "false");
+    ui.appearance.querySelector('[data-view="drawing"]').setAttribute("aria-pressed", requested ? "false" : "true");
+    ui.renderCaption.hidden = !photo;
+    ui.renderSource.hidden = !photo;
+    if (photo && changed) renderProvenance(render.provenance);
+    if (changed) applyLayers();
+  }
+
+  function renderProvenance(provenance) {
+    var p = provenance || {};
+    clear(ui.renderFacts);
+    var material = (p.materials || []).map(String);
+    var unknown = material.some(function (line) { return /mask colour not recorded/i.test(line); });
+    ui.renderNote.textContent = unknown ? " · Mask colour not recorded" : "";
+    receiptRow(ui.renderFacts, "Renderer", p.blender && "Blender " + String(p.blender).replace(/^Blender\s+/i, "") + " · Cycles");
+    receiptRow(ui.renderFacts, "Samples", p.samples);
+    receiptRow(ui.renderFacts, "Denoiser", typeof p.denoiser === "boolean" ? (p.denoiser ? "Enabled" : "Off") : p.denoiser);
+    receiptRow(ui.renderFacts, "View transform", p.viewTransform);
+    receiptRow(ui.renderFacts, "Materials", material.join(" · "));
+    receiptRow(ui.renderFacts, "Part models", (p.models || []).join(" · "));
+    receiptRow(ui.renderFacts, "Licences", (p.licenses || []).join(" · "));
+    (p.sourceFiles || []).forEach(function (source) {
+      receiptRow(ui.renderFacts, "Source file", source.file, true);
+      receiptRow(ui.renderFacts, "SHA-256", source.sha256, true);
+    });
+  }
+
+  function queueRender() {
+    if (!pz || renderFrame !== null) return;
+    renderFrame = requestAnimationFrame(function () {
+      renderFrame = null;
+      refreshRender();
+    });
+  }
+
+  function clearRender() {
+    ui.photo = null;
+    if (ui.photoRoot) clear(ui.photoRoot);
+    syncAppearance();
+  }
+
+  function detectImageFormat() {
+    if (imageProbe) return;
+    imageProbe = new Image();
+    imageProbe.onload = function () { imageFormat = "avif"; queueRender(); };
+    imageProbe.onerror = function () { imageFormat = "webp"; queueRender(); };
+    imageProbe.src = AVIF_PROBE;
+  }
+
+  function refreshRender() {
+    var render = renderEntry();
+    if (!pz || state.appearance !== "rendered" || !render) return;
+    if (!imageFormat) { detectImageFormat(); return; }
+    var box = ui.svg.getBoundingClientRect();
+    var view = pz.view;
+    if (!box.width || !box.height || !view) return;
+    var scale = Math.min(box.width / view.w, box.height / view.h);
+    var desiredWidth = scale * render.box[2] * (window.devicePixelRatio || 1);
+    var isPhone = window.matchMedia("(max-width: 759px)").matches;
+    var tier = isPhone || desiredWidth <= render.fit.phone.width ? "phone" : "desktop";
+    if (!ui.photo) {
+      ui.photo = {
+        baseRoot: svg("g", {}, ui.photoRoot), tileRoot: svg("g", {}, ui.photoRoot),
+        clip: svg("clipPath", { id: "pcbx-render-clip" }, ui.photoRoot), tiles: new Map(),
+        failedTiles: new Set(), shown: null, pending: null, failed: false
+      };
+    }
+    var photo = ui.photo;
+    if (photo.failed) return;
+    var oldTier = photo.shown && photo.shown.dataset.tier;
+    if (!photo.pending && (!oldTier || (oldTier === "phone" && tier === "desktop"))) loadFit(photo, render, tier);
+    var fit = state.data.view;
+    var fitScale = Math.min(box.width / fit[2], box.height / fit[3]);
+    var wantTiles = render.zoom && photo.shown && scale > fitScale * 1.05 && desiredWidth > render.fit[tier].width;
+    syncTiles(photo, render, wantTiles ? box : null);
+  }
+
+  function renderImage(parent, box, kind, tier, asset, loaded, failed) {
+    var image = svg("image", {
+      class: "pcbx-render__image", x: box[0], y: box[1], width: box[2], height: box[3],
+      preserveAspectRatio: "none", "data-kind": kind, "data-tier": tier, "data-face": state.face,
+      visibility: "hidden"
+    }, parent);
+    image.addEventListener("load", function () { loaded(image); }, { once: true });
+    image.addEventListener("error", failed, { once: true });
+    image.setAttribute("href", new URL(asset.path, state.manifestURL).href);
+    return image;
+  }
+
+  function loadFit(photo, render, tier) {
+    var asset = render.fit[tier][imageFormat];
+    photo.pending = renderImage(photo.baseRoot, render.box, "fit", tier, asset, function (image) {
+      if (ui.photo !== photo) return;
+      if (photo.shown) photo.shown.remove();
+      photo.pending = null;
+      photo.shown = image;
+      image.removeAttribute("visibility");
+      syncAppearance();
+      queueRender();
+    }, function () {
+      if (ui.photo !== photo) return;
+      photo.failed = true;
+      clear(ui.photoRoot);
+      syncAppearance();
+      say("The CAD render could not be loaded. Showing the drawing.");
+    });
+  }
+
+  function intersectBoxes(a, b) {
+    return a[0] < b[0] + b[2] && a[0] + a[2] > b[0] && a[1] < b[1] + b[3] && a[1] + a[3] > b[1];
+  }
+
+  function syncTiles(photo, render, screenBox) {
+    if (!render.zoom) return;
+    var visible = [];
+    if (screenBox) {
+      var a = pz.toWorld(screenBox.left, screenBox.top), b = pz.toWorld(screenBox.right, screenBox.bottom);
+      if (a && b) {
+        var worldBox = [Math.min(a.x, b.x), a.y, Math.abs(b.x - a.x), b.y - a.y];
+        visible = render.zoom.tiles.filter(function (tile) { return intersectBoxes(tile.box, worldBox); });
+      }
+    }
+    var inView = new Set(visible);
+    var removed = false;
+    photo.tiles.forEach(function (image, tile) {
+      if (!inView.has(tile)) {
+        image.remove();
+        photo.tiles.delete(tile);
+        removed = true;
+      }
+    });
+    if (removed) clipBase(photo, render);
+    visible.forEach(function (tile) {
+      if (photo.tiles.has(tile) || photo.failedTiles.has(tile)) return;
+      var image = renderImage(photo.tileRoot, tile.box, "tile", "zoom", tile[imageFormat], function (node) {
+        if (ui.photo !== photo || photo.tiles.get(tile) !== node) return;
+        node.removeAttribute("visibility");
+        clipBase(photo, render);
+      }, function () {
+        if (ui.photo !== photo || photo.tiles.get(tile) !== image) return;
+        photo.failedTiles.add(tile);
+        photo.tiles.delete(tile);
+        image.remove();
+      });
+      photo.tiles.set(tile, image);
+    });
+  }
+
+  // Remove the fit image under loaded detail tiles so antialiased alpha is blended once.
+  function clipBase(photo, render) {
+    function path(box) { return "M" + box[0] + " " + box[1] + "h" + box[2] + "v" + box[3] + "h-" + box[2] + "Z"; }
+    var cutouts = [];
+    photo.tiles.forEach(function (image, tile) { if (!image.hasAttribute("visibility")) cutouts.push(path(tile.box)); });
+    clear(photo.clip);
+    if (cutouts.length) {
+      svg("path", { d: path(render.box) + cutouts.join(""), "clip-rule": "evenodd" }, photo.clip);
+      photo.baseRoot.setAttribute("clip-path", "url(#pcbx-render-clip)");
+    } else photo.baseRoot.removeAttribute("clip-path");
+  }
+
   /* -------------------------------------------------------------- hit test */
   function faceOK(f, pad) {
-    if (f.side === "FB") return true;
     if (pad && pad.through) return true;
+    if (pad && pad.side) return pad.side === "FB" || pad.side === state.face;
+    if (f.side === "FB") return true;
     if (!pad && f.through) return true;
     return f.side === state.face;
   }
   function visibleFeature(f) { return !!state.kinds[f.kind]; }
-  function layerOn(id) { return id === "*" || !!state.layers[id]; }
+  function layerOn(id) {
+    if (id === "*" || state.layers[id]) return true;
+    var layer = ui.layerGroups[id];
+    if (!layer || root.dataset.view !== "rendered") return false;
+    var meta = layer.meta;
+    // Geometry on a visible physical layer still answers with its overlay off.
+    if (meta.side) return meta.side === state.face && (meta.kind === "copper" || meta.kind === "mask" || meta.kind === "silk" || meta.kind === "material");
+    return defaultLayers().indexOf(id) >= 0 || meta.kind === "material" || meta.kind === "holes";
+  }
 
   function inPad(p, x, y, slop) {
     var dx = x - p.xy[0], dy = y - p.xy[1];
@@ -591,7 +838,9 @@
         } else if (s.t === "circle") {
           if (Math.hypot(x - s.c[0], y - s.c[1]) <= s.r + slop) offer(f, 1, s.r * s.r);
         } else if (s.t === "ring") {
-          if (Math.abs(Math.hypot(x - s.c[0], y - s.c[1]) - s.r) <= s.w / 2 + slop) offer(f, 2, s.r);
+          if (Math.abs(Math.hypot(x - s.c[0], y - s.c[1]) - s.r) <= s.w / 2 + slop) {
+            offer(f, f.kind === "electrical" ? 2 : 3, 2 * Math.PI * s.r * s.w);
+          }
         } else if (s.t === "poly") {
           if (inPoly(s.pts, x, y)) offer(f, 3, b ? b[2] * b[3] : 1e9);
         }
@@ -722,7 +971,13 @@
     if (s.t === "line") return svg("polyline", { class: cls + " is-line", points: s.pts.map(function (p) { return p.join(","); }).join(" "), "stroke-width": s.w }, parent);
     if (s.t === "poly") return svg("polygon", { class: cls + " is-area", points: s.pts.map(function (p) { return p.join(","); }).join(" ") }, parent);
     if (s.t === "circle") return svg("circle", { class: cls, cx: s.c[0], cy: s.c[1], r: s.r }, parent);
-    if (s.t === "ring") return svg("circle", { class: cls + " is-ring", cx: s.c[0], cy: s.c[1], r: s.r, "stroke-width": s.w }, parent);
+    if (s.t === "ring") {
+      function ringCircle(r) {
+        if (r <= 0) return "";
+        return "M" + (s.c[0] - r) + " " + s.c[1] + "a" + r + " " + r + " 0 1 0 " + (r * 2) + " 0a" + r + " " + r + " 0 1 0 " + (-r * 2) + " 0Z";
+      }
+      return svg("path", { class: cls + " is-annulus", d: ringCircle(s.r + s.w / 2) + ringCircle(s.r - s.w / 2), "fill-rule": "evenodd" }, parent);
+    }
     return null;
   }
   function drawFeature(f, kind, parent) {
@@ -889,8 +1144,9 @@
     if (links.length) {
       var lw = el("span", { class: "pcbx-refs" });
       links.forEach(function (lk) {
+        if (!lk.to) { text("span", "", lk.label, lw); return; }
         var b = el("button", { type: "button", class: "pcbx-link", text: lk.label + " →" }, lw);
-        b.addEventListener("click", function () { goTo(lk.to[0], null, lk.to[1]); });
+        b.addEventListener("click", function () { goTo(lk.to[0], lk.toRev, lk.to[1]); });
       });
       fact("Connects to", lw);
     }
@@ -917,13 +1173,21 @@
   }
 
   function crossLinks(f) {
-    return (state.manifest.links || []).filter(function (l) { return l.from[0] === state.board.id && l.from[1] === f.ref; });
+    return (state.manifest.links || []).filter(function (l) {
+      return l.from[0] === state.board.id && (l.from[1] === f.ref || l.from[1] === f.id) && (!l.fromRev || l.fromRev === state.rev.id);
+    });
   }
   function goTo(boardId, revId, part) {
     var hit = locateEntry(boardId, revId);
     if (!hit) return;
     var cur = hit.board.revisions.filter(function (r) { return !r.archive; })[0] || hit.rev;
     selectBoard(boardId, revId || cur.id, { part: part }).then(function () { pushHash(); });
+  }
+
+  function receiptRow(list, label, value, mono) {
+    if (value === undefined || value === null || value === "") return;
+    text("dt", "", label, list);
+    text("dd", mono ? "pcbx-mono" : "", String(value), list);
   }
 
   function renderBoardSummary(loading) {
@@ -943,21 +1207,27 @@
     para(s1, r.status.detail);
     if (r.concept) para(s1, r.concept, "pcbx-p pcbx-note");
     if (r.changed) { var s2 = section(box, r.archive ? "What this revision changed" : "This revision"); para(s2, r.changed); }
-    if (b.connects && b.connects.length) {
+    var connects = r.connects || b.connects || [];
+    if (connects.length) {
       var s3 = section(box, "How it connects");
       var ul = el("ul", { class: "pcbx-ul" }, s3);
-      b.connects.forEach(function (c) {
+      connects.forEach(function (c) {
         var li = el("li", {}, ul);
         text("span", "", c.label, li);
-        var targets = (c.to || []).map(locateEntry).filter(Boolean);
+        var targets = (c.to || []).map(function (id) { return locateEntry(id, c.toRev); }).filter(Boolean);
         if (targets.length) {
           var go = el("span", { class: "pcbx-refs pcbx-refs--to" }, li);
           targets.forEach(function (target) {
             var a = el("button", { type: "button", class: "pcbx-link", text: target.board.label }, go);
-            a.addEventListener("click", function () { goTo(target.board.id); });
+            a.addEventListener("click", function () { goTo(target.board.id, c.toRev); });
           });
         }
       });
+    }
+    if (r.open && r.open.length) {
+      var open = section(box, "Still open");
+      var ol = el("ul", { class: "pcbx-ul" }, open);
+      r.open.forEach(function (item) { text("li", "", item, ol); });
     }
     if (!loading && state.data) {
       var d = state.data;
@@ -973,13 +1243,17 @@
     }
     var s5 = section(box, "Source receipt");
     var dl = el("dl", { class: "pcbx-facts pcbx-facts--receipt" }, s5);
-    function row(k, v, mono) { text("dt", "", k, dl); text("dd", mono ? "pcbx-mono" : "", v, dl); }
-    row("Native board", r.source.path, true);
-    row("SHA-256", r.source.sha256, true);
-    if (r.source.bundle) row("Pinned bundle", r.source.bundle, true);
-    if (r.size_mm) row("Size", r.size_mm[0] + " × " + r.size_mm[1] + " mm");
-    if (state.data && state.data.kicad) row("Copper layers", String(state.data.kicad.copper_layers));
-    (r.status.evidence || []).forEach(function (ev, i) { row(i ? "" : "Status from", ev); });
+    receiptRow(dl, "Native board", r.source.path, true);
+    receiptRow(dl, "SHA-256", r.source.sha256, true);
+    receiptRow(dl, "Pinned bundle", r.source.bundle, true);
+    receiptRow(dl, "Format", r.source.format);
+    (r.source.files || []).forEach(function (source) {
+      receiptRow(dl, "Source file", source.file, true);
+      receiptRow(dl, "SHA-256", source.sha256, true);
+    });
+    if (r.size_mm) receiptRow(dl, "Size", r.size_mm[0] + " × " + r.size_mm[1] + " mm");
+    if (state.data && state.data.kicad) receiptRow(dl, "Copper layers", state.data.kicad.copper_layers);
+    (r.status.evidence || []).forEach(function (ev, i) { receiptRow(dl, i ? "" : "Status from", ev); });
     if (b.chapters && b.chapters.length) {
       var s6 = el("p", { class: "pcbx-actions" }, box);
       b.chapters.forEach(function (c) { el("a", { class: "pcbx-btn", href: c.href, text: c.label }, s6); });
@@ -1071,6 +1345,7 @@
       if (i > 0) out[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
     });
     if (out.side) out.side = /^b/i.test(out.side) ? "B" : "F";
+    if (out.view !== "rendered" && out.view !== "drawing") delete out.view;
     return out;
   }
   function hashNow() {
@@ -1078,6 +1353,7 @@
     var parts = ["board=" + encodeURIComponent(state.board.id), "rev=" + encodeURIComponent(state.rev.id)];
     if (state.face === "B") parts.push("side=back");
     if (state.pinned) parts.push("part=" + encodeURIComponent(state.pinned.id));
+    if (state.appearance === "drawing" || state.preference === "rendered") parts.push("view=" + state.appearance);
     return "#" + parts.join("&");
   }
   function replaceHash() { var h = hashNow(); if (h !== location.hash) history.replaceState(null, "", h); }
@@ -1091,6 +1367,7 @@
         board: state.board && state.board.id, rev: state.rev && state.rev.id, face: state.face,
         pinned: state.pinned && state.pinned.id, hover: state.hover && state.hover.id,
         view: pz && pz.view, layers: Object.keys(state.layers).filter(function (k) { return state.layers[k]; }).sort(),
+        appearance: root.dataset.view, requestedAppearance: state.appearance,
         features: state.data ? state.data.features.length : 0, mirror: state.data && state.data.mirror,
         loaded: !!state.data
       };
