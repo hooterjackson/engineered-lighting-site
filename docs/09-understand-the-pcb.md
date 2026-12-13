@@ -11,6 +11,8 @@ hide:
 
 [Open the PCB build shopping checklist →](09a-pcb-build-bom.md){ .md-button }
 
+[See every board and revision in the PCB Explorer →](pcb-explorer/index.html#board=c12&rev=light-v0.2)
+
 Order the remaining parts for two fixtures: motors, optics, diffuser, mounting supplies and exact cable-side connectors. Check off purchases as you order; selection notes identify the items still needing a fit or specification decision.
 
 Everything the bench proved and [Doc 8](08-build-the-fixture.md) hand-soldered has been drawn as one
