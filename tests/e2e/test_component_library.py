@@ -415,7 +415,10 @@ def _collect(page):
     page.on("pageerror", lambda e: seen["errors"].append(str(e)))
     page.on("request", lambda r: seen["requests"].append(r.url))
     page.on("response", lambda r: seen["bad"].append("%d %s" % (r.status, r.url)) if r.status >= 400 else None)
-    page.on("requestfailed", lambda r: seen["bad"].append("failed %s" % r.url))
+    # Leaving a page cancels its in-flight fetches (the search index, a demo's data).
+    # A cancel is not a missing file, and 4xx/5xx responses are still caught above.
+    page.on("requestfailed", lambda r: seen["bad"].append("failed %s" % r.url)
+            if r.failure != "net::ERR_ABORTED" else None)
     return seen
 
 
