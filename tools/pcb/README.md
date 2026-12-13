@@ -101,3 +101,46 @@ Preview with the `els-site` configuration in `.claude/launch.json`.
   deploys. Review approval and merging belong to the owner.
 
 The branded successor is cut with `scripts/package_branded_learning.py`. It preserves the original electrical-baseline hashes in evidence, exports current native layer views, and leaves all flex input bytes unchanged.
+
+## PCB Explorer (`/pcb-explorer/`)
+
+`pcbx_build.py` writes the explorer's catalog, per-revision board data and layer
+art to `docs/assets/pcb-explorer/`, and the no-JavaScript catalog between the
+`pcbx:catalog` markers in `docs/pcb-explorer/index.html`. It is standard library
+only. `pcbx_kicad.py` reads a native `.kicad_pcb` (KiCad 6+ s-expressions) and
+draws each layer in native millimetres; `pcbx_content.py` holds every revision's
+pinned source, status wording and teaching text.
+
+```powershell
+python tools/pcb/pcbx_build.py build --hardware "$HARDWARE"
+python tools/pcb/pcbx_build.py check
+python tools/pcb/pcbx_build.py scan --rules "$PRIVATE_RULES" --site site
+```
+
+- **Sources.** Each revision names its native board by its path inside the
+  hardware repository and its SHA-256; `build` refuses any other bytes. Boards that
+  already have public native files (the main board, flex v0.3/v0.2, gimbal v0.2)
+  are read from this repository. The main board's explorer view reads Doc 9's
+  published `board.json`, `teaching.json` and layer art in place.
+- **Registration.** Art, pads, hit shapes and the mirrored back view share one
+  frame because they come from one parse. `build` also compares every exported pad
+  with KiCad's own IPC-D-356 export where the pinned package has one (main board,
+  pentagon carrier, both wraps) and stops on any pad more than 5 µm away; the
+  result is recorded per revision in `manifest.json`.
+- **What is drawn.** Copper, pads, tracks, arcs, vias, filled zones, mask
+  openings, legend and drawing-layer graphics. Text is not drawn, so a legend made
+  only of text has no layer. Nothing from 3D models, embedded files or project
+  settings is read.
+- **Status.** The codes in `pcbx_content.py` (built, fabricated, ordered,
+  delivered, design, archive) follow the latest attributable record. Records kept
+  in private or supplier folders are cited only by kind and month. Quote, order,
+  account and supplier item identifiers and correspondence never appear.
+- **Determinism and disclosure.** Run `build` twice and compare; the output is
+  byte-identical. `scan` checks the explorer output for local paths, hostnames,
+  supplier identifiers and, with `--rules`, the owner's private rules file, which
+  is never committed. `docs/assets/pcb-explorer/.gitattributes` keeps the hashed
+  files' bytes exact on every checkout.
+- **Adding a board.** Add a revision to `REVISIONS` (path, SHA-256, sides, status
+  with evidence) and a board to `FAMILIES`; reuse a content function or write one
+  that returns families, features and zoom groups. Then extend the pins in
+  `tests/e2e/test_pcb_explorer.py`.

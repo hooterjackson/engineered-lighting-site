@@ -9,6 +9,8 @@ hide:
 
 **Two complete fixtures · LIGHT v0.2 / cbb8d9fc · reviewed 13 September 2026**
 
+[See the boards these parts serve in the PCB Explorer →](pcb-explorer/index.html#board=c12&rev=light-v0.2)
+
 Check a required line when its full quantity for **both fixtures** is covered by an order, usable stock you will have in Canada, or an equivalent included part. If you choose an alternative below, also check the required line it replaces; that line will then leave the remaining-shopping list. Your checks save in this browser, independently of the [earlier bench checklist](bom-checklist.md). They do not sync between your phone and computer.
 
 **Selection notes matter:** “Specified” identifies the required part; it does not certify supplier stock or delivery. Rows saying “Select” or “Confirm” still need that decision before purchase. DigiKey Canada product links were checked on 13 September 2026 where an exact match or clearly labelled candidate was found. Prices, stock and delivery dates can change; verify them in the cart. A Canadian storefront does not mean the parts ship from a Canadian warehouse. Printed gimbal structures and diffuser supports are excluded.

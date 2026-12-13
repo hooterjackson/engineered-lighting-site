@@ -1,0 +1,3 @@
+# Generated, hash-pinned files: keep their exact bytes on every checkout
+# (core.autocrlf would otherwise break the SHA-256 in manifest.json).
+* -text
