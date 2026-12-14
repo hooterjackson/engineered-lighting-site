@@ -260,8 +260,9 @@ def test_nav_order_and_index_cover_every_slug():
         assert "  - %s:" % group in pages, group
     root = (DOCS / ".pages").read_text(encoding="utf-8").splitlines()
     entries = [l.strip() for l in root if l.strip().startswith("- ")]
-    assert entries[-1] == "- ...", 'awesome-pages "..." must stay last'
-    assert entries.index("- component-library") < entries.index("- Understand the boards:")
+    # Where the section sits in the notebook nav is the site shell's call (its own
+    # tests own "..." and the tab order); the library only needs to be in it.
+    assert "- component-library" in entries, "the library is in the site nav"
     index = source("index")
     for slug in COMPONENTS + ["tokens", "changelog"]:
         assert "](%s.md)" % slug in index, "the index does not link %s" % slug
