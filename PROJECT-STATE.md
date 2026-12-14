@@ -779,9 +779,15 @@ branch at 49f1693).**
   for the explorer and check that the LIGHT viewer is gone; the notebook checks
   are unchanged.
 
-**When this rebases (last, after the design-system and diagrams PRs).**
-- Remove `#parts`' remaining shell on Software.
-- Replace the stale image comment at the top of `docs/software/index.html`.
-- Point the README to `tools/diagrams/DIAGRAMS.md`.
+**Merged after the design-system (#11) and diagrams (#12) PRs.** The rebase onto
+them:
+- Software keeps the diagrams session's two drawings and lead-ins: "The loop" at
+  the top of How it works, "The parts" at the top of The build ladder, above the
+  rungs' `<details>`.
+- The "Every part" section is gone: its A1 figure went with the diagrams PR, and
+  its heading and sheet list with this one.
+- The page's top comment now says the drawings are SVGs drawn by
+  `tools/diagrams/software_diagrams.py`, and the README points to
+  `tools/diagrams/DIAGRAMS.md`.
 - PR #7 (the opening's cloud thinning) touches only `opening-journey.js`, so it
-  doesn't conflict.
+  doesn't conflict. PR #8 (the screenshot slots) is superseded.
