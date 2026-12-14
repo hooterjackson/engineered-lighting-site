@@ -591,9 +591,9 @@ def test_fallback_when_data_fails(page):
 
 def test_entry_points_from_hardware_and_the_notebook(page):
     page.goto("/hardware/")
-    link = page.locator('.hw-cta a[href="../pcb-explorer/"]')
-    assert link.count() == 1
-    assert page.locator("#el-pcb").count() == 1, "the LIGHT viewer mount is unchanged"
+    # Hardware opens into the explorer itself (the site pass, 13 Dec).
+    page.wait_for_selector('#pcbx[data-state="ready"]', timeout=20000)
+    assert page.locator("#el-pcb").count() == 0, "Hardware no longer mounts the LIGHT viewer"
     page.goto("/10-the-flex-circuits/")
     nav = page.locator('.md-nav a[href="../pcb-explorer/"]')
     assert nav.count() >= 1

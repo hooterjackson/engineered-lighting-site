@@ -769,12 +769,15 @@ branch at 49f1693).**
 
 `test_pcb_page.py` now finds the boards group inside the Hardware tab.
 
-**Waiting on other sessions.** Two tests that other sessions own still describe the
-old layout; the exact patches went to them through the coordinating session:
-- `test_pcb_explorer.py::test_entry_points_from_hardware_and_the_notebook` expects
-  the LIGHT viewer on `/hardware/`.
-- `test_component_library.py::test_nav_order_and_index_cover_every_slug` expects
-  `...` last in `docs/.pages`.
+**Two tests owned by other sessions** described the old layout:
+- `test_component_library.py::test_nav_order_and_index_cover_every_slug` expected
+  `...` last in `docs/.pages`. The design-system branch fixed it at 028bf8c, and
+  this branch is rebased onto that.
+- `test_pcb_explorer.py::test_entry_points_from_hardware_and_the_notebook` expected
+  the LIGHT viewer on `/hardware/`. The coordinator handed this one test to the site
+  pass, because no session owns the explorer now. Its `/hardware/` lines now wait
+  for the explorer and check that the LIGHT viewer is gone; the notebook checks
+  are unchanged.
 
 **When this rebases (last, after the design-system and diagrams PRs).**
 - Remove `#parts`' remaining shell on Software.
