@@ -186,6 +186,17 @@ html { accent-color: var(--el-amber); scrollbar-color: rgba(242,238,230,.18) tra
 .md-header__button.md-logo { padding-right: 0; }
 .md-header__button.md-logo :is(img, svg) { height: 1.1rem; width: auto; }
 
+/* Tabs — Vision · Hardware · Software, the front pages' three words, set in the
+   chrome voice. The tab a page belongs to is ink with an amber underline. */
+.md-tabs { background: var(--el-bg-0); color: var(--el-ink-2); border-bottom: 1px solid var(--el-line); }
+.md-tabs__link {
+  margin-top: 0.7rem; opacity: 1; color: var(--el-ink-2);
+  font-family: var(--el-mono); font-size: 0.55rem; letter-spacing: var(--el-track-chrome); text-transform: uppercase;
+  transition: color 120ms var(--el-ease, ease);
+}
+.md-tabs__link:is(:hover, :focus) { color: var(--el-amber); }
+.md-tabs__item--active .md-tabs__link { color: var(--el-ink); text-decoration: underline; text-decoration-color: var(--el-amber); text-underline-offset: 0.45em; text-decoration-thickness: 1px; }
+
 /* Search — a hairline slot, not a tinted pill */
 .md-search__form {
   background: rgba(242, 238, 230, 0.05);

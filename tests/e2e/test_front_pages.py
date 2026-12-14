@@ -24,7 +24,7 @@ MARKS = {"Works today", "Partly built", "Not built yet"}
 PAGES = (
     ("home", "/", None, "home"),
     ("vision", "/vision/", "Vision", None),
-    ("hardware", "/hardware/", "Hardware", '#el-pcb[data-state="ready"]'),
+    ("hardware", "/hardware/", "Hardware", '#pcbx[data-state="ready"]'),
     ("software", "/software/", "Software", None),
 )
 
@@ -39,15 +39,16 @@ def _collect_errors(page):
 def _wait_built(page, ready):
     if ready == "home":
         # With the opening on, its hint reads "Scroll" once the room scan is in;
-        # Skip intro then lands on the den. The den scene only runs while it is
-        # on screen, and its HUD shows the loop clock once its scan has loaded.
+        # Skip intro then lands on the overview. Either way the wordmark ends up
+        # drawn and shown in its slot above the three doors.
         if page.evaluate("document.documentElement.dataset.intro === 'on'"):
             page.wait_for_function(
                 "document.querySelector('.opening__hint').textContent === 'Scroll'", timeout=60000)
             page.locator(".skip-pill").click()
             page.wait_for_function("Math.abs(document.getElementById('den').getBoundingClientRect().top) < 2")
         page.wait_for_function(
-            "/^\\d\\d:\\d\\d$/.test(document.querySelector('.hud__clock').textContent)", timeout=30000)
+            "document.querySelector('.wordmark path') && document.querySelector('.wordmark').style.opacity === '1'",
+            timeout=30000)
     elif ready:
         page.wait_for_selector(ready, timeout=20000)
 
@@ -112,13 +113,28 @@ def test_home_doors(page):
     assert doors.count() == 3
     assert [doors.nth(i).get_attribute("href") for i in range(3)] == ["vision/", "hardware/", "software/"]
     assert page.locator("#doors .door__label").all_text_contents() == NAV
+    # Each door is a name, a headline, one sentence and its button: no extras.
+    for i in range(3):
+        door = doors.nth(i)
+        assert door.locator(".door__headline").count() == 1 and door.locator(".door__desc").count() == 1
+        assert door.locator(".door__open").count() == 1
+    assert page.locator(".door__path, .door__facts").count() == 0
+
+
+def test_home_is_the_doors_and_nothing_else(page):
+    # The overview is the wordmark and the three doors on black, then the footer:
+    # no section after the doors, and no den scene behind them.
+    page.goto("/?intro=0")
+    assert page.locator("#overview > section").count() == 1
+    assert page.locator("#overview > section").first.get_attribute("id") == "den"
+    assert page.locator("canvas").count() == 0, "nothing draws behind the doors"
+    assert page.locator("#idea, .hud, .den__scene").count() == 0
 
 
 def test_home_shows_the_load_error_copy_when_scans_are_unpublished(page):
     manifest = json.loads((SITE_ASSETS / "large-assets.json").read_text(encoding="utf-8"))
     for c in manifest["clouds"].values():
         c["present"] = False
-    manifest["den"]["present"] = False
     page.route("**/assets/site/large-assets.json",
                lambda route: route.fulfill(status=200, content_type="application/json", body=json.dumps(manifest)))
     requested = []
@@ -128,8 +144,6 @@ def test_home_shows_the_load_error_copy_when_scans_are_unpublished(page):
     page.wait_for_function(
         "document.querySelector('.opening__hint').textContent === 'Scan unavailable · scroll for the overview'",
         timeout=20000)
-    page.wait_for_function("document.querySelector('.hud__clock').textContent === 'Scan unavailable'",
-                           timeout=20000)
     assert requested == [], f"unpublished scans were requested: {requested}"
     assert errors == []
 
@@ -169,25 +183,56 @@ def test_vision_sweep_flips_text_on_lit_fields(page):
 
 # ---------------------------------------------------------------- Hardware
 
-def test_hardware_board_controls(page):
+def test_hardware_opens_into_the_pcb_explorer(page):
+    # /hardware/ hosts the explorer itself: its first screen is the board view,
+    # with the Hardware tab lit and no legacy LIGHT viewer.
     page.set_viewport_size({"width": 1440, "height": 900})
+    errors = _collect_errors(page)
     page.goto("/hardware/")
-    page.wait_for_selector('#el-pcb[data-state="ready"]', timeout=20000)
-    flip = page.locator('[data-board="flip"]')
-    assert flip.text_content() == "Show back"
-    flip.click()
-    assert page.evaluate("window.elPcb.getState().face") == "B"
-    assert flip.text_content() == "Show front"
-    refs = page.locator(".hw-list__refs .el-pcb-ref")
-    assert refs.all_text_contents() == ["U1", "J2", "J8", "J9", "J12", "J13"]
+    page.wait_for_selector('#pcbx[data-state="ready"]', timeout=20000)
+    assert page.locator("#el-pcb").count() == 0
+    assert page.locator('nav[aria-label="Site"] a[aria-current="page"]').all_text_contents() == ["Hardware"]
+    assert page.locator(".pcbx-board").count() >= 5, "the board catalog is filled"
+    assert page.locator('[data-pcbx="canvas"] svg').count() >= 1
+    assert page.locator(".pcbx-app").bounding_box()["y"] < 900, "the explorer starts on the first screen"
+    # The explorer's hash links work here as on its own page.
+    page.goto("/hardware/#board=z7-pentagon&rev=r1")
+    page.wait_for_function(
+        "document.querySelector('[data-pcbx=\"board-title\"]').textContent.includes('pentagon')", timeout=20000)
+    assert errors == []
 
 
-def test_hardware_runbook_links_resolve(page):
+def test_pcb_explorer_deep_links_still_work(page):
+    page.goto("/pcb-explorer/#board=z7-pentagon&rev=r1&side=F")
+    page.wait_for_selector('#pcbx[data-state="ready"]', timeout=20000)
+    page.wait_for_function(
+        "document.querySelector('[data-pcbx=\"board-title\"]').textContent.includes('pentagon')", timeout=20000)
+
+
+def _pcbx_hooks(html):
+    app = re.search(r'<div class="pcbx-app" hidden>(.*?)\n  </div>\n', html, re.S)
+    assert app, "no .pcbx-app block"
+    return re.findall(r'data-pcbx="([a-z-]+)"', app.group(1))
+
+
+def test_hardware_keeps_the_explorer_markup():
+    # Hardware repeats the explorer page's app skeleton; explorer.js finds its
+    # parts by data-pcbx, so the two must carry the same hooks in the same order.
+    hardware = (DOCS / "hardware" / "index.html").read_text(encoding="utf-8")
+    explorer = (DOCS / "pcb-explorer" / "index.html").read_text(encoding="utf-8")
+    assert _pcbx_hooks(hardware) == _pcbx_hooks(explorer)
+    for page_html in (hardware, explorer):
+        assert 'id="pcbx" data-manifest="../assets/pcb-explorer/manifest.json"' in page_html
+
+
+def test_hardware_links_every_chapter(page):
     page.goto("/hardware/")
-    hrefs = page.eval_on_selector_all(".runbook", "els => els.map(a => a.href)")
-    assert len(hrefs) == 12
+    hrefs = page.eval_on_selector_all("#docs .runbook", "els => els.map(a => a.href)")
     for href in hrefs:
         assert page.request.get(href).status == 200, href
+    linked = {h.rstrip("/").rsplit("/", 1)[-1] for h in hrefs}
+    chapters = {p.stem for p in DOCS.glob("*.md")}
+    assert chapters <= linked, f"Hardware does not link {sorted(chapters - linked)}"
 
 
 # ---------------------------------------------------------------- Software
@@ -212,6 +257,13 @@ def test_software_keeps_its_honesty_rules(page):
         "Works today"] + ["Partly built"] * 5 + ["Not built yet", "Partly built"]
     assert page.locator('[data-privacy="private"] img').count() == 0, "private drawing published"
     assert page.locator('a[href*="/software/architecture"]').count() == 0, "architecture page is not hosted"
+    # One way to the design system, near the top: inside the introduction.
+    ds = page.locator('.sw-intro a[href="../component-library/"]')
+    assert ds.count() == 1
+    assert page.request.get(ds.evaluate("a => a.href")).status == 200
+    img = ds.locator("img")
+    img.evaluate("img => img.complete || new Promise(r => img.onload = img.onerror = r)")
+    assert img.evaluate("img => img.naturalWidth") > 0
     drawings = page.locator(".diagram img")
     assert drawings.count() >= 1
     for i in range(drawings.count()):
@@ -220,7 +272,41 @@ def test_software_keeps_its_honesty_rules(page):
         assert drawings.nth(i).evaluate("img => img.naturalWidth") > 0, "a published drawing is missing"
 
 
+# ---------------------------------------------------------------- navigation
+
+def test_notebook_pages_share_the_front_nav(page):
+    # Every Material page carries the front pages' three words as tabs, each
+    # linking to its front page, with the page's own tab active.
+    for path, active in (("/notebook/", "Hardware"), ("/03-build-the-gimbal/", "Hardware"),
+                         ("/10-the-flex-circuits/", "Hardware"), ("/component-library/", "Software")):
+        page.goto(path)
+        tabs = page.locator(".md-tabs__link")
+        assert [t.strip() for t in tabs.all_text_contents()] == NAV, path
+        hrefs = [tabs.nth(i).evaluate("a => new URL(a.href).pathname") for i in range(3)]
+        assert hrefs == ["/vision/", "/hardware/", "/software/"], path
+        on = page.locator(".md-tabs__item--active .md-tabs__link")
+        assert [t.strip() for t in on.all_text_contents()] == [active], path
+
+
+def test_front_pages_link_back_home():
+    # The wordmark goes Home: every front page's back link and Material's logo.
+    for d in ("vision", "hardware", "software"):
+        html = (DOCS / d / "index.html").read_text(encoding="utf-8")
+        assert '<a href="../#den" class="back-link">' in html, d
+
+
 # ---------------------------------------------------------------- guards
+
+def test_front_pages_have_no_placeholders():
+    front = [DOCS / "index.html"] + [DOCS / d / "index.html" for d in ("vision", "hardware", "software")]
+    for p in front:
+        text = p.read_text(encoding="utf-8")
+        assert "data-slot" not in text, f"{p}: an empty image slot"
+        words = re.sub(r"<[^>]+>", " ", text)  # visible copy, not attributes such as an input's placeholder
+        # "Still to come" is honest status copy; a picture "to come" is a placeholder.
+        assert not re.search(r"\b(screenshot|image|photo|picture|drawing|video)s? to come\b|coming soon|lorem ipsum",
+                             words, re.I), f"{p}: placeholder copy"
+
 
 def test_no_prototype_files_or_private_links_ship():
     assert SITE.is_dir()
@@ -241,7 +327,7 @@ def test_large_asset_manifest_matches_the_files():
     manifest = json.loads((SITE_ASSETS / "large-assets.json").read_text(encoding="utf-8"))
     entries = [(c["present"], part["path"], part["bytes"])
                for c in manifest["clouds"].values() for part in c["parts"]]
-    entries.append((manifest["den"]["present"], manifest["den"]["path"], manifest["den"]["bytes"]))
+    assert "den" not in manifest, "the den scan is not published"
     for film in manifest["films"]:
         entries += [(film["present"], film["video"], None), (film["present"], film["poster"], None)]
     for present, rel, size in entries:
@@ -249,6 +335,10 @@ def test_large_asset_manifest_matches_the_files():
         assert f.exists() == present, f"{rel}: manifest says present={present}"
         if present and size is not None:
             assert f.stat().st_size == size, f"{rel}: {f.stat().st_size} bytes, manifest says {size}"
+    # Every scan binary that ships is one the manifest lists.
+    listed = {rel for _, rel, _ in entries}
+    shipped = {p.relative_to(SITE_ASSETS).as_posix() for p in (SITE_ASSETS / "scans").rglob("*") if p.is_file()}
+    assert shipped <= listed, f"unlisted scans ship: {sorted(shipped - listed)}"
     vision = (DOCS / "vision" / "index.html").read_text(encoding="utf-8")
     for film in manifest["films"]:
         assert f'"../assets/site/{film["video"]}"' in vision

@@ -4,97 +4,153 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hardware · Engineered Lighting</title>
-<meta name="description" content="LIGHT v0.2, the integrated fixture board: an interactive viewer of the real eight-layer PCB, and the build runbooks.">
+<meta name="description" content="Every board in the Engineered Lighting fixture, in the PCB Explorer, and the notebook that builds it: runbooks, the PCB chapter, the flex circuits and the parts lists.">
 <link rel="icon" href="../assets/el-favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site/site.css">
-<link rel="stylesheet" href="../stylesheets/pcb.css">
+<link rel="stylesheet" href="../pcb-explorer/explorer.css">
 <link rel="stylesheet" href="../assets/site/hardware.css">
+<!-- Hardware hosts the PCB Explorer itself: the same script and board data as
+     /pcb-explorer/, which stays the explorer's own page and keeps its deep links.
+     pcb-viewer.js only shares its pan/zoom core here (window.elPcbKit). The
+     .pcbx-app block below must keep the explorer page's data-pcbx hooks;
+     tests/e2e/test_front_pages.py compares the two pages. -->
 <script src="../js/pcb-viewer.js" defer></script>
-<script src="../assets/site/js/hardware.js" defer></script>
+<script src="../pcb-explorer/explorer.js" defer></script>
 </head>
 <body>
-<main class="el-hw is-minimal">
+<main class="pcbx hw" id="pcbx" data-manifest="../assets/pcb-explorer/manifest.json" data-state="nojs">
 
-  <section class="hw-hero" aria-label="The LIGHT v0.2 board">
-    <div class="hw-board">
-      <div class="md-typeset">
-        <!-- The repo's own Doc 9 viewer and data (docs/js/pcb-viewer.js), shown board-only. -->
-        <div id="el-pcb" class="el-pcb" data-base="../assets/pcb/light-v0.1/" data-state="nojs" data-face="F" data-preset="components" data-selected="">
-          <div class="el-pcb-fallback">
-            <p>The board viewer needs JavaScript. The <a href="../09-understand-the-pcb/">full PCB chapter</a> explains every part without it, and the <a href="../assets/pcb/light-v0.1/downloads/schematic.pdf">schematic PDF</a> has every sheet.</p>
-          </div>
+  <header class="page-head">
+    <a href="../#den" class="back-link"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8H3M7.25 3.75 3 8l4.25 4.25" stroke="currentColor" stroke-width="1.5"></path></svg>Engineering</a>
+    <nav aria-label="Site" class="site-nav">
+      <a href="../vision/">Vision</a>
+      <a href="./" aria-current="page">Hardware</a>
+      <a href="../software/">Software</a>
+    </nav>
+  </header>
+
+  <div class="hw-intro">
+    <h1>Every board in the fixture.</h1>
+    <p class="hw-lede">Drawn from the native CAD. Choose a board, then hover or tap a part to see what it is, what it does there and where it connects.</p>
+    <a href="#docs" class="hw-jump">Build documentation<span aria-hidden="true">↓</span></a>
+  </div>
+
+  <div class="pcbx-app" hidden>
+    <nav class="pcbx-catalog" aria-label="Boards">
+      <div class="pcbx-catalog__list" data-pcbx="catalog"></div>
+    </nav>
+
+    <section class="pcbx-stage" aria-label="Board layout">
+      <div class="pcbx-bar" data-pcbx="bar">
+        <div class="pcbx-bar__title">
+          <span class="pcbx-bar__board" data-pcbx="board-title"></span>
+          <label class="pcbx-rev"><span class="vh">Revision</span><select data-pcbx="rev"></select></label>
+          <span class="pcbx-status" data-pcbx="status"></span>
         </div>
+        <div class="pcbx-bar__tools">
+          <div class="pcbx-seg" role="group" aria-label="Side" data-pcbx="sides"></div>
+          <div class="pcbx-seg" role="group" aria-label="Board appearance" data-pcbx="appearance">
+            <button type="button" class="pcbx-seg__btn" data-view="rendered" aria-pressed="false">Rendered</button>
+            <button type="button" class="pcbx-seg__btn" data-view="drawing" aria-pressed="true">Drawing</button>
+          </div>
+          <details class="pcbx-pop" data-pcbx="layers-pop">
+            <summary class="pcbx-btn">Layers</summary>
+            <div class="pcbx-pop__body" data-pcbx="layers"></div>
+          </details>
+          <details class="pcbx-pop" data-pcbx="show-pop">
+            <summary class="pcbx-btn">Show</summary>
+            <div class="pcbx-pop__body" data-pcbx="kinds"></div>
+          </details>
+          <span class="pcbx-bar__zoom">
+            <button type="button" class="pcbx-btn pcbx-btn--icon" data-pcbx="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+            <button type="button" class="pcbx-btn pcbx-btn--icon" data-pcbx="zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+            <button type="button" class="pcbx-btn" data-pcbx="fit" title="Fit the whole board (0)">Fit</button>
+          </span>
+        </div>
+        <div class="pcbx-groups" data-pcbx="groups" hidden></div>
       </div>
-    </div>
-
-    <header class="page-head hw-head">
-      <a href="../#den" class="back-link"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13.5 8H3M7.25 3.75 3 8l4.25 4.25" stroke="currentColor" stroke-width="1.5"></path></svg>Engineering</a>
-      <nav aria-label="Site" class="site-nav">
-        <a href="../vision/">Vision</a>
-        <a href="./" aria-current="page">Hardware</a>
-        <a href="../software/">Software</a>
-      </nav>
-    </header>
-
-    <div class="hw-copy">
-      <h1>The whole fixture on one board.</h1>
-      <div class="hw-unlocks">
-        <span class="label label--meta">What it unlocks</span>
-        <ul class="hw-list">
-          <li><span class="hw-list__n">01</span><span class="hw-list__text"><span class="hw-list__name">Zigbee</span><span class="hw-list__desc">The ESP32-C6 radio joins the home network directly.</span></span><span class="hw-list__refs"><span class="el-pcb-ref" data-pcb-ref="U1">U1</span></span></li>
-          <li><span class="hw-list__n">02</span><span class="hw-list__text"><span class="hw-list__name">Six radial zones</span><span class="hw-list__desc">Tunable white around the fixture, warm, neutral and cool in each.</span></span><span class="hw-list__refs"><span class="el-pcb-ref" data-pcb-ref="J2">J2</span></span></li>
-          <li><span class="hw-list__n">03</span><span class="hw-list__text"><span class="hw-list__name">One downward zone</span><span class="hw-list__desc">Its own ring of light below the fixture.</span></span><span class="hw-list__refs"><span class="el-pcb-ref" data-pcb-ref="J8">J8</span></span></li>
-          <li><span class="hw-list__n">04</span><span class="hw-list__text"><span class="hw-list__name">A three-LED spotlight</span><span class="hw-list__desc">Each LED on its own constant-current driver.</span></span><span class="hw-list__refs"><span class="el-pcb-ref" data-pcb-ref="J9">J9</span></span></li>
-          <li><span class="hw-list__n">05</span><span class="hw-list__text"><span class="hw-list__name">Two CAN motor outputs</span><span class="hw-list__desc">Pan and tilt for the gimbal.</span></span><span class="hw-list__refs"><span class="el-pcb-ref" data-pcb-ref="J12">J12</span><span class="el-pcb-ref" data-pcb-ref="J13">J13</span></span></li>
-        </ul>
-        <p class="hw-closing">Together, a single fixture that can compose nearly infinite light scenes.</p>
+      <div class="pcbx-canvas-wrap">
+        <div class="pcbx-canvas" data-pcbx="canvas" tabindex="0" role="application" aria-roledescription="board view"
+             aria-label="Board view. Arrow keys pan, plus and minus zoom, 0 fits, F flips the board, Escape clears the pinned part."
+             aria-describedby="pcbx-hint"></div>
+        <div class="pcbx-tip" data-pcbx="tip" hidden></div>
+        <div class="pcbx-loading" data-pcbx="loading" hidden>Loading the board…</div>
       </div>
-      <nav aria-label="Next" class="hw-cta">
-        <a href="#runbooks" class="btn btn--primary" data-scroll-to="runbooks"><span>Runbooks</span><span aria-hidden="true">↓</span></a>
-        <a href="../09-understand-the-pcb/" class="btn btn--ghost"><span>Full PCB chapter</span><span aria-hidden="true" class="btn__arrow">→</span></a>
-        <a href="../pcb-explorer/" class="btn btn--quiet"><span>Every board, in the PCB Explorer</span><span aria-hidden="true" class="btn__arrow">→</span></a>
-      </nav>
-    </div>
+      <p class="pcbx-render-caption label label--meta" data-pcbx="render-caption" hidden>Rendered from CAD · not a photograph<span data-pcbx="render-note"></span></p>
+      <p class="pcbx-hint" id="pcbx-hint">Drag to pan · scroll or pinch to zoom · hover to preview · click or tap to pin · arrow keys pan · F flips · 0 fits</p>
+      <p class="vh" aria-live="polite" data-pcbx="live"></p>
+    </section>
 
-    <div class="hw-ctrl">
-      <button type="button" class="hw-ctrl__btn" data-board="flip">Show back</button>
-      <button type="button" class="hw-ctrl__btn" data-board="fit">Fit</button>
-    </div>
-  </section>
+    <aside class="pcbx-inspector" aria-label="Inspector">
+      <details class="pcbx-render-source" data-pcbx="render-source" hidden>
+        <summary>How this image was made</summary>
+        <dl class="pcbx-facts pcbx-facts--receipt" data-pcbx="render-facts"></dl>
+      </details>
+      <div class="pcbx-detail" data-pcbx="detail" aria-live="polite"></div>
+      <div class="pcbx-parts">
+        <label class="pcbx-search">
+          <span class="label label--meta">Find a part or feature</span>
+          <input type="search" data-pcbx="search" autocomplete="off" spellcheck="false" placeholder="Reference, part, net or role">
+        </label>
+        <p class="pcbx-parts__count label label--meta" data-pcbx="count"></p>
+        <ul class="pcbx-parts__list" data-pcbx="list"></ul>
+      </div>
+    </aside>
+  </div>
 
-  <section id="runbooks" class="runbooks" aria-labelledby="runbooks-h">
-    <div class="runbooks__head">
-      <h2 id="runbooks-h">Runbooks</h2>
-      <span class="label label--meta">In build order · bench bring-up</span>
-    </div>
-    <div class="runbooks__grid">
-      <div class="runbooks__group">
+  <div class="pcbx-static hw-static" data-pcbx="static">
+    <p>The board explorer needs JavaScript. The <a href="../pcb-explorer/">PCB Explorer page</a> lists every board, revision and status, each with a still drawing from its native file.</p>
+  </div>
+
+  <section id="docs" class="hw-docs" aria-labelledby="docs-h">
+    <h2 id="docs-h">Build documentation</h2>
+    <div class="hw-docs__groups">
+      <div class="hw-docs__group">
         <h3>Build the gimbal</h3>
         <a class="runbook" href="../03-build-the-gimbal/"><span class="runbook__n">03</span><span class="runbook__text"><span class="runbook__title">Build the gimbal</span><span class="runbook__desc">Ten bench stages: motors answering on CAN by stage 4, a balanced aimed head by stage 8.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../03c-prove-the-bus/"><span class="runbook__n">3c</span><span class="runbook__text"><span class="runbook__title">Prove the bus</span><span class="runbook__desc">Bring up CAN and confirm both motors answer.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
         <a class="runbook" href="../03a-wire-the-bench/"><span class="runbook__n">3a</span><span class="runbook__text"><span class="runbook__title">Wire the bench</span><span class="runbook__desc">Connector-level wiring for the gimbal bench.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
         <a class="runbook" href="../03b-print-the-frame/"><span class="runbook__n">3b</span><span class="runbook__text"><span class="runbook__title">Print the frame</span><span class="runbook__desc">The printed frame that carries the motors and payload.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
-        <a class="runbook" href="../03c-prove-the-bus/"><span class="runbook__n">3c</span><span class="runbook__text"><span class="runbook__title">Prove the bus</span><span class="runbook__desc">Bring up CAN and confirm both motors answer.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
       </div>
-      <div class="runbooks__group">
-        <h3>Build the fixture</h3>
+      <div class="hw-docs__group">
+        <h3>Build the bench</h3>
         <a class="runbook" href="../04-full-fixture-bench/"><span class="runbook__n">04</span><span class="runbook__text"><span class="runbook__title">Full fixture bench</span><span class="runbook__desc">One ESP32-C6 running 21 tunable-white channels, the spotlight and the gimbal in ESPHome.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
         <a class="runbook" href="../04a-wire-the-zones/"><span class="runbook__n">4a</span><span class="runbook__text"><span class="runbook__title">Wire the zones</span><span class="runbook__desc">The ambient zones, connector by connector.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
         <a class="runbook" href="../04b-wire-the-spotlight/"><span class="runbook__n">4b</span><span class="runbook__text"><span class="runbook__title">Wire the spotlight</span><span class="runbook__desc">The constant-current spotlight driver and its wiring.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="hw-docs__group">
+        <h3>Aim it, then program it</h3>
+        <a class="runbook" href="../05-teach-it-to-aim/"><span class="runbook__n">05</span><span class="runbook__text"><span class="runbook__title">Teach it to aim</span><span class="runbook__desc">The perception plan for the spotlight: cameras, ground-plane tracking and beam self-calibration.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../06-message-contract/"><span class="runbook__n">06</span><span class="runbook__text"><span class="runbook__title">The message contract</span><span class="runbook__desc">Topics, schemas, units and watchdogs that every component is meant to obey.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../07-building-the-software/"><span class="runbook__n">07</span><span class="runbook__text"><span class="runbook__title">Building the software</span><span class="runbook__desc">The planned stack, repo layout and hardware-free testing.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="hw-docs__group">
+        <h3>Make it permanent</h3>
         <a class="runbook" href="../08-build-the-fixture/"><span class="runbook__n">08</span><span class="runbook__text"><span class="runbook__title">Build the fixture</span><span class="runbook__desc">Six steps from breadboard to a hand-soldered fixture that screws into a lamp socket.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
       </div>
-      <div class="runbooks__group">
-        <h3>Board, wiring and parts</h3>
-        <a class="runbook" href="../09-understand-the-pcb/"><span class="runbook__n">09</span><span class="runbook__text"><span class="runbook__title">Understand the PCB</span><span class="runbook__desc">The full chapter: 262 features, the 20-sheet schematic, the parts list and KiCad sources.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+      <div class="hw-docs__group">
+        <h3>Understand the boards</h3>
+        <a class="runbook" href="../09-understand-the-pcb/"><span class="runbook__n">09</span><span class="runbook__text"><span class="runbook__title">Understand the PCB</span><span class="runbook__desc">The main board chapter: its features, the schematic, the parts list and KiCad sources.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
         <a class="runbook" href="../09a-pcb-build-bom/"><span class="runbook__n">9a</span><span class="runbook__text"><span class="runbook__title">PCB build shopping list</span><span class="runbook__desc">Parts for two complete fixtures alongside the assembled boards.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
-        <a class="runbook" href="../10-the-flex-circuits/"><span class="runbook__n">10</span><span class="runbook__text"><span class="runbook__title">The flex circuits</span><span class="runbook__desc">Three passive flexible circuits that replace the hand-cut wiring.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../10-the-flex-circuits/"><span class="runbook__n">10</span><span class="runbook__text"><span class="runbook__title">The flex circuits</span><span class="runbook__desc">Passive flexible circuits that replace the hand-cut wiring.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="hw-docs__group">
+        <h3>Parts</h3>
         <a class="runbook" href="../bom-checklist/"><span class="runbook__n">BoM</span><span class="runbook__text"><span class="runbook__title">BoM checklist</span><span class="runbook__desc">Everything the series tells you to buy, with progress saved in your browser.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <div class="hw-docs__group">
+        <h3>Background</h3>
+        <a class="runbook" href="../01-how-we-got-here/"><span class="runbook__n">01</span><span class="runbook__text"><span class="runbook__title">How we got here</span><span class="runbook__desc">The first round of gimbal research, kept as an archive.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../02-choosing-the-motors/"><span class="runbook__n">02</span><span class="runbook__text"><span class="runbook__title">Choosing the motors</span><span class="runbook__desc">Why smart CAN actuators won.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../00b-ai-native-workflow/"><span class="runbook__n">AI</span><span class="runbook__text"><span class="runbook__title">Work with an AI agent</span><span class="runbook__desc">The one-time setup for each stage's agent prompt, and the one hard safety rule.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
+        <a class="runbook" href="../notebook/"><span class="runbook__n">All</span><span class="runbook__text"><span class="runbook__title">The whole notebook</span><span class="runbook__desc">Every chapter in reading order.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <footer class="site-foot">
-    <span>Engineered lighting · hardware notebook</span>
-    <span>Board viewer and data from Doc 9 · not an as-built photo</span>
+    <span>Engineered lighting · hardware</span>
+    <span>Layout, pads and nets from pinned CAD, CAM and circuit records · not photographs</span>
   </footer>
 </main>
 </body>

@@ -104,16 +104,6 @@ button { font: inherit; }
 .btn--quiet:hover { color: var(--fg-0); }
 .btn__arrow { color: var(--fg-2); }
 
-/* ---- Owner-supplied image slots. Every slot carries data-slot; diagram slots
-   also carry data-privacy ("private" until the owner says otherwise, or
-   "public-candidate"). Swap a slot for an <img> once the file is approved. ---- */
-.slot {
-  position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px;
-  padding: 16px; background: var(--panel-1); border: 1px dashed rgba(255, 255, 255, 0.16);
-  font-family: var(--mono); font-size: 11px; line-height: 1.5; letter-spacing: 0.08em; color: var(--fg-3);
-}
-.slot__tag { text-transform: uppercase; letter-spacing: 0.14em; color: var(--fg-2); }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

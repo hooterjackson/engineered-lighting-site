@@ -17,6 +17,9 @@ theme:
       primary: custom
       accent: custom
   features:
+    # Vision · Hardware · Software as tabs, the same three words as the front
+    # pages' nav; docs/.pages puts every chapter under one of them.
+    - navigation.tabs
     - navigation.footer
     - navigation.top
     - toc.follow

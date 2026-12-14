@@ -1,6 +1,9 @@
-/* Vision (/vision/). Text column 776px; films and pull quotes break out wider.
-   The light/shadow sweep (vision.js) reveals the .field layers behind the
-   content and flips text to dark where its centre sits on a lit field. */
+/* Vision (/vision/). Below 1280px: one 776px text column; films and pull
+   quotes break out wider. From 1280px: the text spans the films' 1328px, with
+   each section's number and heading in a left rail and the prose at a reading
+   measure on the right. The light/shadow sweep (vision.js) reveals the .field
+   layers behind the content and flips text to dark where its centre sits on a
+   lit field. */
 
 html { scroll-behavior: smooth; }
 .vision { padding-bottom: 28px; isolation: isolate; }
@@ -38,7 +41,7 @@ html { scroll-behavior: smooth; }
 .film__toggle:hover { background: rgba(255, 255, 255, 0.08); }
 .film[data-missing] .film__toggle { display: none; }
 
-/* ---- The 776px column ---- */
+/* ---- The text column (776px below 1280px) ---- */
 .col { max-width: 776px; margin: 0 auto; padding: 112px 24px 0; display: flex; flex-direction: column; gap: 22px; }
 .col--intro { padding-top: clamp(56px, 6vw, 88px); gap: 24px; }
 .col--essay { padding-top: 96px; }
@@ -53,7 +56,8 @@ html { scroll-behavior: smooth; }
 .col .note__p--dim { color: var(--fg-2); }
 
 .toc { display: block; padding-top: 64px; }
-.toc__h { margin: 0 0 12px; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+/* .col .toc__h, not .toc__h: `.col h2` would otherwise set it at display size. */
+.col .toc__h { margin: 0 0 12px; font-family: var(--mono); font-weight: 400; font-size: 11px; line-height: 1.4; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
 .toc__list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 0 32px; }
 .toc__list li { border-top: 1px solid var(--line); }
 .toc__list a { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 8px; padding: 10px 0; font-size: 15px; line-height: 1.4; color: var(--fg-1); }
@@ -129,5 +133,33 @@ html { scroll-behavior: smooth; }
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
 }
 .toc-pill:hover { background: rgba(255, 255, 255, 0.08); opacity: 1; }
+
+/* ---- Wide screens: rail and reading column, as wide as the films ----
+   Prefixed with .vision so these beat the column's own `.col p` and `.sec > h3`. */
+@media (min-width: 1280px) {
+  .vision { --measure: 47rem; --rail-gap: 64px; }
+  .vision .col { max-width: 1328px; padding-left: var(--gutter); padding-right: var(--gutter); }
+  /* Block flow instead of flex, so the rail can float beside the prose. */
+  .vision .col--intro, .vision .col--essay, .vision .sec { display: flow-root; }
+  .vision .col--intro > *, .vision .col--essay > *, .vision .toc > *, .vision .sec > * { margin-left: calc(100% - var(--measure)); }
+  .vision .col--intro > * + *, .vision .col--essay > * + *, .vision .sec > * + * { margin-top: 22px; }
+  .vision .sec > h3 { margin-top: 32px; }
+  .vision .col--intro > .label, .vision .toc > .toc__h, .vision .sec > .label, .vision .sec > h2 {
+    float: left; clear: left; width: calc(100% - var(--measure) - var(--rail-gap)); margin: 0;
+  }
+  .vision .sec > .label + h2 { margin-top: 12px; }
+  .vision .sec > h2 { font-size: clamp(34px, 3.2vw, 52px); line-height: 1.02; }
+  .vision .toc__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The essay opens with its lead at full width. */
+  .vision .col--essay > .lead { margin-left: 0; max-width: 34em; }
+  /* Pull quotes run the full width, clear of the rail. */
+  .vision .sec > .quote { clear: both; left: auto; transform: none; width: auto; margin: clamp(40px, 6vw, 96px) 0; }
+  /* The architecture layers and the four flows go two-up across the full width. */
+  .vision #architecture > .layers { clear: both; margin-left: 0; padding-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; }
+  .vision #flows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 48px; align-items: start; }
+  .vision #flows > * { margin: 0; }
+  .vision #flows > .label, .vision #flows > h2 { float: none; width: auto; grid-column: 1 / -1; }
+  .vision #flows > .label + h2 { margin-top: -28px; }
+}
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
