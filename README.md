@@ -18,9 +18,11 @@ Every push to `main` builds with `--strict` and deploys to GitHub Pages via
 
 Adding a chapter: drop `09-whatever.md` (numeric prefix, H1 title, optional
 `title:` front matter for the sidebar) into `docs/` — the nav picks it up
-automatically; no config edits needed. A chapter that belongs in a titled
-sidebar group is listed explicitly in `docs/.pages` above its `...` catch-all;
-anything unlisted lands after the last group.
+automatically; no config edits needed. Every Material page shows the front pages'
+three words, Vision · Hardware · Software, as tabs; `docs/.pages` puts the chapters
+under Hardware and the component library under Software. A chapter that belongs in
+a titled sidebar group is listed explicitly in `docs/.pages` above the `...`
+catch-all inside Hardware; anything unlisted lands after Hardware's last group.
 
 ## The component library
 
@@ -39,14 +41,17 @@ pages (`docs/index.html`, `docs/<page>/index.html`) built from the owner's Claud
 Design handoff. MkDocs copies them through untouched, so Material's CSS and JS
 never load on them. The notebook landing that used to be `/` is now `/notebook/`.
 
+Each page has one job; DESIGN.md §6a lists them. `/hardware/` hosts the PCB
+Explorer (its script and stylesheet load from `/pcb-explorer/`) above the build
+documentation, and `/software/` links the component library from its introduction.
+
 Their shared assets live in `docs/assets/site/`: `site.css` (tokens, nav, footer),
 one stylesheet per page, `js/`, self-hosted IBM Plex and three.js r160, and the
-large binaries listed in `large-assets.json` (apartment point clouds, the den
-scan, the Vision films). A binary marked `"present": false` is never requested;
-the page shows its load-error copy instead. `tools/site/den_scan.py` rebuilds the
-den scan from its source pack. Images the owner has yet to supply are marked in
-the HTML with `data-slot` (diagram slots also carry `data-privacy`); replace a slot
-with an `<img>` once the image is approved for publication.
+large binaries listed in `large-assets.json` (the opening's apartment point clouds
+and the Vision films). A binary marked `"present": false` is never requested;
+the page shows its load-error copy instead. The front pages carry no placeholders:
+an image goes in once it is approved for publication, and until then there is no
+slot for it.
 
 Chapter `- [ ]` checklists are interactive on the site (state in the
 reader's browser, keyed by page slug + item position) — reordering or

@@ -434,7 +434,10 @@ def test_built_page_and_footer():
     nxt9a = re.search(r'md-footer__link--next.*?md-ellipsis">([^<]+)<', shopping, re.S)
     assert nxt9a and "Flex Circuits" in nxt9a.group(1), "Doc 10 follows Doc 9a"
     flex = (SITE / "10-the-flex-circuits" / "index.html").read_text(encoding="utf-8")
-    assert "md-footer__link--next" not in flex, "Doc 10 must be the last page"
+    # Doc 10 closes the notebook. With the notebook's tabs the footer may lead on to
+    # the Software tab's first page, but never to another chapter.
+    nxt10 = re.search(r'md-footer__link--next" aria-label="Next: ([^"]+)"', flex)
+    assert not nxt10 or not re.match(r"\d", nxt10.group(1)), "Doc 10 must be the last chapter"
 
 
 def test_central_connector_matches_upper_insertion_contacts():

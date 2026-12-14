@@ -72,7 +72,11 @@ def test_nav_footer_and_last_entry(page):
     page.goto("/08-build-the-fixture/")
     nxt = page.locator(".md-footer__link--next .md-ellipsis")
     assert "Understand the PCB" in nxt.first.text_content()
-    last = page.locator(".md-nav--primary > .md-nav__list > .md-nav__item").last
+    # The chapters sit under the Hardware tab (docs/.pages); within it the boards
+    # group closes the reading sequence.
+    hardware = page.locator(".md-nav--primary > .md-nav__list > .md-nav__item").nth(1)
+    assert hardware.locator(":scope > label, :scope > a").first.text_content().strip().startswith("Hardware")
+    last = hardware.locator(":scope > nav > .md-nav__list > .md-nav__item").last
     text = last.text_content()
     assert "Understand the boards" in text
     assert "Understand the PCB" in text and "The Flex Circuits" in text

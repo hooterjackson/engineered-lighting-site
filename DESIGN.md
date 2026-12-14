@@ -135,6 +135,10 @@ never repeated per-section, never animated. One room, one downlight.
 
 - **Header:** same color as the page, hairline underline — "no chrome." Search is a
   hairline slot, not a tinted pill.
+- **Tabs:** Vision · Hardware · Software, the front pages' three words, under the
+  header in the mono chrome voice (`navigation.tabs`). Each links to its front page;
+  `docs/.pages` puts every chapter under Hardware and the component library under
+  Software, and the active tab is ink with a 1px amber underline.
 - **Sidebar:** the repeated site title is hidden on desktop (the header carries it);
   chapter numbers in the existing "3 · Title" form render with tabular numerals; the
   active page is amber @ 600. (Splitting numbers into styled boxes would need template
@@ -176,9 +180,31 @@ white and `#A1A1A1` type, `#0072F5` links and focus rings, an ice dot only for
 glass panels (`rgba(0,0,0,.35)`, 1px `.12` border, backdrop blur), radius 0 except
 pills. Tokens sit at the top of `docs/assets/site/site.css`; each page has its own
 stylesheet. The chapters keep everything above. The two meet only at links: the
-front pages link into chapters, and Material's logo links back to `/`. Their
-JavaScript lives in `docs/assets/site/js/`, separate from the notebook's
-`docs/js/`, which Hardware reuses for the Doc 9 board viewer.
+front pages link into chapters, and the notebook's tabs and Material's logo link
+back. Their JavaScript lives in `docs/assets/site/js/`, separate from the
+notebook's `docs/js/`.
+
+**One job per page** (the minimal pass, 13 Dec 2026). Each page does one thing,
+each fact appears once, and nothing is a placeholder: an image is published once
+it is approved, or its slot does not exist.
+
+| Page | Its job | What is on it |
+|---|---|---|
+| Home `/` | The front door | The scroll-driven opening, then the wordmark and three doors on black. Each door is a name, a headline, one sentence and its button. |
+| Vision `/vision/` | Why, in the owner's words | The essay and four concept films. From 1280px each section's number and heading sit in a left rail and the prose keeps a 47rem measure on the right, so the text spans the films' 1328px. |
+| Hardware `/hardware/` | The boards, then how to build them | The PCB Explorer as the first screen, then the build documentation in the notebook's order. |
+| Software `/software/` | What the software is meant to do, and what runs today | The marks, Running today, the loop, the build ladder (its rungs fold into one list), What's next, and one entry to the component library. |
+
+**Navigation.** The same three words everywhere: the front pages' nav (plain mono
+tabs, the current one underlined; a glass pill on Home), and the notebook's tabs.
+Every front page's back link goes Home (`/#den`).
+
+**Hardware hosts the explorer.** `/hardware/` carries the PCB Explorer's app
+skeleton and loads its script and stylesheet from `/pcb-explorer/`, so there is no
+redirect and the Hardware tab stays lit. `/pcb-explorer/` stays the explorer's own
+page and keeps its `#board=…&rev=…&side=…&part=…` links. The skeleton's `data-pcbx`
+hooks must match the explorer page's; a test compares them. Doc 9 and Doc 10 keep
+their own viewers (`docs/js/pcb-viewer.js`, `docs/js/flex-viewer.js`).
 
 ## 6b · The component library
 

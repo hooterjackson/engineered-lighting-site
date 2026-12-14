@@ -714,3 +714,71 @@ The two branches merge without conflicts and build together.
 in the scan and its ray, Sweep and Spot controls); the EL-1 pages get new pictures
 from the generated room then. The owner's open app and library decisions are tracked
 outside this repo.
+
+## 2026-12-13 — The minimal pass: one job per page
+
+**Why.** The owner said the site "has become a mess" as pages were added. The
+direction (a site map and before-screenshots) was shown to the owner and approved
+before the build, including two of the owner's decisions: the den scan comes off
+Home, and the notebook gets Vision · Hardware · Software tabs. The owner also said
+"Victoria", the home's name in the Home app, may appear on the site.
+
+**What landed (branch `claude/site-minimal-pass-a53896`, from the component library
+branch at 49f1693).**
+- **Home.** The opening stays as it was. The overview is the wordmark and three
+  doors on black. Removed: "The idea" (Software's eight steps already say it), the
+  doors' path chips and fact lines, and the den scene with its HUD.
+  - `den-hero.js`, `data/den-paths.json`, `scans/victoria-den.bin` and
+    `tools/site/den_scan.py` are gone; restore them from 49f1693 if the den scene
+    ever comes back.
+  - The Hardware door now opens the boards.
+- **Hardware.** The PCB Explorer is the first screen: `/hardware/` carries the
+  explorer's app skeleton and loads `pcb-explorer/explorer.{js,css}`.
+  - Below it, "Build documentation" lists every chapter in the notebook's order.
+    That includes Docs 5–7, which left Software.
+  - The legacy LIGHT viewer, its "What it unlocks" list and `hardware.js` are gone.
+  - `/pcb-explorer/` is unchanged and keeps its deep links. Doc 9 and Doc 10 keep
+    their viewers.
+- **Software.**
+  - Added: one Design system entry in the introduction, to `/component-library/`,
+    with the library's own composed-prototype capture.
+  - Removed: the three "Screenshot to come" slots (the same change as PR #8), the
+    headings' right-hand meta labels, the repeated "No names needed" note, the
+    A1–A14 sheet-title list, the "Earlier plans" section and the footer's second
+    status date.
+  - The 16 rungs fold into one `<details>`.
+  - The diagrams and their lead-ins are untouched; they belong to the diagrams
+    session.
+- **Vision.** No text changed. From 1280px the column grows to the films' 1328px:
+  each section's number and heading sit in a left rail, the prose keeps a 47rem
+  measure, pull quotes run full width, and the architecture layers and the four
+  flows go two-up. The "Contents" label was rendering at display size (a
+  specificity slip) and is now the 11px chrome label it was meant to be.
+- **Everywhere.** `navigation.tabs` puts Vision · Hardware · Software on every
+  Material page, each linking to its front page. `docs/.pages` nests the chapters
+  under Hardware (its `...` catch-all is still last inside Hardware) and the
+  component library under Software. `site.css` lost the unused slot styles.
+
+**Checks.** `mkdocs build --strict` is clean, and the add-a-doc check passes: a new
+`99-test.md` lands in the Hardware tab. `test_front_pages.py` covers the new layout:
+- Hardware opens into the explorer, its hash links work, and it links every chapter.
+- Hardware and `/pcb-explorer/` keep the same `data-pcbx` hooks.
+- The notebook tabs, Home's doors with nothing else, and no placeholder on any
+  front page.
+- The den scan is not published.
+
+`test_pcb_page.py` now finds the boards group inside the Hardware tab.
+
+**Waiting on other sessions.** Two tests that other sessions own still describe the
+old layout; the exact patches went to them through the coordinating session:
+- `test_pcb_explorer.py::test_entry_points_from_hardware_and_the_notebook` expects
+  the LIGHT viewer on `/hardware/`.
+- `test_component_library.py::test_nav_order_and_index_cover_every_slug` expects
+  `...` last in `docs/.pages`.
+
+**When this rebases (last, after the design-system and diagrams PRs).**
+- Remove `#parts`' remaining shell on Software.
+- Replace the stale image comment at the top of `docs/software/index.html`.
+- Point the README to `tools/diagrams/DIAGRAMS.md`.
+- PR #7 (the opening's cloud thinning) touches only `opening-journey.js`, so it
+  doesn't conflict.
