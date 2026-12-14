@@ -14,12 +14,8 @@
   Sources (owner's Home architecture, revision B, generated 2026-10-30; facts as of
   2026-11-02): the Simple view (eight steps and their marks), the build ladder on
   sheet A14, the repo notes on what exists, and the decision register.
-  Imagery: the drawings are exports from the architecture build. The owner OK'd
-  people and camera frames on 2026-11-02; faces are blurred, AI-edited pictures are
-  tagged, and no place name for the owner's apartment appears on this page. The
-  architecture page itself is not hosted, so the drawings link only to their own
-  image files; each figure's comment names its future link target. Nothing here
-  links the private architecture page.
+  The two drawings are SVGs drawn by tools/diagrams/software_diagrams.py, with no
+  photos or people.
 -->
 <main class="sw">
 
@@ -32,8 +28,8 @@
     </nav>
   </header>
 
-  <section class="sw-intro" aria-label="Introduction">
-    <h1>The perception and decision loop.</h1>
+  <section class="sw-intro" aria-labelledby="sw-h">
+    <h1 id="sw-h">The perception and decision loop.</h1>
     <p class="sw-lede">How the system is meant to see a room, decide on light for each person, check the result and learn, and how much of that runs today. Every part on this page carries one of three marks, and nothing here is promised beyond its mark.</p>
     <ul class="key" aria-label="What the marks mean">
       <li><span class="mark mark--works">Works today</span><span>runs in the den now</span></li>
@@ -41,12 +37,20 @@
       <li><span class="mark mark--not">Not built yet</span><span>designed only</span></li>
     </ul>
     <p class="label label--meta">Status as of 2 November 2026</p>
+    <a class="ds" href="../component-library/">
+      <img class="ds__img" src="../assets/component-library/captures/composed/arrive.webp" width="1200" height="600" alt="The den app's composed prototype: an authored room as a point cloud, the graph rail across the top and the four corner controls.">
+      <span class="ds__text">
+        <span class="label">Design system</span>
+        <span class="ds__title">The den app's component library</span>
+        <span class="ds__desc">Every component of the den's lighting app, with its states, timings, words and tokens.</span>
+        <span class="ds__open">Open the component library<span aria-hidden="true">→</span></span>
+      </span>
+    </a>
   </section>
 
   <section id="today" class="sw-sec" aria-labelledby="today-h">
     <div class="sw-head">
       <h2 id="today-h">Running today</h2>
-      <span class="label label--meta">What exists · source on GitHub</span>
     </div>
     <div class="today">
       <div class="today__text">
@@ -63,27 +67,11 @@
         <li><a href="https://github.com/hooterjackson/engineered-lighting-site" target="_blank" rel="noopener"><span class="repo__main"><span class="repo__name">Engineering notebook</span><span class="repo__slug">hooterjackson/engineered-lighting-site</span><span class="repo__desc">Source for engineering.engineered.lighting: runbooks, the PCB chapter and this site.</span></span><span class="repo__vis">Public<span aria-hidden="true">↗</span></span></a></li>
       </ul>
     </div>
-    <!-- Home tool screenshots: the owner supplies these (no camera frames). -->
-    <div class="shots">
-      <figure class="shot">
-        <div class="slot slot--shot" data-slot="screenshot" data-slot-id="sw-shot-home"><span class="slot__tag">Screenshot to come</span><span>Home app chat window</span></div>
-        <figcaption class="label">Home app · chat, tool calls, device actions</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="slot slot--shot" data-slot="screenshot" data-slot-id="sw-shot-den"><span class="slot__tag">Screenshot to come</span><span>Home tool den view: lit scan and virtual fixtures</span></div>
-        <figcaption class="label">Home tool · den model and virtual fixtures</figcaption>
-      </figure>
-      <figure class="shot">
-        <div class="slot slot--shot" data-slot="screenshot" data-slot-id="sw-shot-card"><span class="slot__tag">Screenshot to come</span><span>Home Assistant card, without camera frames</span></div>
-        <figcaption class="label">Lovelace card · Home Assistant dashboard</figcaption>
-      </figure>
-    </div>
   </section>
 
   <section id="how" class="sw-sec" aria-labelledby="how-h">
     <div class="sw-head">
       <h2 id="how-h">How it works</h2>
-      <span class="label label--meta">Simple view · eight steps in a loop</span>
     </div>
     <p class="sw-p">The loop watches the room, works out what light each person needs, gives each of them that light, checks the result and learns. Then the camera sees the room in its new light, and it goes round again. It is being built in a den in Victoria.</p>
     <p class="sw-p">Follow the arrows from See the room: the first four steps work out what each person needs, the last four give each of them that light, and each step’s mark says how much of it runs today.</p>
@@ -150,14 +138,12 @@
     <p class="loop-back"><span aria-hidden="true">↺</span> Back to step 1: the camera sees the room in its new light.</p>
     <ul class="notes">
       <li><strong>Two people, two lights: the goal.</strong> A bright pool for one person and a soft glow for the other, at the same time. Today, two or more people in the den get ordinary room light.</li>
-      <li><strong>No names needed.</strong> It is designed to tell people apart as anonymous A and B, without knowing who anyone is. Naming someone would be their choice.</li>
     </ul>
   </section>
 
   <section id="ladder" class="sw-sec" aria-labelledby="ladder-h">
     <div class="sw-head">
       <h2 id="ladder-h">The build ladder</h2>
-      <span class="label label--meta">Sheet A14 · the order to build</span>
     </div>
     <p class="sw-p">Each rung builds one part into today's loop, behind a gate written before the rung starts. The numbers in the gates are targets set before the work, not measured results.</p>
     <p class="sw-p">These are the parts that run the loop: perception first, then light, then the record underneath, each tagged with the rung on the ladder that builds it.</p>
@@ -171,30 +157,32 @@
       </picture>
       <figcaption class="label">The parts · <a href="../assets/site/diagrams/software-parts-wide.svg" style="display: inline">Open full size</a></figcaption>
     </figure>
-    <ol class="rungs">
-      <li class="rung"><span class="rung__n">R</span><span class="rung__name">Recording capability</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Keep single-person den sessions with checked capture timing, cutting any stretch with a second person in view. Waits on the owner's decision about what may be kept.</span></li>
-      <li class="rung"><span class="rung__n">0</span><span class="rung__name">Record and replay</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Keep what today's loop writes, and replay every logged decision to the same scene.</span></li>
-      <li class="rung"><span class="rung__n">N1</span><span class="rung__name">A single-person reference</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">A labelled reference for one person, labelled blind to a protocol fixed before labelling starts.</span></li>
-      <li class="rung"><span class="rung__n">N2</span><span class="rung__name">Need on one person, offline</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">An offline verdict, feasible, not feasible or insufficient, on whether one person's need can be read. Changes nothing in the loop.</span></li>
-      <li class="rung"><span class="rung__n">1</span><span class="rung__name">Camera registration</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Tie the camera to the room scan: three control pairs and two checks, all within 5 cm.</span></li>
-      <li class="rung"><span class="rung__n">2</span><span class="rung__name">Observations in the room frame</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Every observation carries its time, room position, uncertainty and freshness.</span></li>
-      <li class="rung"><span class="rung__n">3</span><span class="rung__name">Tracks, from geometry</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Follow each person with no silent identity swaps.</span></li>
-      <li class="rung"><span class="rung__n">4</span><span class="rung__name">A two-person gold set</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Labelled two-person evenings to test the tracks against.</span></li>
-      <li class="rung"><span class="rung__n">5</span><span class="rung__name">Person bundles</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Each person's evidence gathered in one place, and marked unsafe whenever two people cross.</span></li>
-      <li class="rung"><span class="rung__n">6</span><span class="rung__name">Person need</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Each person's working area and need: area within 15 cm median, onset within 3 s median.</span></li>
-      <li class="rung"><span class="rung__n">7</span><span class="rung__name">Measure light</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Measure the room's light with a calibrated camera, checked against a light meter.</span></li>
-      <li class="rung"><span class="rung__n">8</span><span class="rung__name">Light model</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Predict the light a scene makes: median error 8%, 90th percentile 19%.</span></li>
-      <li class="rung"><span class="rung__n">9</span><span class="rung__name">Coordinator v0</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">One plan for the room, replayed against real evenings, each decision in under 100 ms.</span></li>
-      <li class="rung"><span class="rung__n">10</span><span class="rung__name">Verify</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Check the light landed: within ±15%, on at least 85% of attempts.</span></li>
-      <li class="rung"><span class="rung__n">11</span><span class="rung__name">Hand the bulbs to the coordinator</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Only if it needs fewer corrections by hand per occupied hour than today's <code>den_lighting</code>.</span></li>
-      <li class="rung"><span class="rung__n">12</span><span class="rung__name">Correction attribution</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">When someone corrects a light, work out which part of the loop got it wrong.</span></li>
-    </ol>
+    <details class="rungs-all">
+      <summary>All 16 rungs and their gates</summary>
+      <ol class="rungs">
+        <li class="rung"><span class="rung__n">R</span><span class="rung__name">Recording capability</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Keep single-person den sessions with checked capture timing, cutting any stretch with a second person in view. Waits on the owner's decision about what may be kept.</span></li>
+        <li class="rung"><span class="rung__n">0</span><span class="rung__name">Record and replay</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Keep what today's loop writes, and replay every logged decision to the same scene.</span></li>
+        <li class="rung"><span class="rung__n">N1</span><span class="rung__name">A single-person reference</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">A labelled reference for one person, labelled blind to a protocol fixed before labelling starts.</span></li>
+        <li class="rung"><span class="rung__n">N2</span><span class="rung__name">Need on one person, offline</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">An offline verdict, feasible, not feasible or insufficient, on whether one person's need can be read. Changes nothing in the loop.</span></li>
+        <li class="rung"><span class="rung__n">1</span><span class="rung__name">Camera registration</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Tie the camera to the room scan: three control pairs and two checks, all within 5 cm.</span></li>
+        <li class="rung"><span class="rung__n">2</span><span class="rung__name">Observations in the room frame</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Every observation carries its time, room position, uncertainty and freshness.</span></li>
+        <li class="rung"><span class="rung__n">3</span><span class="rung__name">Tracks, from geometry</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Follow each person with no silent identity swaps.</span></li>
+        <li class="rung"><span class="rung__n">4</span><span class="rung__name">A two-person gold set</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Labelled two-person evenings to test the tracks against.</span></li>
+        <li class="rung"><span class="rung__n">5</span><span class="rung__name">Person bundles</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Each person's evidence gathered in one place, and marked unsafe whenever two people cross.</span></li>
+        <li class="rung"><span class="rung__n">6</span><span class="rung__name">Person need</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Each person's working area and need: area within 15 cm median, onset within 3 s median.</span></li>
+        <li class="rung"><span class="rung__n">7</span><span class="rung__name">Measure light</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Measure the room's light with a calibrated camera, checked against a light meter.</span></li>
+        <li class="rung"><span class="rung__n">8</span><span class="rung__name">Light model</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Predict the light a scene makes: median error 8%, 90th percentile 19%.</span></li>
+        <li class="rung"><span class="rung__n">9</span><span class="rung__name">Coordinator v0</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">One plan for the room, replayed against real evenings, each decision in under 100 ms.</span></li>
+        <li class="rung"><span class="rung__n">10</span><span class="rung__name">Verify</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Check the light landed: within ±15%, on at least 85% of attempts.</span></li>
+        <li class="rung"><span class="rung__n">11</span><span class="rung__name">Hand the bulbs to the coordinator</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Only if it needs fewer corrections by hand per occupied hour than today's <code>den_lighting</code>.</span></li>
+        <li class="rung"><span class="rung__n">12</span><span class="rung__name">Correction attribution</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">When someone corrects a light, work out which part of the loop got it wrong.</span></li>
+      </ol>
+    </details>
   </section>
 
   <section id="next" class="sw-sec" aria-labelledby="next-h">
     <div class="sw-head">
       <h2 id="next-h">What's next</h2>
-      <span class="label label--meta">Written · not yet run</span>
     </div>
     <div class="next">
       <div class="next__item">
@@ -210,44 +198,9 @@
     </div>
   </section>
 
-  <section id="parts" class="sw-sec" aria-labelledby="parts-h">
-    <div class="sw-head">
-      <h2 id="parts-h">Every part</h2>
-      <span class="label label--meta">Detailed view · sheets A1–A14</span>
-    </div>
-    <ol class="sheets">
-      <li><span class="sheet__id">A1</span><span>One closed loop between people and light</span></li>
-      <li><span class="sheet__id">A2</span><span>What runs each part, on which machine, how fast</span></li>
-      <li><span class="sheet__id">A3</span><span>Seventeen records carry everything between stages</span></li>
-      <li><span class="sheet__id">A4</span><span>Forty seconds in the den, through every component and into every record</span></li>
-      <li><span class="sheet__id">A5</span><span>From pixels to one track per person, with the doubt kept</span></li>
-      <li><span class="sheet__id">A6</span><span>Today one Qwen call describes the whole room; the proposal reads each person</span></li>
-      <li><span class="sheet__id">A7</span><span>Each person is a handful of need variables</span></li>
-      <li><span class="sheet__id">A8</span><span>Qwen teaches a small per-person student</span></li>
-      <li><span class="sheet__id">A9</span><span>Measure the light, predict it, choose by objective, then check what landed</span></li>
-      <li><span class="sheet__id">A10</span><span>Beauty is authored once, in perceptual terms, and solved for in every room</span></li>
-      <li><span class="sheet__id">A11</span><span>A correction says the light was wrong; the logged decision says which link broke</span></li>
-      <li><span class="sheet__id">A12</span><span>The owner sets the room's numbers by hand today</span></li>
-      <li><span class="sheet__id">A13</span><span>Score the light people live with, then find the link that failed</span></li>
-      <li><span class="sheet__id">A14</span><span>Eight problems, what each costs, and the order to build</span></li>
-    </ol>
-  </section>
-
-  <section id="chapters" class="sw-sec" aria-labelledby="chapters-h">
-    <div class="sw-head">
-      <h2 id="chapters-h">Earlier plans in the notebook</h2>
-      <span class="label label--meta">Written for the spotlight · plans, not running code</span>
-    </div>
-    <div class="chapters">
-      <a class="runbook" href="../05-teach-it-to-aim/"><span class="runbook__n">05</span><span class="runbook__text"><span class="runbook__title">Teach it to aim</span><span class="runbook__desc">The perception plan for the spotlight: cameras, ground-plane tracking and beam self-calibration.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
-      <a class="runbook" href="../06-message-contract/"><span class="runbook__n">06</span><span class="runbook__text"><span class="runbook__title">The message contract</span><span class="runbook__desc">Topics, schemas, units and watchdogs that every component is meant to obey.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
-      <a class="runbook" href="../07-building-the-software/"><span class="runbook__n">07</span><span class="runbook__text"><span class="runbook__title">Building the software</span><span class="runbook__desc">The planned stack, repo layout and hardware-free testing.</span></span><span class="runbook__arrow" aria-hidden="true">→</span></a>
-    </div>
-  </section>
-
   <footer class="site-foot">
     <span>Engineered lighting · software</span>
-    <span>Status from the architecture of 30 October 2026 · not a live feed</span>
+    <span>Not a live feed</span>
   </footer>
 </main>
 </body>
