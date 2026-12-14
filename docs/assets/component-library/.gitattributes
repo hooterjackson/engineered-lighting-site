@@ -1,0 +1,4 @@
+# Published byte for byte: manifest.json records the SHA-256 of every file here,
+# and core.autocrlf would change them on a Windows checkout.
+* -text
+*.webp binary

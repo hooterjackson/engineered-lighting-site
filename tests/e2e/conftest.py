@@ -14,7 +14,8 @@ import time
 import pytest
 
 SITE = pathlib.Path(__file__).resolve().parents[2] / "site"
-PORT = 4173
+# EL_E2E_PORT lets two worktrees run the suite at once; CI uses the default.
+PORT = int(os.environ.get("EL_E2E_PORT", "4173"))
 
 
 @pytest.fixture(scope="session", autouse=True)

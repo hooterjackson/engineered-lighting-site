@@ -34,6 +34,9 @@ extra_css:
   - stylesheets/extra.css
   - stylesheets/pcb.css
   - stylesheets/pcb-bom.css
+  - assets/component-library/tokens.css
+  - stylesheets/component-library.css
+  - stylesheets/component-library-demos.css
 
 # The PNG fallbacks stay in the repo but out of the built site (SVGs are used).
 exclude_docs: |
@@ -73,6 +76,7 @@ extra_javascript:
   - js/lightbox.js
   - js/pcb-viewer.js
   - js/flex-viewer.js
+  - js/component-library.js
 
 validation:
   omitted_files: warn

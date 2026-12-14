@@ -1,0 +1,301 @@
+/* ==========================================================================
+   COMPONENT LIBRARY — docs/component-library/
+   docs/stylesheets/component-library.css
+
+   Scoped to the section: every rule hangs on a .cl-* class, and only the pages
+   under docs/component-library/ use them. Section-wide rules hang on the
+   version line those pages carry (.md-typeset:has(.cl-version)), so nothing
+   here reaches a chapter or the front pages.
+
+   Site colours come from the --el-* tokens in extra.css (DESIGN.md): black
+   ground, warm ink, amber = clickable, ice = attention, no shadows. The den's
+   own colours appear only as specimens, through the --den-* custom properties
+   of tokens.css (generated; linked by mkdocs.yml just before this file, not
+   @import-ed, so the browser fetches both at once), never as this site's chrome.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   §1 · PAGE HEAD — the one-line purpose and the version chrome label
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-lede {
+  font-size: 1.08em;
+  line-height: 1.5;
+  color: var(--el-ink-2);
+  margin: -0.4em 0 0.6em;
+}
+.md-typeset .cl-version {
+  font-family: var(--el-mono);
+  font-size: 0.55rem;
+  letter-spacing: var(--el-track-chrome);
+  text-transform: uppercase;
+  color: var(--el-ink-3);
+  margin: 0 0 2.2em;
+}
+
+/* Section-wide: long words and values never push the page sideways on a phone.
+   Table cells only break a word that would not fit at all; a table wider than
+   the column scrolls inside its own box (Material's scroll wrapper, or §5). */
+.md-typeset:has(.cl-version) :is(p, li) { overflow-wrap: anywhere; }
+.md-typeset:has(.cl-version) td { overflow-wrap: break-word; }
+
+/* --------------------------------------------------------------------------
+   §2 · CAPTURES — board stills, framed as dark sheets (not the white wiring
+   sheets of the chapters). Click-to-enlarge still applies (lightbox.js).
+   -------------------------------------------------------------------------- */
+.md-typeset p:has(> img.cl-shot:only-child) > img.cl-shot {
+  width: 100%;
+  height: auto;
+  max-width: min(100%, 42em);
+  margin-inline: 0;
+  padding: 0;
+  background: var(--el-bg-1);
+  border: 1px solid var(--el-line-2);
+  box-shadow: none;
+}
+.md-typeset p:has(> img.cl-shot:only-child) > img.cl-shot--phone { max-width: min(100%, 15em); }
+.md-typeset p:has(> img.cl-shot:only-child) > img.cl-shot:hover,
+.md-typeset p:has(> img.cl-shot:only-child) > img.cl-shot:focus-visible {
+  border-color: var(--el-amber);
+  box-shadow: none;
+}
+.md-typeset p:has(> img.cl-shot:only-child) { margin: 1.6em 0 1.6em; }
+
+/* --------------------------------------------------------------------------
+   §3 · INDEX — the browsable grid of groups and components
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-grid > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0;
+  max-width: none;
+  margin: 0.8em 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--el-line);
+}
+.md-typeset .cl-grid > ul > li {
+  margin: 0;
+  padding: 0.75em 1em 0.85em 0;
+  border-bottom: 1px solid var(--el-line);
+  color: var(--el-ink-2);
+  font-size: 0.92em;
+  line-height: 1.5;
+}
+.md-typeset .cl-grid > ul > li::before { content: none; }
+.md-typeset .cl-grid > ul > li > a:first-child {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.15em;
+}
+.md-typeset .cl-meta {
+  font-family: var(--el-mono);
+  font-size: 0.55rem;
+  letter-spacing: var(--el-track-chrome);
+  text-transform: uppercase;
+  color: var(--el-ink-3);
+}
+
+/* --------------------------------------------------------------------------
+   §4 · DEMOS — mounts reserve their size, so the page never jumps when a
+   demo script fills one. Without JavaScript the one-sentence fallback shows.
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-demo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5em;
+  max-width: 42em;
+  min-height: 9rem;
+  margin: 1.4em 0 1.8em;
+  padding: 1rem 1.1rem;
+  background: var(--el-bg-1);
+  border: 1px solid var(--el-line);
+  box-sizing: border-box;
+}
+/* Each reservation is the height the demo script draws, so the page never moves
+   when it mounts: the stage, in the den's own pixels (--cl-stage, measured one
+   pixel of width at a time from 2700 down to 300 wide), plus this frame's
+   padding, gap, caption line and border, which follow the site's rem as it grows
+   on wide screens (--cl-chrome: 2rem + 0.4rem + 0.9075rem, and 2 px). Each band
+   holds the tallest stage drawn anywhere inside it, down to 320 wide. */
+.md-typeset .cl-demo:is([data-demo="button"], [data-demo="segmented"], [data-demo="switch"], [data-demo="slider"],
+  [data-demo="choices"], [data-demo="receipt"], [data-demo="text-field"]) {
+  --cl-chrome: 3.31rem;
+  min-height: calc(var(--cl-stage) + var(--cl-chrome) + 2px);
+}
+.md-typeset .cl-demo[data-demo="button"] { --cl-stage: 202px; }
+.md-typeset .cl-demo[data-demo="segmented"] { --cl-stage: 234px; }
+.md-typeset .cl-demo[data-demo="switch"] { --cl-stage: 278px; }
+.md-typeset .cl-demo[data-demo="slider"] { --cl-stage: 260px; }
+.md-typeset .cl-demo[data-demo="choices"] { --cl-stage: 242px; }
+.md-typeset .cl-demo[data-demo="receipt"] { --cl-stage: 244px; }
+.md-typeset .cl-demo[data-demo="text-field"] { --cl-stage: 390px; }
+/* Below the den app's phone breakpoint its controls are 44 px, and the demos taller. */
+@media (max-width: 759px) {
+  .md-typeset .cl-demo[data-demo="button"] { --cl-stage: 270px; }
+  .md-typeset .cl-demo[data-demo="segmented"] { --cl-stage: 250px; }
+  .md-typeset .cl-demo[data-demo="switch"] { --cl-stage: 294px; }
+  .md-typeset .cl-demo[data-demo="slider"] { --cl-stage: 316px; }
+  .md-typeset .cl-demo[data-demo="choices"] { --cl-stage: 438px; }
+  .md-typeset .cl-demo[data-demo="receipt"] { --cl-stage: 284px; }
+  .md-typeset .cl-demo[data-demo="text-field"] { --cl-stage: 394px; }
+}
+/* Narrower phones wrap a demo's meta line or its row of buttons. Each band starts
+   a few pixels wider than where the wrap was measured, so a platform that sets
+   text a little wider still finds its room reserved. */
+@media (max-width: 389px) {
+  .md-typeset .cl-demo[data-demo="segmented"] { --cl-stage: 266px; }
+  .md-typeset .cl-demo[data-demo="switch"] { --cl-stage: 310px; }
+}
+@media (max-width: 371px) {
+  .md-typeset .cl-demo[data-demo="slider"] { --cl-stage: 332px; }
+}
+@media (max-width: 353px) {
+  .md-typeset .cl-demo[data-demo="button"] { --cl-stage: 286px; }
+}
+@media (max-width: 331px) {
+  .md-typeset .cl-demo[data-demo="button"] { --cl-stage: 338px; }
+  .md-typeset .cl-demo[data-demo="text-field"] { --cl-stage: 410px; }
+}
+/* Near 320 the caption takes a second line too. */
+@media (max-width: 323px) {
+  .md-typeset .cl-demo[data-demo] { --cl-chrome: 4.22rem; }
+  .md-typeset .cl-demo[data-demo="button"] { --cl-stage: 390px; }
+}
+/* The pulse player takes the stills' shape only once its mount names stills; until then it is
+   its one sentence, not an empty box. */
+.md-typeset .cl-demo[data-demo="pulse"] { min-height: 0; }
+.md-typeset .cl-demo[data-demo="pulse"][data-frames],
+.md-typeset .cl-demo[data-demo="markers"] { min-height: 0; aspect-ratio: 16 / 10; }
+.md-typeset .cl-demo > p { margin: 0; max-width: none; }
+.md-typeset .cl-demo__fallback { color: var(--el-ink-2); }
+.md-typeset .cl-demo__note {
+  font-family: var(--el-mono);
+  font-size: 0.55rem;
+  letter-spacing: var(--el-track-chrome);
+  text-transform: uppercase;
+  color: var(--el-ink-3);
+}
+/* A demo script marks its mount ready and hides the fallback itself. */
+.md-typeset .cl-demo[data-state="ready"] .cl-demo__fallback { display: none; }
+
+/* --------------------------------------------------------------------------
+   §5 · TOKEN TABLES — generated by build_tokens.py; they scroll in their own box
+   -------------------------------------------------------------------------- */
+.md-typeset .cl-table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1em 0 2em;
+  border-top: 1px solid var(--el-line-2);
+  border-bottom: 1px solid var(--el-line-2);
+}
+.md-typeset .cl-table-scroll:focus-visible {
+  outline: 2px solid var(--el-ice);
+  outline-offset: 2px;
+}
+.md-typeset table.cl-tokens {
+  display: table;
+  width: 100%;
+  min-width: 30rem;
+  margin: 0;
+  border: none;
+  border-collapse: collapse;
+  font-size: 0.64rem;
+  font-variant-numeric: tabular-nums;
+  background: transparent;
+}
+.md-typeset table.cl-tokens th {
+  font-family: var(--el-mono);
+  font-weight: 400;
+  font-size: 0.5rem;
+  letter-spacing: var(--el-track-chrome);
+  text-transform: uppercase;
+  color: var(--el-ink-3);
+  text-align: left;
+  padding: 0.7em 0.8em;
+  vertical-align: bottom;
+  background: transparent;
+}
+.md-typeset table.cl-tokens td {
+  padding: 0.6em 0.8em;
+  border-top: 1px solid var(--el-line);
+  vertical-align: top;
+  color: var(--el-ink-2);
+}
+.md-typeset table.cl-tokens tr:target td { background: var(--el-ice-soft); }
+.md-typeset table.cl-tokens tr { scroll-margin-top: 3.2rem; }
+.md-typeset table.cl-tokens td:first-child { width: 3.4rem; padding-right: 0; }
+.md-typeset table.cl-tokens td:last-child { min-width: 11rem; }
+.md-typeset .cl-tokens__type {
+  font-family: var(--el-mono);
+  font-size: 0.9em;
+  letter-spacing: 0.04em;
+  color: var(--el-ink-3);
+}
+.md-typeset table.cl-tokens code {
+  background: transparent;
+  padding: 0;
+  font-size: 0.95em;
+  word-break: normal;   /* Material breaks code anywhere; here names stay whole */
+}
+.md-typeset .cl-tokens__value { white-space: nowrap; color: var(--el-ink); }
+.md-typeset .cl-tokens__value--long {
+  display: inline-block;
+  width: 14rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.md-typeset .cl-tokens__name { text-decoration: none; }
+.md-typeset .cl-tokens__name code { color: inherit; white-space: nowrap; }
+
+/* Specimens. Swatches sit on this site's black ground, the den's own page
+   colour, so an alpha reads as it composites in the app. */
+.md-typeset .cl-swatch {
+  display: inline-block;
+  width: 2.2rem;
+  height: 1.3rem;
+  border: 1px solid var(--el-line-2);
+  vertical-align: middle;
+}
+.md-typeset .cl-swatch--wide { width: 4rem; }
+.md-typeset .cl-type-specimen {
+  display: inline-block;
+  color: var(--el-ink);
+  white-space: nowrap;
+}
+.md-typeset .cl-bar {
+  display: inline-block;
+  height: 0.5rem;
+  min-width: 1px;
+  background: var(--el-ink-3);
+  vertical-align: middle;
+}
+.md-typeset .cl-radius {
+  display: inline-block;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--el-ink-3);
+  vertical-align: middle;
+}
+.md-typeset .cl-icon { color: var(--el-ink); vertical-align: middle; }
+.md-typeset .cl-vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   §6 · REDUCED MOTION and PRINT
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset p:has(> img.cl-shot:only-child) > img.cl-shot { transition: none; }
+}
+@media print {
+  .md-typeset .cl-demo { display: none; }
+  .md-typeset .cl-table-scroll { overflow: visible; border: none; }
+  .md-typeset table.cl-tokens { min-width: 0; }
+}
