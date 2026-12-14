@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engineered Lighting · engineering</title>
+<meta name="description" content="Engineered Lighting treats light as an intelligent material. The vision, the hardware and the software.">
+<link rel="icon" href="assets/el-favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site/site.css">
+<link rel="stylesheet" href="assets/site/home.css">
+<script>
+  // Decide before first paint whether the scroll-driven opening runs:
+  // ?intro=0 and reduced motion go straight to the den section.
+  (function () {
+    var on = true;
+    try { if (matchMedia("(prefers-reduced-motion: reduce)").matches) on = false; } catch (e) {}
+    try { if (new URLSearchParams(location.search).get("intro") === "0") on = false; } catch (e) {}
+    document.documentElement.setAttribute("data-intro", on ? "on" : "off");
+  })();
+</script>
+<script type="module" src="assets/site/js/home.js"></script>
+</head>
+<body>
+<main class="home">
+
+  <section id="opening" class="opening" aria-label="Opening: a room, the network around it, the wordmark">
+    <a class="skip-pill" href="#overview">Skip intro<span aria-hidden="true">↓</span></a>
+    <div class="opening__stage">
+      <div class="opening__backdrop"></div>
+      <div class="opening__scene" aria-hidden="true">
+        <div class="opening__canvas"></div>
+        <div class="opening__vignette"></div>
+        <div class="opening__labels"></div>
+      </div>
+      <div class="opening__overlay" aria-hidden="true"></div>
+      <span class="opening__note">Illustrative network · not a live feed</span>
+      <span class="opening__hint">Loading the apartment scan · 0%</span>
+    </div>
+  </section>
+
+  <div id="overview" class="overview">
+    <section id="den" class="den" aria-label="Engineered Lighting: vision, hardware and software">
+      <header class="den__head">
+        <nav aria-label="Site" class="site-nav site-nav--pill">
+          <a href="vision/">Vision</a>
+          <a href="hardware/">Hardware</a>
+          <a href="software/">Software</a>
+        </nav>
+      </header>
+
+      <div class="den__mark">
+        <a class="wordmark" href="#top" aria-label="engineered lighting, back to the opening"></a>
+        <h1 class="vh">engineered lighting · engineering</h1>
+      </div>
+
+      <nav id="doors" class="doors" aria-label="Three ways in">
+        <a class="door" href="vision/">
+          <div class="door__top"><span class="door__label">Vision</span></div>
+          <div class="door__main">
+            <div class="door__copy">
+              <div class="door__headline">Light that becomes information.</div>
+              <p class="door__desc">Why contextual lighting comes first, how ambient computing follows, and the hardware plan behind it, with four Blender concept films.</p>
+            </div>
+          </div>
+          <div class="door__open"><span>Read the vision</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10.5M8.75 3.75 13 8l-4.25 4.25" stroke="currentColor" stroke-width="1.5"></path></svg></div>
+        </a>
+        <a class="door" href="hardware/">
+          <div class="door__top"><span class="door__label">Hardware</span></div>
+          <div class="door__main">
+            <div class="door__copy">
+              <div class="door__headline">A silent robotic spotlight.</div>
+              <p class="door__desc">Every board in the fixture, in the PCB Explorer, and the notebook that builds it: runbooks, the circuit boards and the parts lists.</p>
+            </div>
+          </div>
+          <div class="door__open"><span>Explore the boards</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10.5M8.75 3.75 13 8l-4.25 4.25" stroke="currentColor" stroke-width="1.5"></path></svg></div>
+        </a>
+        <a class="door" href="software/">
+          <div class="door__top"><span class="door__label">Software</span></div>
+          <div class="door__main">
+            <div class="door__copy">
+              <div class="door__headline">The perception and decision loop.</div>
+              <p class="door__desc">How the system is meant to see a room, decide on light and learn, what runs in the den today, and its design system.</p>
+            </div>
+          </div>
+          <div class="door__open"><span>Open the software page</span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.5 8h10.5M8.75 3.75 13 8l-4.25 4.25" stroke="currentColor" stroke-width="1.5"></path></svg></div>
+        </a>
+      </nav>
+    </section>
+
+
+    <footer class="site-foot">
+      <span>Engineered lighting · engineering</span>
+      <span>Opening: apartment point-cloud scan, illustrative network · set in IBM Plex · 2026</span>
+    </footer>
+  </div>
+</main>
+</body>
+</html>

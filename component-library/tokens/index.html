@@ -1,0 +1,3829 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="Every value the den's components may use: colours, type, spacing, sizes, radius, layers, motion and icons, with their CSS custom properties.">
+      
+      
+      
+        <link rel="canonical" href="https://engineering.engineered.lighting/component-library/tokens/">
+      
+      
+        <link rel="prev" href="../composed/">
+      
+      
+        <link rel="next" href="../changelog/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/el-favicon.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Tokens - Engineered Lighting · Engineering Notebook</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../stylesheets/extra.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pcb.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/pcb-bom.css">
+    
+      <link rel="stylesheet" href="../../assets/component-library/tokens.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/component-library.css">
+    
+      <link rel="stylesheet" href="../../stylesheets/component-library-demos.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Tokens - Engineered Lighting · Engineering Notebook" />
+<meta property="og:description" content="Every value the den's components may use: colours, type, spacing, sizes, radius, layers, motion and icons, with their CSS custom properties." />
+<meta property="og:image" content="https://engineering.engineered.lighting/assets/images/social/component-library/tokens.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://engineering.engineered.lighting/component-library/tokens/" />
+<meta property="twitter:card" content="summary_large_image" />
+<meta property="twitter:title" content="Tokens - Engineered Lighting · Engineering Notebook" />
+<meta property="twitter:description" content="Every value the den's components may use: colours, type, spacing, sizes, radius, layers, motion and icons, with their CSS custom properties." />
+<meta property="twitter:image" content="https://engineering.engineered.lighting/assets/images/social/component-library/tokens.png" />
+</head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#tokens" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="/" title="Engineered Lighting · Engineering Notebook" class="md-header__button md-logo" aria-label="Engineered Lighting · Engineering Notebook" data-md-component="logo">
+      
+  <img src="../../assets/el-logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Engineered Lighting · Engineering Notebook
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Tokens
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="custom" data-md-color-accent="custom"  aria-hidden="true"  type="radio" name="__palette" id="__palette_0">
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../../vision/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  Vision
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../hardware/" class="md-tabs__link">
+          
+  
+  
+  Hardware
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../software/" class="md-tabs__link">
+          
+  
+  
+  Software
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="/" title="Engineered Lighting · Engineering Notebook" class="md-nav__button md-logo" aria-label="Engineered Lighting · Engineering Notebook" data-md-component="logo">
+      
+  <img src="../../assets/el-logo.svg" alt="logo">
+
+    </a>
+    Engineered Lighting · Engineering Notebook
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../vision/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Vision
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Hardware
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Hardware
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../hardware/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Boards and docs
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../notebook/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notebook
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../bom-checklist/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Buy the Parts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../00b-ai-native-workflow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Work With an AI Agent
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_5" id="__nav_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand the choices
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand the choices
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../01-how-we-got-here/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1 · How We Got Here
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../02-choosing-the-motors/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2 · Choosing the Motors
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_6" id="__nav_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the gimbal
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build the gimbal
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03-build-the-gimbal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3 · Build the Gimbal
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03c-prove-the-bus/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3c · Prove the Bus First
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03a-wire-the-bench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3a · Wire the Gimbal For Real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../03b-print-the-frame/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3b · Print the Frame
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_7" id="__nav_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build the bench
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Build the bench
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04-full-fixture-bench/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4 · Build the Full Fixture Bench
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04a-wire-the-zones/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4a · Wire the Zones For Real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../04b-wire-the-spotlight/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4b · Wire the Spotlight For Real
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_8" id="__nav_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aim it, then program it
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aim it, then program it
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../05-teach-it-to-aim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5 · Teach It to Aim
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../06-message-contract/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6 · The Message Contract
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../07-building-the-software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    7 · Building the Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_9" id="__nav_2_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Make it permanent
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Make it permanent
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../08-build-the-fixture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    8 · Build the Fixture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_10" id="__nav_2_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Understand the boards
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_10">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Understand the boards
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09-understand-the-pcb/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9 · Understand the PCB
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../09a-pcb-build-bom/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    9a · PCB Build Shopping List
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../10-the-flex-circuits/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    10 · The Flex Circuits
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../pcb-explorer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    PCB Explorer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Software
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Software
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    The loop and its status
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_2" id="__nav_3_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component library
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Component library
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Component library
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_2" id="__nav_3_2_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Foundations
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../foundations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Foundations
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_3" id="__nav_3_2_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Controls
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Controls
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../button/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Button
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../segmented/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Segmented control
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../switch/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Switch
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../slider/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Slider
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../choices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Choices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../text-field/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Text field
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_4" id="__nav_3_2_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Feedback and navigation
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Feedback and navigation
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../status/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Status and receipts
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../notices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Notices
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../navigation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Navigation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_5" id="__nav_3_2_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Scan and graph
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Scan and graph
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-label/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Labels in the scan
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-aim/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aiming and zones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-sensing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Sensing
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-camera/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Camera view
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../graph/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inference graph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_6" id="__nav_3_2_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixture controls
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Fixture controls
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../scan-fixture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixture icons and states
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../el1-fixture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EL-1 custom fixture
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../hue-scan-fixture/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installed Hue bulb
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_7" id="__nav_3_2_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tray and details
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tray and details
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tray/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tray and sheet
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../view-menu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    View menu and corners
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rows/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rows, headers and lists
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../fixture-row/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Fixture row
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../detail/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Detail views
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../device-blocks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Device, setup and aim blocks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Chat
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_2_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_2_8" id="__nav_3_2_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Composed
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_2_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_2_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Composed
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../composed/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Composed prototype
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokens
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tokens
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scan-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lines in the scan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#black" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Black: dims, scrims, outlines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: light
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: virtual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The person and the radar pulse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kelvin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light by colour temperature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type: families and weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type: styles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spacing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizes and hits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radius
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion: springs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion: fades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delays and holds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Icons
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../changelog/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Changelog
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#surface" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Surfaces
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#text" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Text
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fill" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fills
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#scan-line" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Lines in the scan
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#black" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Black: dims, scrims, outlines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#focus" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Focus
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Roles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-you" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: you
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-wrong" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: wrong
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-light" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: light
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#role-virtual" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Role scale: virtual
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#person" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The person and the radar pulse
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kelvin" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Light by colour temperature
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-family" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type: families and weights
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#type-style" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Type: styles
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#space" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Spacing
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#size" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sizes and hits
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#radius" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Radius
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#layout" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Layout
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#spring" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion: springs
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fade" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Motion: fades
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#timing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Delays and holds
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#icon" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Icons
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="tokens">Tokens<a class="headerlink" href="#tokens" title="Permanent link">&para;</a></h1>
+<p class="cl-lede">Every value the components may use. A value that is not here is not allowed.</p>
+<p class="cl-version">Library 2026.12.12 · revision 7</p>
+
+<p>Each token has a name, a value, a type and a short use. Each one is also a CSS custom property, named <code>--den-</code> followed by the token's name: <code>color.text.muted</code> is <code>--den-color-text-muted</code>. Each row is an anchor, so a token can be linked to directly.</p>
+<ul>
+<li><a href="../../assets/component-library/tokens.css">tokens.css</a> holds every token as a custom property on <code>:root</code>.</li>
+<li><a href="../../assets/component-library/tokens.json">tokens.json</a> holds the same names, values, types and uses as data.</li>
+</ul>
+<p>Both files and this page are generated from the library's own token file by one script, so they never disagree. The usage blocks on each component page use these custom properties.</p>
+<p>Two notes on reading the tables:</p>
+<ul>
+<li>Alphas compose in sRGB, as browsers paint them. Use an alpha form over glass and over the scan; on an opaque surface it looks the same as its hex.</li>
+<li>The type and weight specimens are set in Geist, the app's own typeface, at the sizes, line-heights, weights and tracking shown.</li>
+</ul>
+<!-- cl:generated tokens start -->
+
+<h2 id="surface">Surfaces<a class="headerlink" href="#surface" title="Permanent link">&para;</a></h2>
+<p>Four surfaces. The page is true black; the panel holds docked content; raised holds menus over the panel; glass holds controls over the scan.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Surfaces tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-surface-page"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-surface-page)"></span></td><td><a class="cl-tokens__name" href="#den-color-surface-page"><code>color.surface.page</code></a><br><code>--den-color-surface-page</code></td><td><code class="cl-tokens__value">#000000</code><br><span class="cl-tokens__type">color</span></td><td>App background and the scan.</td></tr>
+<tr id="den-color-surface-panel"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-surface-panel)"></span></td><td><a class="cl-tokens__name" href="#den-color-surface-panel"><code>color.surface.panel</code></a><br><code>--den-color-surface-panel</code></td><td><code class="cl-tokens__value">#0a0a0a</code><br><span class="cl-tokens__type">color</span></td><td>The tray and the phone sheet: surfaces docked to the window edge.</td></tr>
+<tr id="den-color-surface-raised"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-surface-raised)"></span></td><td><a class="cl-tokens__name" href="#den-color-surface-raised"><code>color.surface.raised</code></a><br><code>--den-color-surface-raised</code></td><td><code class="cl-tokens__value">#191919</code><br><span class="cl-tokens__type">color</span></td><td>Menus, popovers and tooltips that open over the panel: the panel plus white 0.06.</td></tr>
+<tr id="den-color-surface-glass"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-surface-glass)"></span></td><td><a class="cl-tokens__name" href="#den-color-surface-glass"><code>color.surface.glass</code></a><br><code>--den-color-surface-glass</code></td><td><code class="cl-tokens__value">rgba(10,10,10,0.82)</code><br><span class="cl-tokens__type">color</span></td><td>Every control that sits over the scan. The lowest fill at which every neutral text colour passes over a white backdrop.</td></tr>
+<tr id="den-color-surface-glass-blur"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-color-surface-glass-blur"><code>color.surface.glassBlur</code></a><br><code>--den-color-surface-glass-blur</code></td><td><code class="cl-tokens__value">blur(12px)</code><br><span class="cl-tokens__type">filter</span></td><td>The glass backdrop blur. It calms the point cloud behind a control; it is not there for contrast.</td></tr>
+<tr id="den-color-surface-glass-edge"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-color-surface-glass-edge"><code>color.surface.glassEdge</code></a><br><code>--den-color-surface-glass-edge</code></td><td><code class="cl-tokens__value">1px solid rgba(255,255,255,0.10)</code><br><span class="cl-tokens__type">border</span></td><td>The glass edge.</td></tr>
+</tbody></table></div>
+
+<h2 id="text">Text<a class="headerlink" href="#text" title="Permanent link">&para;</a></h2>
+<p>Four greys, no more. Disabled is a colour, never an opacity.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Text tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-text-strong"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-text-strong)"></span></td><td><a class="cl-tokens__name" href="#den-color-text-strong"><code>color.text.strong</code></a><br><code>--den-color-text-strong</code></td><td><code class="cl-tokens__value">#ffffff</code><br><span class="cl-tokens__type">color</span></td><td>Titles, names, selected text and values that matter.</td></tr>
+<tr id="den-color-text-default"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-text-default)"></span></td><td><a class="cl-tokens__name" href="#den-color-text-default"><code>color.text.default</code></a><br><code>--den-color-text-default</code></td><td><code class="cl-tokens__value">#ededed</code><br><span class="cl-tokens__type">color</span></td><td>Body text and controls.</td></tr>
+<tr id="den-color-text-muted"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-text-muted)"></span></td><td><a class="cl-tokens__name" href="#den-color-text-muted"><code>color.text.muted</code></a><br><code>--den-color-text-muted</code></td><td><code class="cl-tokens__value">#a1a1a1</code><br><span class="cl-tokens__type">color</span></td><td>Captions, meta, unselected options, chevrons and ids.</td></tr>
+<tr id="den-color-text-disabled"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-text-disabled)"></span></td><td><a class="cl-tokens__name" href="#den-color-text-disabled"><code>color.text.disabled</code></a><br><code>--den-color-text-disabled</code></td><td><code class="cl-tokens__value">#808080</code><br><span class="cl-tokens__type">color</span></td><td>Disabled controls only: their labels, readouts, knobs and grips.</td></tr>
+<tr id="den-color-caret"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-caret)"></span></td><td><a class="cl-tokens__name" href="#den-color-caret"><code>color.caret</code></a><br><code>--den-color-caret</code></td><td><code class="cl-tokens__value">#ffffff</code><br><span class="cl-tokens__type">color</span></td><td>The caret in a field. The same white as strong text.</td></tr>
+</tbody></table></div>
+
+<h2 id="line">Lines<a class="headerlink" href="#line" title="Permanent link">&para;</a></h2>
+<p>Hairlines are real 1 px borders. A control its label identifies may use the default line; an edge that carries meaning on its own uses selected over a fill and boundary without one.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Lines tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-line-subtle"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-line-subtle)"></span></td><td><a class="cl-tokens__name" href="#den-color-line-subtle"><code>color.line.subtle</code></a><br><code>--den-color-line-subtle</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.06)</code><br><span class="cl-tokens__type">color</span></td><td>Dividers inside a surface, track outlines, disabled borders.</td></tr>
+<tr id="den-color-line-default"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-line-default)"></span></td><td><a class="cl-tokens__name" href="#den-color-line-default"><code>color.line.default</code></a><br><code>--den-color-line-default</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.10)</code><br><span class="cl-tokens__type">color</span></td><td>Outlines of labelled controls, surface edges, glass edges.</td></tr>
+<tr id="den-color-line-strong"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-line-strong)"></span></td><td><a class="cl-tokens__name" href="#den-color-line-strong"><code>color.line.strong</code></a><br><code>--den-color-line-strong</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.20)</code><br><span class="cl-tokens__type">color</span></td><td>Keycaps; the edge of a selected control that is disabled.</td></tr>
+<tr id="den-color-line-selected"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-line-selected)"></span></td><td><a class="cl-tokens__name" href="#den-color-line-selected"><code>color.line.selected</code></a><br><code>--den-color-line-selected</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>The selected edge, drawn over the 0.10 selected fill.</td></tr>
+<tr id="den-color-line-boundary"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-line-boundary)"></span></td><td><a class="cl-tokens__name" href="#den-color-line-boundary"><code>color.line.boundary</code></a><br><code>--den-color-line-boundary</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>An edge with no fill behind it that alone shows a control: a checkbox box, a field outline.</td></tr>
+</tbody></table></div>
+
+<h2 id="fill">Fills<a class="headerlink" href="#fill" title="Permanent link">&para;</a></h2>
+<p>State fills step up the alpha ladder: hover one step, press and selection the next.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Fills tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-fill-track"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-fill-track)"></span></td><td><a class="cl-tokens__name" href="#den-color-fill-track"><code>color.fill.track</code></a><br><code>--den-color-fill-track</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.03)</code><br><span class="cl-tokens__type">color</span></td><td>Tracks, the composer, a selected control that is disabled.</td></tr>
+<tr id="den-color-fill-hover"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-fill-hover)"></span></td><td><a class="cl-tokens__name" href="#den-color-fill-hover"><code>color.fill.hover</code></a><br><code>--den-color-fill-hover</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.06)</code><br><span class="cl-tokens__type">color</span></td><td>Hover; a selected row.</td></tr>
+<tr id="den-color-fill-active"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-fill-active)"></span></td><td><a class="cl-tokens__name" href="#den-color-fill-active"><code>color.fill.active</code></a><br><code>--den-color-fill-active</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.10)</code><br><span class="cl-tokens__type">color</span></td><td>Pressed and selected; the switch's off track.</td></tr>
+<tr id="den-color-fill-active-hover"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-fill-active-hover)"></span></td><td><a class="cl-tokens__name" href="#den-color-fill-active-hover"><code>color.fill.activeHover</code></a><br><code>--den-color-fill-active-hover</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.14)</code><br><span class="cl-tokens__type">color</span></td><td>Hover on a selected control.</td></tr>
+<tr id="den-color-fill-active-pressed"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-fill-active-pressed)"></span></td><td><a class="cl-tokens__name" href="#den-color-fill-active-pressed"><code>color.fill.activePressed</code></a><br><code>--den-color-fill-active-pressed</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.20)</code><br><span class="cl-tokens__type">color</span></td><td>Press on a selected control.</td></tr>
+<tr id="den-color-fill-selection"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-fill-selection)"></span></td><td><a class="cl-tokens__name" href="#den-color-fill-selection"><code>color.fill.selection</code></a><br><code>--den-color-fill-selection</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>Selected text in a field, under white words.</td></tr>
+</tbody></table></div>
+
+<h2 id="scan-line">Lines in the scan<a class="headerlink" href="#scan-line" title="Permanent link">&para;</a></h2>
+<p>Marks drawn over the room. Every line rides on a black under-stroke 2 px wider than itself.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Lines in the scan tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-scan-line-guide"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-scan-line-guide)"></span></td><td><a class="cl-tokens__name" href="#den-color-scan-line-guide"><code>color.scanLine.guide</code></a><br><code>--den-color-scan-line-guide</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>Guides and the gate bracket, at 1 px.</td></tr>
+<tr id="den-color-scan-line-wire"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-scan-line-wire)"></span></td><td><a class="cl-tokens__name" href="#den-color-scan-line-wire"><code>color.scanLine.wire</code></a><br><code>--den-color-scan-line-wire</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>Graph wires and arrows, at 1.5 px.</td></tr>
+<tr id="den-color-scan-line-rest"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-scan-line-rest)"></span></td><td><a class="cl-tokens__name" href="#den-color-scan-line-rest"><code>color.scanLine.rest</code></a><br><code>--den-color-scan-line-rest</code></td><td><code class="cl-tokens__value">rgba(255,255,255,0.60)</code><br><span class="cl-tokens__type">color</span></td><td>Stems, rings and outlines at rest, at 1.5 px.</td></tr>
+<tr id="den-color-scan-line-active"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-scan-line-active)"></span></td><td><a class="cl-tokens__name" href="#den-color-scan-line-active"><code>color.scanLine.active</code></a><br><code>--den-color-scan-line-active</code></td><td><code class="cl-tokens__value">#ffffff</code><br><span class="cl-tokens__type">color</span></td><td>The ring or stem being dragged or selected.</td></tr>
+<tr id="den-color-scan-line-virtual-rest"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-scan-line-virtual-rest)"></span></td><td><a class="cl-tokens__name" href="#den-color-scan-line-virtual-rest"><code>color.scanLine.virtualRest</code></a><br><code>--den-color-scan-line-virtual-rest</code></td><td><code class="cl-tokens__value">#dedede</code><br><span class="cl-tokens__type">color</span></td><td>Room-box corners, sensor brackets and grips on the Virtual scan.</td></tr>
+<tr id="den-color-scan-line-virtual-understroke"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-scan-line-virtual-understroke)"></span></td><td><a class="cl-tokens__name" href="#den-color-scan-line-virtual-understroke"><code>color.scanLine.virtualUnderstroke</code></a><br><code>--den-color-scan-line-virtual-understroke</code></td><td><code class="cl-tokens__value">rgba(0,0,0,0.94)</code><br><span class="cl-tokens__type">color</span></td><td>The dark edge under Virtual room marks, 4.5 px wide.</td></tr>
+<tr id="den-scan-line-width-line"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-scan-line-width-line"><code>scanLine.width.line</code></a><br><code>--den-scan-line-width-line</code></td><td><code class="cl-tokens__value">1.5px</code><br><span class="cl-tokens__type">dimension</span></td><td>Rings, wires, stems and glyph edges.</td></tr>
+<tr id="den-scan-line-width-guide"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-scan-line-width-guide"><code>scanLine.width.guide</code></a><br><code>--den-scan-line-width-guide</code></td><td><code class="cl-tokens__value">1px</code><br><span class="cl-tokens__type">dimension</span></td><td>Guides.</td></tr>
+</tbody></table></div>
+
+<h2 id="black">Black: dims, scrims, outlines<a class="headerlink" href="#black" title="Permanent link">&para;</a></h2>
+<p>Black keeps marks and words readable over a bright scan. There are no shadows.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Black: dims, scrims, outlines tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-black-dim"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-black-dim)"></span></td><td><a class="cl-tokens__name" href="#den-color-black-dim"><code>color.black.dim</code></a><br><code>--den-color-black-dim</code></td><td><code class="cl-tokens__value">rgba(0,0,0,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>Outside the camera frame or footprint; a stale camera picture.</td></tr>
+<tr id="den-color-black-understroke"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-black-understroke)"></span></td><td><a class="cl-tokens__name" href="#den-color-black-understroke"><code>color.black.understroke</code></a><br><code>--den-color-black-understroke</code></td><td><code class="cl-tokens__value">rgba(0,0,0,0.60)</code><br><span class="cl-tokens__type">color</span></td><td>The default backing for scan lines, 2 px wider than the line.</td></tr>
+<tr id="den-color-black-scrim"><td class="cl-tokens__spec"><span class="cl-swatch cl-swatch--wide" style="background: var(--den-color-black-scrim), #fff"></span></td><td><a class="cl-tokens__name" href="#den-color-black-scrim"><code>color.black.scrim</code></a><br><code>--den-color-black-scrim</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear-gradient(rgba(0,0,0,0.60) 0, rgba(0,0,0,0.60) 48px, rgba(0,0,0,0) 112px)</code><br><span class="cl-tokens__type">gradient</span></td><td>The camera picture's status band on desktop.</td></tr>
+<tr id="den-color-black-scrim-phone"><td class="cl-tokens__spec"><span class="cl-swatch cl-swatch--wide" style="background: var(--den-color-black-scrim-phone), #fff"></span></td><td><a class="cl-tokens__name" href="#den-color-black-scrim-phone"><code>color.black.scrimPhone</code></a><br><code>--den-color-black-scrim-phone</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear-gradient(rgba(0,0,0,0.60) 0, rgba(0,0,0,0.60) 40px, rgba(0,0,0,0) 80px)</code><br><span class="cl-tokens__type">gradient</span></td><td>The camera picture's status band on the phone.</td></tr>
+<tr id="den-color-black-scrim-band"><td class="cl-tokens__spec"><span class="cl-swatch cl-swatch--wide" style="background: var(--den-color-black-scrim-band), #fff"></span></td><td><a class="cl-tokens__name" href="#den-color-black-scrim-band"><code>color.black.scrimBand</code></a><br><code>--den-color-black-scrim-band</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear-gradient(rgba(0,0,0,0.60) 0, rgba(0,0,0,0.60) calc(env(safe-area-inset-top) + 60px), rgba(0,0,0,0) calc(env(safe-area-inset-top) + 124px))</code><br><span class="cl-tokens__type">gradient</span></td><td>The phone's top band over the scan, held to the graph strip's foot.</td></tr>
+<tr id="den-color-black-outline"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-color-black-outline"><code>color.black.outline</code></a><br><code>--den-color-black-outline</code></td><td><code class="cl-tokens__value cl-tokens__value--long">1px 0 0 #000000, -1px 0 0 #000000, 0 1px 0 #000000, 0 -1px 0 #000000, 1px 1px 0 #000000, -1px 1px 0 #000000, 1px -1px 0 #000000, -1px -1px 0 #000000</code><br><span class="cl-tokens__type">shadow</span></td><td>A 1 px outline in eight directions under every word drawn on the scan or the camera picture.</td></tr>
+<tr id="den-color-black-halo"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-color-black-halo"><code>color.black.halo</code></a><br><code>--den-color-black-halo</code></td><td><code class="cl-tokens__value cl-tokens__value--long">0 0 1px #000000, 0 0 2px #000000, 0 0 4px #000000, 0 0 8px rgba(0,0,0,0.60), 0 0 16px rgba(0,0,0,0.45)</code><br><span class="cl-tokens__type">shadow</span></td><td>The soft halo over the outline, for text drawn straight on the scan.</td></tr>
+</tbody></table></div>
+
+<h2 id="focus">Focus<a class="headerlink" href="#focus" title="Permanent link">&para;</a></h2>
+<p>Focus is neutral on every control. Keyboard focus only.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Focus tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-focus-ring"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-focus-ring)"></span></td><td><a class="cl-tokens__name" href="#den-color-focus-ring"><code>color.focus.ring</code></a><br><code>--den-color-focus-ring</code></td><td><code class="cl-tokens__value">#ededed</code><br><span class="cl-tokens__type">color</span></td><td>The focus ring.</td></tr>
+<tr id="den-color-focus-width"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-color-focus-width"><code>color.focus.width</code></a><br><code>--den-color-focus-width</code></td><td><code class="cl-tokens__value">2px</code><br><span class="cl-tokens__type">dimension</span></td><td>The ring's width.</td></tr>
+<tr id="den-color-focus-offset"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-color-focus-offset"><code>color.focus.offset</code></a><br><code>--den-color-focus-offset</code></td><td><code class="cl-tokens__value">2px</code><br><span class="cl-tokens__type">dimension</span></td><td>The ring's offset from the control.</td></tr>
+<tr id="den-color-focus-gap"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-focus-gap)"></span></td><td><a class="cl-tokens__name" href="#den-color-focus-gap"><code>color.focus.gap</code></a><br><code>--den-color-focus-gap</code></td><td><code class="cl-tokens__value">#000000</code><br><span class="cl-tokens__type">color</span></td><td>The gap between control and ring, so the ring always sits on black.</td></tr>
+</tbody></table></div>
+
+<h2 id="role">Roles<a class="headerlink" href="#role" title="Permanent link">&para;</a></h2>
+<p>Four colours carry meaning. Everything else is neutral.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Roles tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-role-you"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you"><code>color.role.you</code></a><br><code>--den-color-role-you</code></td><td><code class="cl-tokens__value">#ffb45f</code><br><span class="cl-tokens__type">color</span></td><td>Your own change, once Victoria confirms it: a confirmed change, a hold.</td></tr>
+<tr id="den-color-role-wrong"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong"><code>color.role.wrong</code></a><br><code>--den-color-role-wrong</code></td><td><code class="cl-tokens__value">#ff625f</code><br><span class="cl-tokens__type">color</span></td><td>Something is wrong: a failure, an offline device, an invalid aim. Never words on glass.</td></tr>
+<tr id="den-color-role-light"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light"><code>color.role.light</code></a><br><code>--den-color-role-light</code></td><td><code class="cl-tokens__value">#ffddb0</code><br><span class="cl-tokens__type">color</span></td><td>The light itself: pools, glows, beams. Never words.</td></tr>
+<tr id="den-color-role-virtual"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual"><code>color.role.virtual</code></a><br><code>--den-color-role-virtual</code></td><td><code class="cl-tokens__value">#b8d8ff</code><br><span class="cl-tokens__type">color</span></td><td>Virtual or modeled: modeled fixtures, guides, modeled values, anything illustrative.</td></tr>
+</tbody></table></div>
+
+<h2 id="role-you">Role scale: you<a class="headerlink" href="#role-you" title="Permanent link">&para;</a></h2>
+<p>Steps 1 to 8 are the role at the ladder's alphas. Step 12 is not used for this role.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Role scale: you tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-role-you-1"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-1)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-1"><code>color.role.you.1</code></a><br><code>--den-color-role-you-1</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.03)</code><br><span class="cl-tokens__type">color</span></td><td>Step 1: the role at ladder step 1's alpha.</td></tr>
+<tr id="den-color-role-you-2"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-2)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-2"><code>color.role.you.2</code></a><br><code>--den-color-role-you-2</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.06)</code><br><span class="cl-tokens__type">color</span></td><td>Step 2: the role at ladder step 2's alpha.</td></tr>
+<tr id="den-color-role-you-3"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-3)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-3"><code>color.role.you.3</code></a><br><code>--den-color-role-you-3</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.10)</code><br><span class="cl-tokens__type">color</span></td><td>Step 3: the role at ladder step 3's alpha.</td></tr>
+<tr id="den-color-role-you-4"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-4)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-4"><code>color.role.you.4</code></a><br><code>--den-color-role-you-4</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.14)</code><br><span class="cl-tokens__type">color</span></td><td>Step 4: the role at ladder step 4's alpha.</td></tr>
+<tr id="den-color-role-you-5"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-5)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-5"><code>color.role.you.5</code></a><br><code>--den-color-role-you-5</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.20)</code><br><span class="cl-tokens__type">color</span></td><td>Step 5: the role at ladder step 5's alpha.</td></tr>
+<tr id="den-color-role-you-6"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-6)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-6"><code>color.role.you.6</code></a><br><code>--den-color-role-you-6</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>Step 6: the role at ladder step 6's alpha.</td></tr>
+<tr id="den-color-role-you-7"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-7)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-7"><code>color.role.you.7</code></a><br><code>--den-color-role-you-7</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>Step 7: the role at ladder step 7's alpha.</td></tr>
+<tr id="den-color-role-you-8"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-8)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-8"><code>color.role.you.8</code></a><br><code>--den-color-role-you-8</code></td><td><code class="cl-tokens__value">rgba(255,180,95,0.60)</code><br><span class="cl-tokens__type">color</span></td><td>Step 8: the role at ladder step 8's alpha.</td></tr>
+<tr id="den-color-role-you-9"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-9)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-9"><code>color.role.you.9</code></a><br><code>--den-color-role-you-9</code></td><td><code class="cl-tokens__value">#ffb45f</code><br><span class="cl-tokens__type">color</span></td><td>Step 9: the role colour itself.</td></tr>
+<tr id="den-color-role-you-10"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-you-10)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-you-10"><code>color.role.you.10</code></a><br><code>--den-color-role-you-10</code></td><td><code class="cl-tokens__value">#ffbf77</code><br><span class="cl-tokens__type">color</span></td><td>Step 10: the role plus 15% white.</td></tr>
+</tbody></table></div>
+
+<h2 id="role-wrong">Role scale: wrong<a class="headerlink" href="#role-wrong" title="Permanent link">&para;</a></h2>
+<p>Steps 1 to 8 are the role at the ladder's alphas; 9 is the role.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Role scale: wrong tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-role-wrong-1"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-1)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-1"><code>color.role.wrong.1</code></a><br><code>--den-color-role-wrong-1</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.03)</code><br><span class="cl-tokens__type">color</span></td><td>Step 1: the role at ladder step 1's alpha.</td></tr>
+<tr id="den-color-role-wrong-2"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-2)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-2"><code>color.role.wrong.2</code></a><br><code>--den-color-role-wrong-2</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.06)</code><br><span class="cl-tokens__type">color</span></td><td>Step 2: the role at ladder step 2's alpha.</td></tr>
+<tr id="den-color-role-wrong-3"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-3)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-3"><code>color.role.wrong.3</code></a><br><code>--den-color-role-wrong-3</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.10)</code><br><span class="cl-tokens__type">color</span></td><td>Step 3: the role at ladder step 3's alpha.</td></tr>
+<tr id="den-color-role-wrong-4"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-4)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-4"><code>color.role.wrong.4</code></a><br><code>--den-color-role-wrong-4</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.14)</code><br><span class="cl-tokens__type">color</span></td><td>Step 4: the role at ladder step 4's alpha.</td></tr>
+<tr id="den-color-role-wrong-5"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-5)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-5"><code>color.role.wrong.5</code></a><br><code>--den-color-role-wrong-5</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.20)</code><br><span class="cl-tokens__type">color</span></td><td>Step 5: the role at ladder step 5's alpha.</td></tr>
+<tr id="den-color-role-wrong-6"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-6)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-6"><code>color.role.wrong.6</code></a><br><code>--den-color-role-wrong-6</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>Step 6: the role at ladder step 6's alpha.</td></tr>
+<tr id="den-color-role-wrong-7"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-7)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-7"><code>color.role.wrong.7</code></a><br><code>--den-color-role-wrong-7</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>Step 7: the role at ladder step 7's alpha.</td></tr>
+<tr id="den-color-role-wrong-8"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-8)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-8"><code>color.role.wrong.8</code></a><br><code>--den-color-role-wrong-8</code></td><td><code class="cl-tokens__value">rgba(255,98,95,0.60)</code><br><span class="cl-tokens__type">color</span></td><td>Step 8: the role at ladder step 8's alpha.</td></tr>
+<tr id="den-color-role-wrong-9"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-9)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-9"><code>color.role.wrong.9</code></a><br><code>--den-color-role-wrong-9</code></td><td><code class="cl-tokens__value">#ff625f</code><br><span class="cl-tokens__type">color</span></td><td>Step 9: the role colour itself.</td></tr>
+<tr id="den-color-role-wrong-10"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-10)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-10"><code>color.role.wrong.10</code></a><br><code>--den-color-role-wrong-10</code></td><td><code class="cl-tokens__value">#ff7a77</code><br><span class="cl-tokens__type">color</span></td><td>Step 10: the role plus 15% white.</td></tr>
+<tr id="den-color-role-wrong-12"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-wrong-12)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-wrong-12"><code>color.role.wrong.12</code></a><br><code>--den-color-role-wrong-12</code></td><td><code class="cl-tokens__value">#ffc0bf</code><br><span class="cl-tokens__type">color</span></td><td>Step 12: the role plus 60% white, the bright core.</td></tr>
+</tbody></table></div>
+
+<h2 id="role-light">Role scale: light<a class="headerlink" href="#role-light" title="Permanent link">&para;</a></h2>
+<p>Steps 1 to 8 are the role at the ladder's alphas; 9 is the role.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Role scale: light tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-role-light-1"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-1)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-1"><code>color.role.light.1</code></a><br><code>--den-color-role-light-1</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.03)</code><br><span class="cl-tokens__type">color</span></td><td>Step 1: the role at ladder step 1's alpha.</td></tr>
+<tr id="den-color-role-light-2"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-2)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-2"><code>color.role.light.2</code></a><br><code>--den-color-role-light-2</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.06)</code><br><span class="cl-tokens__type">color</span></td><td>Step 2: the role at ladder step 2's alpha.</td></tr>
+<tr id="den-color-role-light-3"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-3)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-3"><code>color.role.light.3</code></a><br><code>--den-color-role-light-3</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.10)</code><br><span class="cl-tokens__type">color</span></td><td>Step 3: the role at ladder step 3's alpha.</td></tr>
+<tr id="den-color-role-light-4"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-4)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-4"><code>color.role.light.4</code></a><br><code>--den-color-role-light-4</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.14)</code><br><span class="cl-tokens__type">color</span></td><td>Step 4: the role at ladder step 4's alpha.</td></tr>
+<tr id="den-color-role-light-5"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-5)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-5"><code>color.role.light.5</code></a><br><code>--den-color-role-light-5</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.20)</code><br><span class="cl-tokens__type">color</span></td><td>Step 5: the role at ladder step 5's alpha.</td></tr>
+<tr id="den-color-role-light-6"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-6)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-6"><code>color.role.light.6</code></a><br><code>--den-color-role-light-6</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>Step 6: the role at ladder step 6's alpha.</td></tr>
+<tr id="den-color-role-light-7"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-7)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-7"><code>color.role.light.7</code></a><br><code>--den-color-role-light-7</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>Step 7: the role at ladder step 7's alpha.</td></tr>
+<tr id="den-color-role-light-8"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-8)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-8"><code>color.role.light.8</code></a><br><code>--den-color-role-light-8</code></td><td><code class="cl-tokens__value">rgba(255,221,176,0.60)</code><br><span class="cl-tokens__type">color</span></td><td>Step 8: the role at ladder step 8's alpha.</td></tr>
+<tr id="den-color-role-light-9"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-9)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-9"><code>color.role.light.9</code></a><br><code>--den-color-role-light-9</code></td><td><code class="cl-tokens__value">#ffddb0</code><br><span class="cl-tokens__type">color</span></td><td>Step 9: the role colour itself.</td></tr>
+<tr id="den-color-role-light-10"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-10)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-10"><code>color.role.light.10</code></a><br><code>--den-color-role-light-10</code></td><td><code class="cl-tokens__value">#ffe2bc</code><br><span class="cl-tokens__type">color</span></td><td>Step 10: the role plus 15% white.</td></tr>
+<tr id="den-color-role-light-12"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-light-12)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-light-12"><code>color.role.light.12</code></a><br><code>--den-color-role-light-12</code></td><td><code class="cl-tokens__value">#fff1df</code><br><span class="cl-tokens__type">color</span></td><td>Step 12: the role plus 60% white, the bright core.</td></tr>
+</tbody></table></div>
+
+<h2 id="role-virtual">Role scale: virtual<a class="headerlink" href="#role-virtual" title="Permanent link">&para;</a></h2>
+<p>Steps 1 to 8 are the role at the ladder's alphas; 9 is the role.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Role scale: virtual tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-role-virtual-1"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-1)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-1"><code>color.role.virtual.1</code></a><br><code>--den-color-role-virtual-1</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.03)</code><br><span class="cl-tokens__type">color</span></td><td>Step 1: the role at ladder step 1's alpha.</td></tr>
+<tr id="den-color-role-virtual-2"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-2)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-2"><code>color.role.virtual.2</code></a><br><code>--den-color-role-virtual-2</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.06)</code><br><span class="cl-tokens__type">color</span></td><td>Step 2: the role at ladder step 2's alpha.</td></tr>
+<tr id="den-color-role-virtual-3"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-3)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-3"><code>color.role.virtual.3</code></a><br><code>--den-color-role-virtual-3</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.10)</code><br><span class="cl-tokens__type">color</span></td><td>Step 3: the role at ladder step 3's alpha.</td></tr>
+<tr id="den-color-role-virtual-4"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-4)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-4"><code>color.role.virtual.4</code></a><br><code>--den-color-role-virtual-4</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.14)</code><br><span class="cl-tokens__type">color</span></td><td>Step 4: the role at ladder step 4's alpha.</td></tr>
+<tr id="den-color-role-virtual-5"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-5)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-5"><code>color.role.virtual.5</code></a><br><code>--den-color-role-virtual-5</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.20)</code><br><span class="cl-tokens__type">color</span></td><td>Step 5: the role at ladder step 5's alpha.</td></tr>
+<tr id="den-color-role-virtual-6"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-6)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-6"><code>color.role.virtual.6</code></a><br><code>--den-color-role-virtual-6</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.30)</code><br><span class="cl-tokens__type">color</span></td><td>Step 6: the role at ladder step 6's alpha.</td></tr>
+<tr id="den-color-role-virtual-7"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-7)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-7"><code>color.role.virtual.7</code></a><br><code>--den-color-role-virtual-7</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.45)</code><br><span class="cl-tokens__type">color</span></td><td>Step 7: the role at ladder step 7's alpha.</td></tr>
+<tr id="den-color-role-virtual-8"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-8)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-8"><code>color.role.virtual.8</code></a><br><code>--den-color-role-virtual-8</code></td><td><code class="cl-tokens__value">rgba(184,216,255,0.60)</code><br><span class="cl-tokens__type">color</span></td><td>Step 8: the role at ladder step 8's alpha.</td></tr>
+<tr id="den-color-role-virtual-9"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-9)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-9"><code>color.role.virtual.9</code></a><br><code>--den-color-role-virtual-9</code></td><td><code class="cl-tokens__value">#b8d8ff</code><br><span class="cl-tokens__type">color</span></td><td>Step 9: the role colour itself.</td></tr>
+<tr id="den-color-role-virtual-10"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-10)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-10"><code>color.role.virtual.10</code></a><br><code>--den-color-role-virtual-10</code></td><td><code class="cl-tokens__value">#c3deff</code><br><span class="cl-tokens__type">color</span></td><td>Step 10: the role plus 15% white.</td></tr>
+<tr id="den-color-role-virtual-12"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-role-virtual-12)"></span></td><td><a class="cl-tokens__name" href="#den-color-role-virtual-12"><code>color.role.virtual.12</code></a><br><code>--den-color-role-virtual-12</code></td><td><code class="cl-tokens__value">#e3efff</code><br><span class="cl-tokens__type">color</span></td><td>Step 12: the role plus 60% white, the bright core.</td></tr>
+</tbody></table></div>
+
+<h2 id="person">The person and the radar pulse<a class="headerlink" href="#person" title="Permanent link">&para;</a></h2>
+<p>Two sensing exceptions to the roles. They are drawn only in the scan, never as words.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="The person and the radar pulse tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-person-tint"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-person-tint)"></span></td><td><a class="cl-tokens__name" href="#den-color-person-tint"><code>color.person.tint</code></a><br><code>--den-color-person-tint</code></td><td><code class="cl-tokens__value">#ff8029</code><br><span class="cl-tokens__type">color</span></td><td>The measured person's warm orange points, at rest and after a radar contact.</td></tr>
+<tr id="den-color-person-core"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-person-core)"></span></td><td><a class="cl-tokens__name" href="#den-color-person-core"><code>color.person.core</code></a><br><code>--den-color-person-core</code></td><td><code class="cl-tokens__value">#ffe09e</code><br><span class="cl-tokens__type">color</span></td><td>The pale gold highlights in the person's points.</td></tr>
+<tr id="den-color-person-contact"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-person-contact)"></span></td><td><a class="cl-tokens__name" href="#den-color-person-contact"><code>color.person.contact</code></a><br><code>--den-color-person-contact</code></td><td><code class="cl-tokens__value">#2497ff</code><br><span class="cl-tokens__type">color</span></td><td>The radar contact: the sensor-facing side of the body lights saturated blue.</td></tr>
+<tr id="den-color-radar-sweep-front"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-radar-sweep-front)"></span></td><td><a class="cl-tokens__name" href="#den-color-radar-sweep-front"><code>color.radar.sweepFront</code></a><br><code>--den-color-radar-sweep-front</code></td><td><code class="cl-tokens__value">color(srgb 0.24 0.66 1)</code><br><span class="cl-tokens__type">color</span></td><td>The leading edge of the blue sweep, added to the room as light.</td></tr>
+<tr id="den-color-radar-sweep-wake"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-radar-sweep-wake)"></span></td><td><a class="cl-tokens__name" href="#den-color-radar-sweep-wake"><code>color.radar.sweepWake</code></a><br><code>--den-color-radar-sweep-wake</code></td><td><code class="cl-tokens__value">color(srgb 0.13 0.35 0.75)</code><br><span class="cl-tokens__type">color</span></td><td>The deeper blue the sweep eases to behind its front.</td></tr>
+<tr id="den-color-radar-return-body"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-radar-return-body)"></span></td><td><a class="cl-tokens__name" href="#den-color-radar-return-body"><code>color.radar.returnBody</code></a><br><code>--den-color-radar-return-body</code></td><td><code class="cl-tokens__value">rgb(255, 137, 36)</code><br><span class="cl-tokens__type">color</span></td><td>The amber body of the curved return to the sensor that sent the pulse.</td></tr>
+<tr id="den-color-radar-return-crest"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-radar-return-crest)"></span></td><td><a class="cl-tokens__name" href="#den-color-radar-return-crest"><code>color.radar.returnCrest</code></a><br><code>--den-color-radar-return-crest</code></td><td><code class="cl-tokens__value">rgb(255, 227, 160)</code><br><span class="cl-tokens__type">color</span></td><td>The cream leading crest of the return.</td></tr>
+</tbody></table></div>
+
+<h2 id="kelvin">Light by colour temperature<a class="headerlink" href="#kelvin" title="Permanent link">&para;</a></h2>
+<p>Real light is drawn from one ramp, warm at 2700 K and white at 6500 K. No light is bluer than white.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Light by colour temperature tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-color-kelvin-2200"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-2200)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-2200"><code>color.kelvin.2200</code></a><br><code>--den-color-kelvin-2200</code></td><td><code class="cl-tokens__value">#fecf90</code><br><span class="cl-tokens__type">color</span></td><td>2200 K.</td></tr>
+<tr id="den-color-kelvin-2700"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-2700)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-2700"><code>color.kelvin.2700</code></a><br><code>--den-color-kelvin-2700</code></td><td><code class="cl-tokens__value">#ffddb0</code><br><span class="cl-tokens__type">color</span></td><td>2700 K.</td></tr>
+<tr id="den-color-kelvin-3000"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-3000)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-3000"><code>color.kelvin.3000</code></a><br><code>--den-color-kelvin-3000</code></td><td><code class="cl-tokens__value">#ffe3be</code><br><span class="cl-tokens__type">color</span></td><td>3000 K.</td></tr>
+<tr id="den-color-kelvin-3500"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-3500)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-3500"><code>color.kelvin.3500</code></a><br><code>--den-color-kelvin-3500</code></td><td><code class="cl-tokens__value">#ffeacf</code><br><span class="cl-tokens__type">color</span></td><td>3500 K.</td></tr>
+<tr id="den-color-kelvin-4000"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-4000)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-4000"><code>color.kelvin.4000</code></a><br><code>--den-color-kelvin-4000</code></td><td><code class="cl-tokens__value">#fff0dc</code><br><span class="cl-tokens__type">color</span></td><td>4000 K.</td></tr>
+<tr id="den-color-kelvin-5000"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-5000)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-5000"><code>color.kelvin.5000</code></a><br><code>--den-color-kelvin-5000</code></td><td><code class="cl-tokens__value">#fff8ee</code><br><span class="cl-tokens__type">color</span></td><td>5000 K.</td></tr>
+<tr id="den-color-kelvin-6500"><td class="cl-tokens__spec"><span class="cl-swatch" style="background: var(--den-color-kelvin-6500)"></span></td><td><a class="cl-tokens__name" href="#den-color-kelvin-6500"><code>color.kelvin.6500</code></a><br><code>--den-color-kelvin-6500</code></td><td><code class="cl-tokens__value">#ffffff</code><br><span class="cl-tokens__type">color</span></td><td>6500 K.</td></tr>
+</tbody></table></div>
+
+<h2 id="type-family">Type: families and weights<a class="headerlink" href="#type-family" title="Permanent link">&para;</a></h2>
+<p>Geist for everything; Geist Mono for graph roles only. Three weights.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Type: families and weights tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-type-family-sans"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-type-family-sans"><code>type.family.sans</code></a><br><code>--den-type-family-sans</code></td><td><code class="cl-tokens__value cl-tokens__value--long">'Geist', ui-sans-serif, system-ui, sans-serif</code><br><span class="cl-tokens__type">fontFamily</span></td><td>Every word in the app.</td></tr>
+<tr id="den-type-family-mono"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-type-family-mono"><code>type.family.mono</code></a><br><code>--den-type-family-mono</code></td><td><code class="cl-tokens__value cl-tokens__value--long">'Geist Mono', ui-monospace, monospace</code><br><span class="cl-tokens__type">fontFamily</span></td><td>Graph roles only.</td></tr>
+<tr id="den-type-weight-regular"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font-family: var(--den-type-family-sans); font-weight: var(--den-type-weight-regular)">Rear right</span></td><td><a class="cl-tokens__name" href="#den-type-weight-regular"><code>type.weight.regular</code></a><br><code>--den-type-weight-regular</code></td><td><code class="cl-tokens__value">400</code><br><span class="cl-tokens__type">fontWeight</span></td><td>Reading text, status lines and identifiers.</td></tr>
+<tr id="den-type-weight-medium"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font-family: var(--den-type-family-sans); font-weight: var(--den-type-weight-medium)">Rear right</span></td><td><a class="cl-tokens__name" href="#den-type-weight-medium"><code>type.weight.medium</code></a><br><code>--den-type-weight-medium</code></td><td><code class="cl-tokens__value">500</code><br><span class="cl-tokens__type">fontWeight</span></td><td>Controls and labels: actions.</td></tr>
+<tr id="den-type-weight-semibold"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font-family: var(--den-type-family-sans); font-weight: var(--den-type-weight-semibold)">Rear right</span></td><td><a class="cl-tokens__name" href="#den-type-weight-semibold"><code>type.weight.semibold</code></a><br><code>--den-type-weight-semibold</code></td><td><code class="cl-tokens__value">560</code><br><span class="cl-tokens__type">fontWeight</span></td><td>Names and titles: things.</td></tr>
+</tbody></table></div>
+
+<h2 id="type-style">Type: styles<a class="headerlink" href="#type-style" title="Permanent link">&para;</a></h2>
+<p>Each style ships as one unit of size, line-height, weight and tracking, set on the element that carries the text.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Type: styles tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-type-title"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font: var(--den-type-title-font); letter-spacing: var(--den-type-title-tracking)">Kept all four lights</span></td><td><a class="cl-tokens__name" href="#den-type-title"><code>type.title</code></a><br><code>--den-type-title</code></td><td><code class="cl-tokens__value cl-tokens__value--long">560 20px/24px · -0.02em · 'Geist'</code><br><span class="cl-tokens__type">typography</span></td><td>Tray and inspector titles.</td></tr>
+<tr id="den-type-heading"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font: var(--den-type-heading-font); letter-spacing: var(--den-type-heading-tracking)">Kept all four lights</span></td><td><a class="cl-tokens__name" href="#den-type-heading"><code>type.heading</code></a><br><code>--den-type-heading</code></td><td><code class="cl-tokens__value cl-tokens__value--long">560 15px/20px · -0.01em · 'Geist'</code><br><span class="cl-tokens__type">typography</span></td><td>Section heads and wide graph values.</td></tr>
+<tr id="den-type-body"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font: var(--den-type-body-font); letter-spacing: var(--den-type-body-tracking)">Kept all four lights</span></td><td><a class="cl-tokens__name" href="#den-type-body"><code>type.body</code></a><br><code>--den-type-body</code></td><td><code class="cl-tokens__value cl-tokens__value--long">400 13px/18px · -0.005em · 'Geist'</code><br><span class="cl-tokens__type">typography</span></td><td>Reading text at 400, controls at 500, names at 560.</td></tr>
+<tr id="den-type-meta"><td class="cl-tokens__spec"><span class="cl-type-specimen" style="font: var(--den-type-meta-font); letter-spacing: var(--den-type-meta-tracking)">Kept all four lights</span></td><td><a class="cl-tokens__name" href="#den-type-meta"><code>type.meta</code></a><br><code>--den-type-meta</code></td><td><code class="cl-tokens__value">400 12px/16px · 0 · 'Geist'</code><br><span class="cl-tokens__type">typography</span></td><td>Captions, status lines, slider labels and values, at 400 or 500.</td></tr>
+</tbody></table></div>
+
+<h2 id="space">Spacing<a class="headerlink" href="#space" title="Permanent link">&para;</a></h2>
+<p>A 4 px base. The 2 px half step exists only as the inset of a pill or knob inside its track.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Spacing tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-space-0"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-0), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-0"><code>space.0</code></a><br><code>--den-space-0</code></td><td><code class="cl-tokens__value">0px</code><br><span class="cl-tokens__type">dimension</span></td><td>0 px.</td></tr>
+<tr id="den-space-0-5"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-0-5), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-0-5"><code>space.0.5</code></a><br><code>--den-space-0-5</code></td><td><code class="cl-tokens__value">2px</code><br><span class="cl-tokens__type">dimension</span></td><td>2 px.</td></tr>
+<tr id="den-space-1"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-1), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-1"><code>space.1</code></a><br><code>--den-space-1</code></td><td><code class="cl-tokens__value">4px</code><br><span class="cl-tokens__type">dimension</span></td><td>4 px.</td></tr>
+<tr id="den-space-2"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-2), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-2"><code>space.2</code></a><br><code>--den-space-2</code></td><td><code class="cl-tokens__value">8px</code><br><span class="cl-tokens__type">dimension</span></td><td>8 px.</td></tr>
+<tr id="den-space-3"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-3), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-3"><code>space.3</code></a><br><code>--den-space-3</code></td><td><code class="cl-tokens__value">12px</code><br><span class="cl-tokens__type">dimension</span></td><td>12 px.</td></tr>
+<tr id="den-space-4"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-4), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-4"><code>space.4</code></a><br><code>--den-space-4</code></td><td><code class="cl-tokens__value">16px</code><br><span class="cl-tokens__type">dimension</span></td><td>16 px.</td></tr>
+<tr id="den-space-5"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-5), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-5"><code>space.5</code></a><br><code>--den-space-5</code></td><td><code class="cl-tokens__value">20px</code><br><span class="cl-tokens__type">dimension</span></td><td>20 px.</td></tr>
+<tr id="den-space-6"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-6), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-6"><code>space.6</code></a><br><code>--den-space-6</code></td><td><code class="cl-tokens__value">24px</code><br><span class="cl-tokens__type">dimension</span></td><td>24 px.</td></tr>
+<tr id="den-space-8"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-8), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-8"><code>space.8</code></a><br><code>--den-space-8</code></td><td><code class="cl-tokens__value">32px</code><br><span class="cl-tokens__type">dimension</span></td><td>32 px.</td></tr>
+<tr id="den-space-10"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-10), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-10"><code>space.10</code></a><br><code>--den-space-10</code></td><td><code class="cl-tokens__value">40px</code><br><span class="cl-tokens__type">dimension</span></td><td>40 px.</td></tr>
+<tr id="den-space-12"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-12), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-12"><code>space.12</code></a><br><code>--den-space-12</code></td><td><code class="cl-tokens__value">48px</code><br><span class="cl-tokens__type">dimension</span></td><td>48 px.</td></tr>
+<tr id="den-space-16"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-16), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-16"><code>space.16</code></a><br><code>--den-space-16</code></td><td><code class="cl-tokens__value">64px</code><br><span class="cl-tokens__type">dimension</span></td><td>64 px.</td></tr>
+<tr id="den-space-edge-inset-desktop"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-edge-inset-desktop), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-edge-inset-desktop"><code>space.edgeInset.desktop</code></a><br><code>--den-space-edge-inset-desktop</code></td><td><code class="cl-tokens__value">16px</code><br><span class="cl-tokens__type">dimension</span></td><td>Corner controls and the graph rail from the window edge, desktop. Plus the safe area.</td></tr>
+<tr id="den-space-edge-inset-phone"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-edge-inset-phone), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-edge-inset-phone"><code>space.edgeInset.phone</code></a><br><code>--den-space-edge-inset-phone</code></td><td><code class="cl-tokens__value">12px</code><br><span class="cl-tokens__type">dimension</span></td><td>The same on the phone.</td></tr>
+<tr id="den-space-gutter"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-gutter), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-gutter"><code>space.gutter</code></a><br><code>--den-space-gutter</code></td><td><code class="cl-tokens__value">16px</code><br><span class="cl-tokens__type">dimension</span></td><td>Inline padding of the panel, tray and sheet.</td></tr>
+<tr id="den-space-row-block"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-row-block), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-row-block"><code>space.row.block</code></a><br><code>--den-space-row-block</code></td><td><code class="cl-tokens__value">12px</code><br><span class="cl-tokens__type">dimension</span></td><td>A list row's block padding.</td></tr>
+<tr id="den-space-row-inline"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-row-inline), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-row-inline"><code>space.row.inline</code></a><br><code>--den-space-row-inline</code></td><td><code class="cl-tokens__value">16px</code><br><span class="cl-tokens__type">dimension</span></td><td>A list row's inline padding.</td></tr>
+<tr id="den-space-gap-tight"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-gap-tight), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-gap-tight"><code>space.gap.tight</code></a><br><code>--den-space-gap-tight</code></td><td><code class="cl-tokens__value">4px</code><br><span class="cl-tokens__type">dimension</span></td><td>A label and its sub-line; a 12 px glyph and its words.</td></tr>
+<tr id="den-space-gap-inline"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-gap-inline), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-gap-inline"><code>space.gap.inline</code></a><br><code>--den-space-gap-inline</code></td><td><code class="cl-tokens__value">8px</code><br><span class="cl-tokens__type">dimension</span></td><td>A 16 px icon and its label; an id and its name.</td></tr>
+<tr id="den-space-gap-group"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-gap-group), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-gap-group"><code>space.gap.group</code></a><br><code>--den-space-gap-group</code></td><td><code class="cl-tokens__value">24px</code><br><span class="cl-tokens__type">dimension</span></td><td>Between groups; graph rail columns.</td></tr>
+<tr id="den-space-tag-clearance"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-space-tag-clearance), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-space-tag-clearance"><code>space.tagClearance</code></a><br><code>--den-space-tag-clearance</code></td><td><code class="cl-tokens__value">8px</code><br><span class="cl-tokens__type">dimension</span></td><td>A scan label sits this far above its ring or glyph.</td></tr>
+</tbody></table></div>
+
+<h2 id="size">Sizes and hits<a class="headerlink" href="#size" title="Permanent link">&para;</a></h2>
+<p>Three control heights. With a mouse every target is at least 24 px; on touch, 44 px.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Sizes and hits tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-size-control-inline-desktop"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-control-inline-desktop), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-control-inline-desktop"><code>size.control.inline.desktop</code></a><br><code>--den-size-control-inline-desktop</code></td><td><code class="cl-tokens__value">24px</code><br><span class="cl-tokens__type">dimension</span></td><td>Text controls inside a line: Undo, Try again.</td></tr>
+<tr id="den-size-control-inline-phone"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-control-inline-phone), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-control-inline-phone"><code>size.control.inline.phone</code></a><br><code>--den-size-control-inline-phone</code></td><td><code class="cl-tokens__value">44px</code><br><span class="cl-tokens__type">dimension</span></td><td>The same on the phone.</td></tr>
+<tr id="den-size-control-default-desktop"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-control-default-desktop), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-control-default-desktop"><code>size.control.default.desktop</code></a><br><code>--den-size-control-default-desktop</code></td><td><code class="cl-tokens__value">32px</code><br><span class="cl-tokens__type">dimension</span></td><td>Every button, segmented track, tab, field, slider, menu row and corner control.</td></tr>
+<tr id="den-size-control-default-phone"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-control-default-phone), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-control-default-phone"><code>size.control.default.phone</code></a><br><code>--den-size-control-default-phone</code></td><td><code class="cl-tokens__value">44px</code><br><span class="cl-tokens__type">dimension</span></td><td>The same on the phone.</td></tr>
+<tr id="den-size-control-inner-desktop"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-control-inner-desktop), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-control-inner-desktop"><code>size.control.inner.desktop</code></a><br><code>--den-size-control-inner-desktop</code></td><td><code class="cl-tokens__value">28px</code><br><span class="cl-tokens__type">dimension</span></td><td>A pill inside a track.</td></tr>
+<tr id="den-size-control-inner-phone"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-control-inner-phone), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-control-inner-phone"><code>size.control.inner.phone</code></a><br><code>--den-size-control-inner-phone</code></td><td><code class="cl-tokens__value">40px</code><br><span class="cl-tokens__type">dimension</span></td><td>The same on the phone.</td></tr>
+<tr id="den-size-switch-track-width"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-switch-track-width), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-switch-track-width"><code>size.switch.trackWidth</code></a><br><code>--den-size-switch-track-width</code></td><td><code class="cl-tokens__value">40px</code><br><span class="cl-tokens__type">dimension</span></td><td>The switch track's width.</td></tr>
+<tr id="den-size-switch-track-height"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-switch-track-height), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-switch-track-height"><code>size.switch.trackHeight</code></a><br><code>--den-size-switch-track-height</code></td><td><code class="cl-tokens__value">24px</code><br><span class="cl-tokens__type">dimension</span></td><td>The switch track's height.</td></tr>
+<tr id="den-size-switch-knob"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-switch-knob), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-switch-knob"><code>size.switch.knob</code></a><br><code>--den-size-switch-knob</code></td><td><code class="cl-tokens__value">20px</code><br><span class="cl-tokens__type">dimension</span></td><td>The switch knob. It travels 16 px and stretches to 24 px while pressed.</td></tr>
+<tr id="den-size-keycap-height"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-keycap-height), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-keycap-height"><code>size.keycap.height</code></a><br><code>--den-size-keycap-height</code></td><td><code class="cl-tokens__value">20px</code><br><span class="cl-tokens__type">dimension</span></td><td>A keycap's height and minimum width.</td></tr>
+<tr id="den-size-checkbox"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-checkbox), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-checkbox"><code>size.checkbox</code></a><br><code>--den-size-checkbox</code></td><td><code class="cl-tokens__value">16px</code><br><span class="cl-tokens__type">dimension</span></td><td>The checkbox box, on every layout.</td></tr>
+<tr id="den-size-hit-fine"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-hit-fine), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-hit-fine"><code>size.hit.fine</code></a><br><code>--den-size-hit-fine</code></td><td><code class="cl-tokens__value">24px</code><br><span class="cl-tokens__type">dimension</span></td><td>The smallest target with a mouse.</td></tr>
+<tr id="den-size-hit-coarse"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-hit-coarse), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-hit-coarse"><code>size.hit.coarse</code></a><br><code>--den-size-hit-coarse</code></td><td><code class="cl-tokens__value">44px</code><br><span class="cl-tokens__type">dimension</span></td><td>The smallest target on touch.</td></tr>
+<tr id="den-size-hit-scan-mouse"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-hit-scan-mouse), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-hit-scan-mouse"><code>size.hit.scanMouse</code></a><br><code>--den-size-hit-scan-mouse</code></td><td><code class="cl-tokens__value">12px</code><br><span class="cl-tokens__type">dimension</span></td><td>Hit radius of every target in the scan with a mouse or pen.</td></tr>
+<tr id="den-size-hit-scan-touch"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-hit-scan-touch), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-hit-scan-touch"><code>size.hit.scanTouch</code></a><br><code>--den-size-hit-scan-touch</code></td><td><code class="cl-tokens__value">22px</code><br><span class="cl-tokens__type">dimension</span></td><td>Hit radius of every target in the scan on touch.</td></tr>
+<tr id="den-size-menu-min-width-desktop"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-menu-min-width-desktop), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-menu-min-width-desktop"><code>size.menu.minWidth.desktop</code></a><br><code>--den-size-menu-min-width-desktop</code></td><td><code class="cl-tokens__value">200px</code><br><span class="cl-tokens__type">dimension</span></td><td>A menu's minimum width.</td></tr>
+<tr id="den-size-menu-min-width-phone"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-menu-min-width-phone), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-menu-min-width-phone"><code>size.menu.minWidth.phone</code></a><br><code>--den-size-menu-min-width-phone</code></td><td><code class="cl-tokens__value">240px</code><br><span class="cl-tokens__type">dimension</span></td><td>The same on the phone.</td></tr>
+<tr id="den-size-menu-view"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-menu-view), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-menu-view"><code>size.menu.view</code></a><br><code>--den-size-menu-view</code></td><td><code class="cl-tokens__value">252px</code><br><span class="cl-tokens__type">dimension</span></td><td>The View menu's width.</td></tr>
+<tr id="den-size-row-list-mouse"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-row-list-mouse), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-row-list-mouse"><code>size.row.list.mouse</code></a><br><code>--den-size-row-list-mouse</code></td><td><code class="cl-tokens__value">40px</code><br><span class="cl-tokens__type">dimension</span></td><td>A list row with a mouse.</td></tr>
+<tr id="den-size-row-list-touch"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-row-list-touch), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-row-list-touch"><code>size.row.list.touch</code></a><br><code>--den-size-row-list-touch</code></td><td><code class="cl-tokens__value">44px</code><br><span class="cl-tokens__type">dimension</span></td><td>A list row on touch and the phone.</td></tr>
+<tr id="den-size-dot-unread"><td class="cl-tokens__spec"><span class="cl-bar" style="width: min(var(--den-size-dot-unread), 100%)"></span></td><td><a class="cl-tokens__name" href="#den-size-dot-unread"><code>size.dot.unread</code></a><br><code>--den-size-dot-unread</code></td><td><code class="cl-tokens__value">6px</code><br><span class="cl-tokens__type">dimension</span></td><td>The unread dot on the Chat tab.</td></tr>
+<tr id="den-size-field-max-lines-desktop"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-size-field-max-lines-desktop"><code>size.field.maxLines.desktop</code></a><br><code>--den-size-field-max-lines-desktop</code></td><td><code class="cl-tokens__value">6</code><br><span class="cl-tokens__type">number</span></td><td>Lines the composer grows to before it scrolls.</td></tr>
+<tr id="den-size-field-max-lines-phone"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-size-field-max-lines-phone"><code>size.field.maxLines.phone</code></a><br><code>--den-size-field-max-lines-phone</code></td><td><code class="cl-tokens__value">4</code><br><span class="cl-tokens__type">number</span></td><td>The same on the phone.</td></tr>
+</tbody></table></div>
+
+<h2 id="radius">Radius<a class="headerlink" href="#radius" title="Permanent link">&para;</a></h2>
+<p>Concentric: an inner radius is the outer radius less the inset, measured from the outer edge.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Radius tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-radius-mark"><td class="cl-tokens__spec"><span class="cl-radius" style="border-radius: min(var(--den-radius-mark), 20px)"></span></td><td><a class="cl-tokens__name" href="#den-radius-mark"><code>radius.mark</code></a><br><code>--den-radius-mark</code></td><td><code class="cl-tokens__value">4px</code><br><span class="cl-tokens__type">dimension</span></td><td>Tags, keycaps, fixture glyphs.</td></tr>
+<tr id="den-radius-inner"><td class="cl-tokens__spec"><span class="cl-radius" style="border-radius: min(var(--den-radius-inner), 20px)"></span></td><td><a class="cl-tokens__name" href="#den-radius-inner"><code>radius.inner</code></a><br><code>--den-radius-inner</code></td><td><code class="cl-tokens__value">6px</code><br><span class="cl-tokens__type">dimension</span></td><td>A pill inside a track.</td></tr>
+<tr id="den-radius-control"><td class="cl-tokens__spec"><span class="cl-radius" style="border-radius: min(var(--den-radius-control), 20px)"></span></td><td><a class="cl-tokens__name" href="#den-radius-control"><code>radius.control</code></a><br><code>--den-radius-control</code></td><td><code class="cl-tokens__value">8px</code><br><span class="cl-tokens__type">dimension</span></td><td>Buttons, fields, tracks, menu rows, glass controls, graph nodes.</td></tr>
+<tr id="den-radius-container"><td class="cl-tokens__spec"><span class="cl-radius" style="border-radius: min(var(--den-radius-container), 20px)"></span></td><td><a class="cl-tokens__name" href="#den-radius-container"><code>radius.container</code></a><br><code>--den-radius-container</code></td><td><code class="cl-tokens__value">12px</code><br><span class="cl-tokens__type">dimension</span></td><td>Popovers, menus, the composer, the phone sheet's top, the camera frame.</td></tr>
+<tr id="den-radius-full"><td class="cl-tokens__spec"><span class="cl-radius" style="border-radius: min(var(--den-radius-full), 20px)"></span></td><td><a class="cl-tokens__name" href="#den-radius-full"><code>radius.full</code></a><br><code>--den-radius-full</code></td><td><code class="cl-tokens__value">9999px</code><br><span class="cl-tokens__type">dimension</span></td><td>Switch track and knob, dots, markers.</td></tr>
+</tbody></table></div>
+
+<h2 id="layer">Layers<a class="headerlink" href="#layer" title="Permanent link">&para;</a></h2>
+<p>Stacking order, back to front.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Layers tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-layer-scan"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-scan"><code>layer.scan</code></a><br><code>--den-layer-scan</code></td><td><code class="cl-tokens__value">0</code><br><span class="cl-tokens__type">number</span></td><td>The scan.</td></tr>
+<tr id="den-layer-scan-marks"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-scan-marks"><code>layer.scanMarks</code></a><br><code>--den-layer-scan-marks</code></td><td><code class="cl-tokens__value">10</code><br><span class="cl-tokens__type">number</span></td><td>Marks in the scan.</td></tr>
+<tr id="den-layer-scan-labels"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-scan-labels"><code>layer.scanLabels</code></a><br><code>--den-layer-scan-labels</code></td><td><code class="cl-tokens__value">20</code><br><span class="cl-tokens__type">number</span></td><td>Labels in the scan.</td></tr>
+<tr id="den-layer-dismiss"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-dismiss"><code>layer.dismiss</code></a><br><code>--den-layer-dismiss</code></td><td><code class="cl-tokens__value">29</code><br><span class="cl-tokens__type">number</span></td><td>The layer that takes the closing press of an open menu.</td></tr>
+<tr id="den-layer-chrome"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-chrome"><code>layer.chrome</code></a><br><code>--den-layer-chrome</code></td><td><code class="cl-tokens__value">30</code><br><span class="cl-tokens__type">number</span></td><td>The graph rail, corners and glass controls.</td></tr>
+<tr id="den-layer-panel"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-panel"><code>layer.panel</code></a><br><code>--den-layer-panel</code></td><td><code class="cl-tokens__value">40</code><br><span class="cl-tokens__type">number</span></td><td>The tray and the sheet.</td></tr>
+<tr id="den-layer-overlay"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layer-overlay"><code>layer.overlay</code></a><br><code>--den-layer-overlay</code></td><td><code class="cl-tokens__value">50</code><br><span class="cl-tokens__type">number</span></td><td>Menus, popovers and tooltips.</td></tr>
+</tbody></table></div>
+
+<h2 id="layout">Layout<a class="headerlink" href="#layout" title="Permanent link">&para;</a></h2>
+<p>The tray's two widths and the bands that choose them.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Layout tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-layout-tray-wide"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layout-tray-wide"><code>layout.tray.wide</code></a><br><code>--den-layout-tray-wide</code></td><td><code class="cl-tokens__value">380px</code><br><span class="cl-tokens__type">dimension</span></td><td>The tray from 1280 px of app width.</td></tr>
+<tr id="den-layout-tray-narrow"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layout-tray-narrow"><code>layout.tray.narrow</code></a><br><code>--den-layout-tray-narrow</code></td><td><code class="cl-tokens__value">340px</code><br><span class="cl-tokens__type">dimension</span></td><td>The tray from 760 to 1279 px.</td></tr>
+<tr id="den-layout-breakpoint-phone"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layout-breakpoint-phone"><code>layout.breakpoint.phone</code></a><br><code>--den-layout-breakpoint-phone</code></td><td><code class="cl-tokens__value">760px</code><br><span class="cl-tokens__type">dimension</span></td><td>Below this app width the phone sheet replaces the tray and controls grow to 44 px.</td></tr>
+<tr id="den-layout-breakpoint-wide"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-layout-breakpoint-wide"><code>layout.breakpoint.wide</code></a><br><code>--den-layout-breakpoint-wide</code></td><td><code class="cl-tokens__value">1280px</code><br><span class="cl-tokens__type">dimension</span></td><td>From this app width the tray is 380 px.</td></tr>
+</tbody></table></div>
+
+<h2 id="spring">Motion: springs<a class="headerlink" href="#spring" title="Permanent link">&para;</a></h2>
+<p>Two curves, one per bounce. Each CSS duration is the spring's settle time. Surface and camera run as a JavaScript spring with the same stiffness and damping, so they keep their velocity when reversed.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Motion: springs tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-motion-spring-control-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-control-duration"><code>motion.spring.control.duration</code></a><br><code>--den-motion-spring-control-duration</code></td><td><code class="cl-tokens__value">279ms</code><br><span class="cl-tokens__type">duration</span></td><td>Switch knob, segmented pill, tab indicator, slider grip, press scale, menu scale-in.</td></tr>
+<tr id="den-motion-spring-control-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-control-easing"><code>motion.spring.control.easing</code></a><br><code>--den-motion-spring-control-easing</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear(0, 0.0015 0.63%, 0.0056 1.25%, 0.0128 1.92%, 0.0232 2.63%, 0.0369 3.38%, 0.0531 4.13%, 0.0726 4.92%, 0.0952 5.75%, 0.1366 7.13%, 0.1872 8.67%, 0.2421 10.25%, 0.4121 15.04%, 0.4661 16.63%, 0.5152 18.13%, 0.5671 19.79%, 0.6133 21.38%, 0.6564 22.96%, 0.6954 24.5%, 0.7313 26.04%, 0.765 27.63%, 0.7957 29.21%, 0.8235 30.79%, 0.849 32.42%, 0.8724 34.08%, 0.8934 35.79%, 0.9127 37.58%, 0.9304 39.5%, 0.9458 41.46%, 0.9593 43.54%, 0.9709 45.71%, 0.9806 48%, 0.9885 50.42%, 0.9948 53%, 0.9996 55.83%, 1.0026 58.42%, 1.0047 61.21%, 1.0063 67.96%, 1.0011 98.96%, 1)</code><br><span class="cl-tokens__type">easing</span></td><td>The control spring as a CSS linear() curve.</td></tr>
+<tr id="den-motion-spring-control-stiffness"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-control-stiffness"><code>motion.spring.control.stiffness</code></a><br><code>--den-motion-spring-control-stiffness</code></td><td><code class="cl-tokens__value">986.96</code><br><span class="cl-tokens__type">number</span></td><td>Stiffness k, mass 1.</td></tr>
+<tr id="den-motion-spring-control-damping"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-control-damping"><code>motion.spring.control.damping</code></a><br><code>--den-motion-spring-control-damping</code></td><td><code class="cl-tokens__value">53.407</code><br><span class="cl-tokens__type">number</span></td><td>Damping c.</td></tr>
+<tr id="den-motion-spring-surface-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-surface-duration"><code>motion.spring.surface.duration</code></a><br><code>--den-motion-spring-surface-duration</code></td><td><code class="cl-tokens__value">515ms</code><br><span class="cl-tokens__type">duration</span></td><td>The tray and phone sheet, and everything that moves with them.</td></tr>
+<tr id="den-motion-spring-surface-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-surface-easing"><code>motion.spring.surface.easing</code></a><br><code>--den-motion-spring-surface-easing</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear(0, 0.0012 0.54%, 0.005 1.13%, 0.0112 1.71%, 0.0201 2.33%, 0.0312 2.96%, 0.045 3.63%, 0.0616 4.33%, 0.0811 5.08%, 0.1157 6.29%, 0.1599 7.71%, 0.2066 9.13%, 0.3651 13.83%, 0.4162 15.42%, 0.4627 16.92%, 0.5117 18.58%, 0.5565 20.21%, 0.5983 21.83%, 0.6371 23.46%, 0.6728 25.08%, 0.7065 26.75%, 0.7379 28.46%, 0.7664 30.17%, 0.7928 31.92%, 0.8176 33.75%, 0.8401 35.63%, 0.8605 37.54%, 0.8807 39.71%, 0.8991 42%, 0.9153 44.38%, 0.9297 46.88%, 0.9425 49.54%, 0.9535 52.33%, 0.9631 55.33%, 0.9713 58.58%, 0.9833 65.46%, 0.9914 73.75%, 0.996 83.17%, 0.9989 98.96%, 1)</code><br><span class="cl-tokens__type">easing</span></td><td>The surface spring as a CSS linear() curve.</td></tr>
+<tr id="den-motion-spring-surface-stiffness"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-surface-stiffness"><code>motion.spring.surface.stiffness</code></a><br><code>--den-motion-spring-surface-stiffness</code></td><td><code class="cl-tokens__value">322.27</code><br><span class="cl-tokens__type">number</span></td><td>Stiffness k, mass 1.</td></tr>
+<tr id="den-motion-spring-surface-damping"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-surface-damping"><code>motion.spring.surface.damping</code></a><br><code>--den-motion-spring-surface-damping</code></td><td><code class="cl-tokens__value">35.904</code><br><span class="cl-tokens__type">number</span></td><td>Damping c.</td></tr>
+<tr id="den-motion-spring-camera-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-camera-duration"><code>motion.spring.camera.duration</code></a><br><code>--den-motion-spring-camera-duration</code></td><td><code class="cl-tokens__value">882ms</code><br><span class="cl-tokens__type">duration</span></td><td>Camera flight into and out of the lens; view reset.</td></tr>
+<tr id="den-motion-spring-camera-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-camera-easing"><code>motion.spring.camera.easing</code></a><br><code>--den-motion-spring-camera-easing</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear(0, 0.0012 0.54%, 0.005 1.13%, 0.0112 1.71%, 0.0201 2.33%, 0.0312 2.96%, 0.045 3.63%, 0.0616 4.33%, 0.0811 5.08%, 0.1157 6.29%, 0.1599 7.71%, 0.2066 9.13%, 0.3651 13.83%, 0.4162 15.42%, 0.4627 16.92%, 0.5117 18.58%, 0.5565 20.21%, 0.5983 21.83%, 0.6371 23.46%, 0.6728 25.08%, 0.7065 26.75%, 0.7379 28.46%, 0.7664 30.17%, 0.7928 31.92%, 0.8176 33.75%, 0.8401 35.63%, 0.8605 37.54%, 0.8807 39.71%, 0.8991 42%, 0.9153 44.38%, 0.9297 46.88%, 0.9425 49.54%, 0.9535 52.33%, 0.9631 55.33%, 0.9713 58.58%, 0.9833 65.46%, 0.9914 73.75%, 0.996 83.17%, 0.9989 98.96%, 1)</code><br><span class="cl-tokens__type">easing</span></td><td>The camera spring as a CSS linear() curve.</td></tr>
+<tr id="den-motion-spring-camera-stiffness"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-camera-stiffness"><code>motion.spring.camera.stiffness</code></a><br><code>--den-motion-spring-camera-stiffness</code></td><td><code class="cl-tokens__value">109.66</code><br><span class="cl-tokens__type">number</span></td><td>Stiffness k, mass 1.</td></tr>
+<tr id="den-motion-spring-camera-damping"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-camera-damping"><code>motion.spring.camera.damping</code></a><br><code>--den-motion-spring-camera-damping</code></td><td><code class="cl-tokens__value">20.944</code><br><span class="cl-tokens__type">number</span></td><td>Damping c.</td></tr>
+<tr id="den-motion-spring-confirm-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-confirm-duration"><code>motion.spring.confirm.duration</code></a><br><code>--den-motion-spring-confirm-duration</code></td><td><code class="cl-tokens__value">368ms</code><br><span class="cl-tokens__type">duration</span></td><td>The check that draws itself on once when a change is confirmed.</td></tr>
+<tr id="den-motion-spring-confirm-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-confirm-easing"><code>motion.spring.confirm.easing</code></a><br><code>--den-motion-spring-confirm-easing</code></td><td><code class="cl-tokens__value cl-tokens__value--long">linear(0, 0.0012 0.54%, 0.005 1.13%, 0.0112 1.71%, 0.0201 2.33%, 0.0312 2.96%, 0.045 3.63%, 0.0616 4.33%, 0.0811 5.08%, 0.1157 6.29%, 0.1599 7.71%, 0.2066 9.13%, 0.3651 13.83%, 0.4162 15.42%, 0.4627 16.92%, 0.5117 18.58%, 0.5565 20.21%, 0.5983 21.83%, 0.6371 23.46%, 0.6728 25.08%, 0.7065 26.75%, 0.7379 28.46%, 0.7664 30.17%, 0.7928 31.92%, 0.8176 33.75%, 0.8401 35.63%, 0.8605 37.54%, 0.8807 39.71%, 0.8991 42%, 0.9153 44.38%, 0.9297 46.88%, 0.9425 49.54%, 0.9535 52.33%, 0.9631 55.33%, 0.9713 58.58%, 0.9833 65.46%, 0.9914 73.75%, 0.996 83.17%, 0.9989 98.96%, 1)</code><br><span class="cl-tokens__type">easing</span></td><td>The confirm spring as a CSS linear() curve.</td></tr>
+<tr id="den-motion-spring-confirm-stiffness"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-confirm-stiffness"><code>motion.spring.confirm.stiffness</code></a><br><code>--den-motion-spring-confirm-stiffness</code></td><td><code class="cl-tokens__value">631.65</code><br><span class="cl-tokens__type">number</span></td><td>Stiffness k, mass 1.</td></tr>
+<tr id="den-motion-spring-confirm-damping"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-spring-confirm-damping"><code>motion.spring.confirm.damping</code></a><br><code>--den-motion-spring-confirm-damping</code></td><td><code class="cl-tokens__value">50.265</code><br><span class="cl-tokens__type">number</span></td><td>Damping c.</td></tr>
+</tbody></table></div>
+
+<h2 id="fade">Motion: fades<a class="headerlink" href="#fade" title="Permanent link">&para;</a></h2>
+<p>Opacity is not motion, so fades stay under reduced motion.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Motion: fades tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-motion-fade-quick-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-quick-duration"><code>motion.fade.quick.duration</code></a><br><code>--den-motion-fade-quick-duration</code></td><td><code class="cl-tokens__value">120ms</code><br><span class="cl-tokens__type">duration</span></td><td>Hover reveals, icon swaps, colour changes on controls, every exit.</td></tr>
+<tr id="den-motion-fade-quick-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-quick-easing"><code>motion.fade.quick.easing</code></a><br><code>--den-motion-fade-quick-easing</code></td><td><code class="cl-tokens__value">ease-out</code><br><span class="cl-tokens__type">easing</span></td><td>Its easing.</td></tr>
+<tr id="den-motion-fade-base-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-base-duration"><code>motion.fade.base.duration</code></a><br><code>--den-motion-fade-base-duration</code></td><td><code class="cl-tokens__value">200ms</code><br><span class="cl-tokens__type">duration</span></td><td>Popover and menu entry, status-line swaps, every reduced-motion stand-in.</td></tr>
+<tr id="den-motion-fade-base-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-base-easing"><code>motion.fade.base.easing</code></a><br><code>--den-motion-fade-base-easing</code></td><td><code class="cl-tokens__value">ease-out</code><br><span class="cl-tokens__type">easing</span></td><td>Its easing.</td></tr>
+<tr id="den-motion-fade-light-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-light-duration"><code>motion.fade.light.duration</code></a><br><code>--den-motion-fade-light-duration</code></td><td><code class="cl-tokens__value">400ms</code><br><span class="cl-tokens__type">duration</span></td><td>Light pools and glows settling on a confirmed level.</td></tr>
+<tr id="den-motion-fade-light-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-light-easing"><code>motion.fade.light.easing</code></a><br><code>--den-motion-fade-light-easing</code></td><td><code class="cl-tokens__value">ease-out</code><br><span class="cl-tokens__type">easing</span></td><td>Its easing.</td></tr>
+<tr id="den-motion-fade-follow-duration"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-follow-duration"><code>motion.fade.follow.duration</code></a><br><code>--den-motion-fade-follow-duration</code></td><td><code class="cl-tokens__value">120ms</code><br><span class="cl-tokens__type">duration</span></td><td>The scan light following a held value during a drag.</td></tr>
+<tr id="den-motion-fade-follow-easing"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-fade-follow-easing"><code>motion.fade.follow.easing</code></a><br><code>--den-motion-fade-follow-easing</code></td><td><code class="cl-tokens__value">linear</code><br><span class="cl-tokens__type">easing</span></td><td>Its easing.</td></tr>
+</tbody></table></div>
+
+<h2 id="timing">Delays and holds<a class="headerlink" href="#timing" title="Permanent link">&para;</a></h2>
+<p>Time, not motion: reduced motion leaves these as they are.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Delays and holds tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-motion-delay-busy"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-delay-busy"><code>motion.delay.busy</code></a><br><code>--den-motion-delay-busy</code></td><td><code class="cl-tokens__value">200ms</code><br><span class="cl-tokens__type">duration</span></td><td>The busy glyph appears only if a send is still pending after this.</td></tr>
+<tr id="den-motion-hold-busy"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-hold-busy"><code>motion.hold.busy</code></a><br><code>--den-motion-hold-busy</code></td><td><code class="cl-tokens__value">500ms</code><br><span class="cl-tokens__type">duration</span></td><td>Once shown, the busy glyph stays at least this long.</td></tr>
+<tr id="den-motion-delay-tooltip"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-delay-tooltip"><code>motion.delay.tooltip</code></a><br><code>--den-motion-delay-tooltip</code></td><td><code class="cl-tokens__value">600ms</code><br><span class="cl-tokens__type">duration</span></td><td>Hover delay before a tooltip opens.</td></tr>
+<tr id="den-motion-hold-arm"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-hold-arm"><code>motion.hold.arm</code></a><br><code>--den-motion-hold-arm</code></td><td><code class="cl-tokens__value">420ms</code><br><span class="cl-tokens__type">duration</span></td><td>A held touch arms a pickup or the phone zoom.</td></tr>
+<tr id="den-motion-hold-receipt"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-hold-receipt"><code>motion.hold.receipt</code></a><br><code>--den-motion-hold-receipt</code></td><td><code class="cl-tokens__value">8000ms</code><br><span class="cl-tokens__type">duration</span></td><td>The Undo window and the life of a confirmed receipt.</td></tr>
+<tr id="den-motion-delay-dwell"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-delay-dwell"><code>motion.delay.dwell</code></a><br><code>--den-motion-delay-dwell</code></td><td><code class="cl-tokens__value">200ms</code><br><span class="cl-tokens__type">duration</span></td><td>A hover that changes the room waits this long.</td></tr>
+<tr id="den-motion-delay-fail"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-delay-fail"><code>motion.delay.fail</code></a><br><code>--den-motion-delay-fail</code></td><td><code class="cl-tokens__value">4000ms</code><br><span class="cl-tokens__type">duration</span></td><td>A send with no confirmation by now ends in Couldn't confirm.</td></tr>
+<tr id="den-motion-hold-note"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-hold-note"><code>motion.hold.note</code></a><br><code>--den-motion-hold-note</code></td><td><code class="cl-tokens__value">4000ms</code><br><span class="cl-tokens__type">duration</span></td><td>A note with no action, such as Restored.</td></tr>
+<tr id="den-motion-delay-through"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-motion-delay-through"><code>motion.delay.through</code></a><br><code>--den-motion-delay-through</code></td><td><code class="cl-tokens__value">90ms</code><br><span class="cl-tokens__type">duration</span></td><td>Where the incoming layer of a fade-through starts.</td></tr>
+</tbody></table></div>
+
+<h2 id="icon">Icons<a class="headerlink" href="#icon" title="Permanent link">&para;</a></h2>
+<p>A 16 × 16 grid, live area 2 to 14, stroke 1.5, round caps and joins, no fill, current colour.</p>
+<div class="cl-table-scroll" tabindex="0" role="region" aria-label="Icons tokens"><table class="cl-tokens"><thead><tr><th><span class="cl-vh">Specimen</span></th><th>Token</th><th>Value and type</th><th>Use</th></tr></thead><tbody>
+<tr id="den-icon-size-default"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-icon-size-default"><code>icon.size.default</code></a><br><code>--den-icon-size-default</code></td><td><code class="cl-tokens__value">16px</code><br><span class="cl-tokens__type">dimension</span></td><td>Icons in controls.</td></tr>
+<tr id="den-icon-size-inline"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-icon-size-inline"><code>icon.size.inline</code></a><br><code>--den-icon-size-inline</code></td><td><code class="cl-tokens__value">12px</code><br><span class="cl-tokens__type">dimension</span></td><td>Icons inline with 12 or 13 px text.</td></tr>
+<tr id="den-icon-stroke"><td class="cl-tokens__spec"></td><td><a class="cl-tokens__name" href="#den-icon-stroke"><code>icon.stroke</code></a><br><code>--den-icon-stroke</code></td><td><code class="cl-tokens__value">1.5</code><br><span class="cl-tokens__type">number</span></td><td>Stroke width in grid units.</td></tr>
+<tr id="den-icon-chevron-right"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-chevron-right"><code>icon.chevron-right</code></a></td><td><code class="cl-tokens__value">M6 3.5 10.5 8 6 12.5</code><br><span class="cl-tokens__type">svg</span></td><td>Links, rows, disclosure (closed).</td></tr>
+<tr id="den-icon-chevron-left"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-chevron-left"><code>icon.chevron-left</code></a></td><td><code class="cl-tokens__value">M10 3.5 5.5 8 10 12.5</code><br><span class="cl-tokens__type">svg</span></td><td>Back.</td></tr>
+<tr id="den-icon-chevron-down"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6 8 10.5 12.5 6"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-chevron-down"><code>icon.chevron-down</code></a></td><td><code class="cl-tokens__value">M3.5 6 8 10.5 12.5 6</code><br><span class="cl-tokens__type">svg</span></td><td>Pickers, selects, disclosure (open).</td></tr>
+<tr id="den-icon-check"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5 6.5 12 13 4.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-check"><code>icon.check</code></a></td><td><code class="cl-tokens__value">M3 8.5 6.5 12 13 4.5</code><br><span class="cl-tokens__type">svg</span></td><td>Confirmed, copied, noted, checkbox tick.</td></tr>
+<tr id="den-icon-close"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4 12 12M12 4 4 12"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-close"><code>icon.close</code></a></td><td><code class="cl-tokens__value">M4 4 12 12M12 4 4 12</code><br><span class="cl-tokens__type">svg</span></td><td>Tray, sheet, menu.</td></tr>
+<tr id="den-icon-plus"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3v10M3 8h10"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-plus"><code>icon.plus</code></a></td><td><code class="cl-tokens__value">M8 3v10M3 8h10</code><br><span class="cl-tokens__type">svg</span></td><td>Zoom in.</td></tr>
+<tr id="den-icon-minus"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-minus"><code>icon.minus</code></a></td><td><code class="cl-tokens__value">M3 8h10</code><br><span class="cl-tokens__type">svg</span></td><td>Zoom out.</td></tr>
+<tr id="den-icon-fullscreen"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-fullscreen"><code>icon.fullscreen</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10</code><br><span class="cl-tokens__type">svg</span></td><td>Full screen.</td></tr>
+<tr id="den-icon-help"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><path d="M6.25 6.4a1.8 1.8 0 0 1 3.5.5c0 1.15-1.75 1.4-1.75 2.6M8 11.6v.01"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-help"><code>icon.help</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M6.25 6.4a1.8 1.8 0 0 1 3.5.5c0 1.15-1.75 1.4-1.75 2.6M8 11.6v.01</code><br><span class="cl-tokens__type">svg</span></td><td>Gestures and keys, on the status circle.</td></tr>
+<tr id="den-icon-layers"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3.5 13.5 6.5 8 9.5 2.5 6.5z"/><path d="M2.5 9.5 8 12.5 13.5 9.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-layers"><code>icon.layers</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M8 3.5 13.5 6.5 8 9.5 2.5 6.5z M2.5 9.5 8 12.5 13.5 9.5</code><br><span class="cl-tokens__type">svg</span></td><td>View and layers.</td></tr>
+<tr id="den-icon-sidebar"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 2.75h8a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.5a2 2 0 0 1 2-2z"/><path d="M10 2.75v10.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-sidebar"><code>icon.sidebar</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M4 2.75h8a2 2 0 0 1 2 2v6.5a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6.5a2 2 0 0 1 2-2z M10 2.75v10.5</code><br><span class="cl-tokens__type">svg</span></td><td>Controls, desktop and phone.</td></tr>
+<tr id="den-icon-menu"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-menu"><code>icon.menu</code></a></td><td><code class="cl-tokens__value">M2.5 4.5h11M2.5 8h11M2.5 11.5h11</code><br><span class="cl-tokens__type">svg</span></td><td>App menu, chat menu.</td></tr>
+<tr id="den-icon-mic"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4a2 2 0 0 1 4 0v3.5a2 2 0 0 1-4 0z"/><path d="M3.75 7.75a4.25 4.25 0 0 0 8.5 0M8 12v2"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-mic"><code>icon.mic</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M6 4a2 2 0 0 1 4 0v3.5a2 2 0 0 1-4 0z M3.75 7.75a4.25 4.25 0 0 0 8.5 0M8 12v2</code><br><span class="cl-tokens__type">svg</span></td><td>Voice.</td></tr>
+<tr id="den-icon-copy"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 5.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 12V7A1.5 1.5 0 0 1 7 5.5z"/><path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-copy"><code>icon.copy</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M7 5.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 12V7A1.5 1.5 0 0 1 7 5.5z M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5</code><br><span class="cl-tokens__type">svg</span></td><td>Copy an id.</td></tr>
+<tr id="den-icon-bookmark"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 3.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v10L8 10.75 4.5 13.5z"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-bookmark"><code>icon.bookmark</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M4.5 3.5a1 1 0 0 1 1-1h5a1 1 0 0 1 1 1v10L8 10.75 4.5 13.5z</code><br><span class="cl-tokens__type">svg</span></td><td>Save as a preference.</td></tr>
+<tr id="den-icon-alert"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><path d="M8 4.75v3.75M8 11.25v.01"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-alert"><code>icon.alert</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M8 4.75v3.75M8 11.25v.01</code><br><span class="cl-tokens__type">svg</span></td><td>Failed, on the status circle.</td></tr>
+<tr id="den-icon-offline"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0"/><path d="M3.75 3.75l8.5 8.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-offline"><code>icon.offline</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M3.75 3.75l8.5 8.5</code><br><span class="cl-tokens__type">svg</span></td><td>Offline: a slashed circle.</td></tr>
+<tr id="den-icon-busy"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0" stroke-opacity="0.30"/><path d="M8 2a6 6 0 0 1 6 6"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-busy"><code>icon.busy</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M2 8a6 6 0 1 0 12 0a6 6 0 1 0-12 0 M8 2a6 6 0 0 1 6 6</code><br><span class="cl-tokens__type">svg</span></td><td>Sending, saving, verifying; one turn per 800 ms.</td></tr>
+<tr id="den-icon-send"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13V3.5M4 7.5 8 3.5l4 4"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-send"><code>icon.send</code></a></td><td><code class="cl-tokens__value">M8 13V3.5M4 7.5 8 3.5l4 4</code><br><span class="cl-tokens__type">svg</span></td><td>Send a chat message.</td></tr>
+<tr id="den-icon-key-arrow-up"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.5V2.5M3.5 7 8 2.5 12.5 7"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-arrow-up"><code>icon.key.arrow-up</code></a></td><td><code class="cl-tokens__value">M8 13.5V2.5M3.5 7 8 2.5 12.5 7</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: up arrow.</td></tr>
+<tr id="den-icon-key-arrow-down"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-arrow-down"><code>icon.key.arrow-down</code></a></td><td><code class="cl-tokens__value">M8 2.5v11M3.5 9 8 13.5 12.5 9</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: down arrow.</td></tr>
+<tr id="den-icon-key-arrow-left"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 8H2.5M7 3.5 2.5 8 7 12.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-arrow-left"><code>icon.key.arrow-left</code></a></td><td><code class="cl-tokens__value">M13.5 8H2.5M7 3.5 2.5 8 7 12.5</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: left arrow.</td></tr>
+<tr id="den-icon-key-arrow-right"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-arrow-right"><code>icon.key.arrow-right</code></a></td><td><code class="cl-tokens__value">M2.5 8h11M9 3.5 13.5 8 9 12.5</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: right arrow.</td></tr>
+<tr id="den-icon-key-command"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 12V4a2 2 0 1 0-2 2h8a2 2 0 1 0-2-2v8a2 2 0 1 0 2-2H4a2 2 0 1 0 2 2"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-command"><code>icon.key.command</code></a></td><td><code class="cl-tokens__value cl-tokens__value--long">M6 12V4a2 2 0 1 0-2 2h8a2 2 0 1 0-2-2v8a2 2 0 1 0 2-2H4a2 2 0 1 0 2 2</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: Command.</td></tr>
+<tr id="den-icon-key-shift"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5 13.5 8h-3v5.5h-5V8h-3z"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-shift"><code>icon.key.shift</code></a></td><td><code class="cl-tokens__value">M8 2.5 13.5 8h-3v5.5h-5V8h-3z</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: Shift.</td></tr>
+<tr id="den-icon-key-option"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5H6l4 7h3.5M9.5 4.5h4"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-option"><code>icon.key.option</code></a></td><td><code class="cl-tokens__value">M2.5 4.5H6l4 7h3.5M9.5 4.5h4</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: Option.</td></tr>
+<tr id="den-icon-key-control"><td class="cl-tokens__spec"><svg class="cl-icon" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10 8 5.5l4.5 4.5"/></svg></td><td><a class="cl-tokens__name" href="#den-icon-key-control"><code>icon.key.control</code></a></td><td><code class="cl-tokens__value">M3.5 10 8 5.5l4.5 4.5</code><br><span class="cl-tokens__type">svg</span></td><td>Keycap glyph: Control.</td></tr>
+</tbody></table></div>
+
+<!-- cl:generated tokens end -->
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  Back to top
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../composed/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Composed prototype">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Composed prototype
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../changelog/" class="md-footer__link md-footer__link--next" aria-label="Next: Changelog">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Changelog
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.tabs", "navigation.footer", "navigation.top", "toc.follow", "search.suggest", "search.highlight", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../js/checklist.js"></script>
+      
+        <script src="../../js/pcb-bom.js"></script>
+      
+        <script src="../../js/lightbox.js"></script>
+      
+        <script src="../../js/pcb-viewer.js"></script>
+      
+        <script src="../../js/flex-viewer.js"></script>
+      
+        <script src="../../js/component-library.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,943 @@
+{
+  "about": "Every file of the component library section, except this manifest. Paths are relative to the site's docs folder.",
+  "library": "2026.12.12 · revision 7",
+  "count": 156,
+  "files": [
+    {
+      "path": "assets/component-library/.gitattributes",
+      "bytes": 164,
+      "sha256": "f431d2ed4489af1a5265818fcdf7f9f345507ee74118e399a4ae2121d1e73bf0",
+      "origin": "authored"
+    },
+    {
+      "path": "assets/component-library/captures.json",
+      "bytes": 39551,
+      "sha256": "1b2b423bf9fa052314c6d8eb2cecf6e816d3a8344a6380bce160dd9861b9ca90",
+      "origin": "authored"
+    },
+    {
+      "path": "assets/component-library/captures/button/anatomy.webp",
+      "bytes": 13104,
+      "sha256": "b885917210706e1491133854cde4cf977be1977458be85d41f080be3ff7c28c7",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/button/five-kinds.webp",
+      "bytes": 35590,
+      "sha256": "e167ae509caad0610899f737dfef1d24dbcc8300e7e6ab6b1533d3d3c0c39810",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/button/send-lifecycle.webp",
+      "bytes": 18794,
+      "sha256": "9edaf0564b72cfc6051c5bf649205871c064eb4892e0edfe88fd627b0adc5bdd",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/button/states.webp",
+      "bytes": 43060,
+      "sha256": "16669a9c8478fceaeb8daa2bb37f7714749084dffbba84c0f2baa16cbffe8e0c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/chat/phone.webp",
+      "bytes": 12106,
+      "sha256": "8bdddacbfe31f132489b592fd16d00e964f5883209dbb6ac0510719d01103460",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/chat/replies.webp",
+      "bytes": 30302,
+      "sha256": "d993781617d0b01869cac3f47be320c156a9c1d4221a01d05b0c293b18e67974",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/chat/transcript.webp",
+      "bytes": 13574,
+      "sha256": "e2ecf66296f7d341f8d663780fb255d7477957fff468a1a96a368affe08f49b8",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/chat/waiting.webp",
+      "bytes": 34332,
+      "sha256": "f0c21a8e1b937a5249d6a1571171d91fbe72b3f8f52bcfd4ca59cff81480fae9",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/choices/checkbox-rows.webp",
+      "bytes": 93600,
+      "sha256": "84b0fac4ae9a6c9a301bfed1a26fc31ac575ebadfc4c1af0c391bfd94c5422fe",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/choices/chips.webp",
+      "bytes": 16406,
+      "sha256": "3c7283c19495d62b0e2dae9f3c1cd5ddc66a624e55063fb713cba221797f9364",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/choices/select.webp",
+      "bytes": 11586,
+      "sha256": "a7424a08fd224b01f84c7b9fd4a9505bb444c33264b4b15216001aeaae887a8e",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/choices/states.webp",
+      "bytes": 44160,
+      "sha256": "21dc21256deb45d898a161a7fa5ccc24d8f689eeff94df9277fc8d977a6881a0",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/composed/arrive.webp",
+      "bytes": 66670,
+      "sha256": "a1cf550f844663d7840dbdfa750ee8c151310bfbc00e6efb8be00cb94879bc05",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/composed/controls-open.webp",
+      "bytes": 75634,
+      "sha256": "79a24dec1a59f5ce7b80591cd6b49b0fb0fe363d6664651802d3ddea63b45990",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/composed/phone-sheet.webp",
+      "bytes": 37920,
+      "sha256": "c15bbb23e4897bf3235542d0736628b75b3f03813db6966049601c8ee1ebb482",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/composed/phone.webp",
+      "bytes": 34144,
+      "sha256": "dc236504bc03cba7d1fc1458c165344c0c0a377304b137930fd4a10b98c4723d",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/detail/fixture.webp",
+      "bytes": 16346,
+      "sha256": "d907c3a1f1d94105d2110bb75a88f3fd512f5d02fc0833bfdcea661f6a44e105",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/detail/pages.webp",
+      "bytes": 24106,
+      "sha256": "a85243934459a5997e9a75586c4608bc8ae0193778d9ea8a1c5c3aa9d3405f81",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/detail/picture.webp",
+      "bytes": 16678,
+      "sha256": "74b85118ae930566290045bb278579eb8510c7be70af28f15b1c2b9290f18614",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/detail/station.webp",
+      "bytes": 17038,
+      "sha256": "49c94fe846ea6787852bdc3575d4d7fc232a6f4595a935311c3f75a0617ff536",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/device-blocks/aim.webp",
+      "bytes": 8718,
+      "sha256": "50e7e2a7c580ebc4ce27aa0f10eda0d6ef57979cb36f21f1634367b04c3bb4f9",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/device-blocks/device.webp",
+      "bytes": 21964,
+      "sha256": "67951491aca6997431b028652cc604831fe79caf7aaf5597b7f8fced2f64dfe0",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/device-blocks/setup.webp",
+      "bytes": 20018,
+      "sha256": "778a51860439d72898a8e962eddfd7ea72e69696aab3b49836dfe4cefda8554e",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/el1-fixture/drawer.webp",
+      "bytes": 11706,
+      "sha256": "fc17cff208cb50f9a73a2770e337cc21e9cd17ccd4ccf7147697941dcbc358e5",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/el1-fixture/housing.webp",
+      "bytes": 10342,
+      "sha256": "bf2e86f2611b0123ab37672c29c5ce733bcd82c62fa2e96be065ae977e07712b",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/el1-fixture/ring-and-spot.webp",
+      "bytes": 108708,
+      "sha256": "e195d5edb144fdc5fea676e4cd47fc2166532578e15796301c89641ce9839166",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/el1-fixture/states.webp",
+      "bytes": 12744,
+      "sha256": "7980098037089451821f64404737307d8baee9fd546b9e092054644031de1721",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/fixture-row/anatomy.webp",
+      "bytes": 15618,
+      "sha256": "ba944a34cdbde2bc63fcae248ac9469fcfa50f92f53575471b3fa8de1f94e8d6",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/fixture-row/kinds.webp",
+      "bytes": 22642,
+      "sha256": "49903a5de92757de2d021b5c78c959b87a72dbcfe554b8f51475f93b57f8e625",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/fixture-row/phone.webp",
+      "bytes": 9004,
+      "sha256": "249dde8ef3347bd481bc74d8a451b0e05e44a8486bf9e23e06e3031a7a500827",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/fixture-row/states.webp",
+      "bytes": 17226,
+      "sha256": "32d81d864c3e6c1bac3a94c27955c968bb025c6a7c7d02e1a82fe34853ea3662",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/foundations/colour-ladder.webp",
+      "bytes": 40586,
+      "sha256": "108bb7493bd365333ce0def958537af2633ea95bbb0ee738e4480107e607eb3f",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/foundations/motion-springs.webp",
+      "bytes": 51720,
+      "sha256": "3c8305e061cb2832b7a7e747779d5bd57737a300c71f6fea9f0e8fe66d8c30ff",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/foundations/spacing-and-hits.webp",
+      "bytes": 32284,
+      "sha256": "89e60a00dc5501f740c63543e8aae0b8d4a1fbe4a85cedc7449fb81d432bc6bd",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/foundations/state-layer.webp",
+      "bytes": 34776,
+      "sha256": "03a8fd593cf23e5044fe096a34f5db959d3c06dd75b168aa15a5be17f45a3b62",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/foundations/text-and-surfaces.webp",
+      "bytes": 50350,
+      "sha256": "08c486404c40fb96cca6e36feaa25da9fda1dafb6ee1b8ad0c8bc3b7b1ef626c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/foundations/type-scale.webp",
+      "bytes": 24810,
+      "sha256": "613ec673d47f146f86971d9c9eaccb0f72703851f1c84b32a7f32b2dd83a1043",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/graph/connectors.webp",
+      "bytes": 125876,
+      "sha256": "7d0ca6120733185215760656790125f4c8496bc4079606432fcf3a9d683c4e9c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/graph/node-states.webp",
+      "bytes": 34438,
+      "sha256": "ac76fdbc9355c65114eb39a2eb55faf52b5322ffbdb128e32d1dd7064a77ab11",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/graph/phone-strip.webp",
+      "bytes": 31898,
+      "sha256": "4fdfcc03c55d94618b3b4b6cd040d6683ebdff2426f4912278321cc24a98e5fd",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/graph/rail.webp",
+      "bytes": 98814,
+      "sha256": "6c6c555c75fd931cc68124278d23b64d75961006915c799cea655c72ae05c8a1",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/hue-scan-fixture/desktop-editor.webp",
+      "bytes": 92270,
+      "sha256": "316fc26e4547a54b115e106d68fb1eac604af4873960cac3d2ba035b67dbda9e",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/hue-scan-fixture/phone-editor.webp",
+      "bytes": 22596,
+      "sha256": "6c364a5c994f9144dd8e853dac386493e2511e9c46a2a338596ec1fc8f1c66e3",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/navigation/back.webp",
+      "bytes": 17410,
+      "sha256": "e4d4bedc5e7bfb603669b86b28d5fce073c0622d9f613999d5153027ba9c11d0",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/navigation/phone.webp",
+      "bytes": 20226,
+      "sha256": "7b46f771a9f44fd8144af5a55d579f86380b7d418902fcc3ba7f1354cd9de2ee",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/navigation/place-button.webp",
+      "bytes": 100916,
+      "sha256": "24a21e0faa462193028c975e36881f16cbac3045a2f4a6f3e2d0faadd783acf5",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/navigation/top-band.webp",
+      "bytes": 62906,
+      "sha256": "37d0509a6ed304fbcd18ec1a2db3824af8ff724b8a6c9f69d161326b33f4ee6c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/navigation/tray-tabs.webp",
+      "bytes": 22014,
+      "sha256": "22aa249763fa35edc6ba945bd24eb1c18137dd72816fbc80a19746b45d7bd802",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/notices/app-notice.webp",
+      "bytes": 26260,
+      "sha256": "ec81fbbaab44abaf5e87928fed7c0f832a08c90a7f2863c0712da913fdc57124",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/notices/caption-note-notice.webp",
+      "bytes": 44296,
+      "sha256": "17dba9e1b2fd16dedcd2eaf1e6eb10719dc8c80bdc0fc39bf8120371e05e5d33",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/notices/empty-states.webp",
+      "bytes": 27536,
+      "sha256": "0de099677900852b916ad45302f822e79e41e5b347aeef547c93e8058203812b",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/notices/keycaps.webp",
+      "bytes": 26282,
+      "sha256": "758ef72c360fa33c23a3992a2ce6db8a8e985e86e9259a4efe7f221a9a2cac62",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/notices/tag-and-dot.webp",
+      "bytes": 44046,
+      "sha256": "0394323a4436de082ddbf2694f2235375d10b1a74c33197dea596c0a436ce6ea",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/rows/disclosure.webp",
+      "bytes": 30564,
+      "sha256": "1cd367224791a3e6b76501a47a55d98f22dc5211327559ebd6e9bda5ec0a2dd7",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/rows/dividers-heads.webp",
+      "bytes": 31702,
+      "sha256": "5c9c04db27b321eba0a02a6140fd4147b6cec93589551fc4f2ddd700dd3766b9",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/rows/key-value.webp",
+      "bytes": 33338,
+      "sha256": "10a4499aa61540c33e1cadfedab4615bd99ba77d96ea3e4ddb576ba1d8e7a115",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/rows/strips.webp",
+      "bytes": 20184,
+      "sha256": "148477619bba8a278ea2659d427137b20a6a6da467ab236becf0dd8a7ff2cbd4",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-aim/aim-gesture.webp",
+      "bytes": 171066,
+      "sha256": "39eb75901e71c909337e7a080d0da2daa0947b648826005d4cbd10716ae3a7cc",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-aim/shared-model.webp",
+      "bytes": 94886,
+      "sha256": "8fb174d6f9f0d0d8da3498d9daaec9f9ba7b9260a6a7bb8f36c0dbc72e08b1b9",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-aim/spot-beam.webp",
+      "bytes": 178094,
+      "sha256": "8ef7b0d6c48226e3e73759effc624ec06db462c6592675f5e05057a5fa8e8333",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-aim/zone-painter.webp",
+      "bytes": 104292,
+      "sha256": "387b9d0203f6cb4a9ebc2c46bb03c456adad5ae05297c9186f6cd8822268fbab",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-camera/camera-view.webp",
+      "bytes": 64380,
+      "sha256": "6acd6bdb284da525c6e659ceeabbe3dd0a983c2b9235d1d17bcdd1cb6557b0cb",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-camera/lens-preview.webp",
+      "bytes": 82440,
+      "sha256": "1a04267069c63f09a50c0f325198a2eafc582527ff8e57db7757647a41f87d19",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-camera/room-surface.webp",
+      "bytes": 94442,
+      "sha256": "395b67438df63807981afb27aec8c55de7699d1c0131b2c2402a18d940e0d518",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-camera/status-line.webp",
+      "bytes": 75112,
+      "sha256": "335353e70ba11451a95b09b37318b026db9803cb4c6a49b7127b71be36c93645",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-fixture/glyphs.webp",
+      "bytes": 105954,
+      "sha256": "63dc6f9da3f695ebc65ecf195461357069d1ba157d66957b13d5e60c9ea01ef3",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-fixture/level-drag.webp",
+      "bytes": 205836,
+      "sha256": "718de40f321a8a27e914098f488d56e641e8c187ead5869ecbd12f991da53553",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-fixture/light.webp",
+      "bytes": 123770,
+      "sha256": "54a901537c76ab7095335731dfd105242c6b8a062ab0d4e93ce9ee58d8db2798",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-fixture/ring-at-rest.webp",
+      "bytes": 150890,
+      "sha256": "181fc00949bf221d631beca2b5700a6e96871e7792b0afc635969c6da76a3bf0",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-label/anatomy.webp",
+      "bytes": 83750,
+      "sha256": "2f591192052696e54f17b353f26ade559f6479835209213dc90ce989e6400318",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-label/live.webp",
+      "bytes": 99816,
+      "sha256": "13648d8495bda25e21a9ed83a536b3bc1b4c3413d7a851afcc95bce1125513e2",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-label/phone.webp",
+      "bytes": 55612,
+      "sha256": "b9a0d8c784e9940b3f95a8215a4c1f30ccd5979004119185b4078f7f9823a2d8",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-label/states.webp",
+      "bytes": 163774,
+      "sha256": "a738ee4ce3e517fbbff39ae3539f9dd0c5e8ed1816b9918de5fb178a7c266232",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-label/tones.webp",
+      "bytes": 131566,
+      "sha256": "5ef3a81da33e8aad9dcf9fe4141c005118b4daa9bd15d673b4a293f72f40aabe",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-sensing/live.webp",
+      "bytes": 130574,
+      "sha256": "6be5a675c5fe7a4ead45d253059275ceaa2b51c04ddec78d762c2de5643aa125",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-sensing/person.webp",
+      "bytes": 101026,
+      "sha256": "37235891195bbe945a7083a5cd8f3363ed13c3180f14c098fa6c46efddbfb17d",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-sensing/phone.webp",
+      "bytes": 58956,
+      "sha256": "6fd7c806c5d2f98bbe7f7b1386679462c0cb3f691e10844d69c3d174fc54e09c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-sensing/pulse-sequence.webp",
+      "bytes": 156192,
+      "sha256": "7dd19af268aecc10ba3d321f3cd6dbe7c022f882302c8f15e19c203facf4dc32",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/scan-sensing/sensor-marks.webp",
+      "bytes": 197260,
+      "sha256": "f28e820698e3d9a83111f51c061b49eed1daf01ac1654e83dc7df26a04d3c9e2",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/segmented/anatomy.webp",
+      "bytes": 29596,
+      "sha256": "3cff5d3f2339aa40025ce16284f388b0fe9d9cb3daceda57d37e06a245457ee7",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/segmented/live.webp",
+      "bytes": 53508,
+      "sha256": "d88af2afc7290b038f9e9eb8fcef4ddc62a70bd09fee6c7f6fa817f5d7c70cfb",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/segmented/phone.webp",
+      "bytes": 22954,
+      "sha256": "511d6abdf74d8625e97166521564fabed27367c1526523163a1c29ed7dc9e78c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/segmented/states.webp",
+      "bytes": 43970,
+      "sha256": "4a0db493b3838568dc7d752dbd6cdbe4e30edea2a243f4ef3ad50833ed3995ec",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/slider/anatomy.webp",
+      "bytes": 26832,
+      "sha256": "8f2f3220218f0268e996e86e2112d419c355a48f28e05347b32e4967a994ce4e",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/slider/live.webp",
+      "bytes": 8334,
+      "sha256": "15cf3988ed2e301023ab5dcf78f7203e6d7cf4ba5b6c598452dc3a924cd77ef0",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/slider/phone.webp",
+      "bytes": 5486,
+      "sha256": "227d2c8bb1f4d75de16f5d88c50577c59674cfe7f8881cb064c8958fdeb9eb38",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/slider/states.webp",
+      "bytes": 34054,
+      "sha256": "c9ffc084ab3db846644af9247d222752902493f55896660dc8e89083480633fc",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/slider/warmth.webp",
+      "bytes": 13112,
+      "sha256": "159a773b4c3e91d7eb5590dceeac6c3ac47bf2a9e778ee2741d47e6e854552c4",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/status/busy-timing.webp",
+      "bytes": 29928,
+      "sha256": "ce0fb3e20e99e68f90ddbc5d4f880409efcb54d568ecc38df032673f8bf793c1",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/status/line-anatomy.webp",
+      "bytes": 25498,
+      "sha256": "8e12d4b28b6e20bef64919089b3324b175953941ebbac3e8e9c8c459d774f0f3",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/status/receipt-undo.webp",
+      "bytes": 45298,
+      "sha256": "e0d30efdaf86db896ef2c7fef89e011c88718e5151536179ce11b933b946108a",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/status/states.webp",
+      "bytes": 38818,
+      "sha256": "3e071688fdac12307ec8655aa208a14970792c4ff84dd4ee9cd42d004afaca2d",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/switch/anatomy.webp",
+      "bytes": 25280,
+      "sha256": "2bdda78578715e1862da3fce729d99d21ae41f4c0c303d38ffde9aa424e310ac",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/switch/lifecycle.webp",
+      "bytes": 23390,
+      "sha256": "52d1063dccf7c9021ab32e88cf76047ca3fe2d4d4033bc88b25a9c4fd14a5ff6",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/switch/live.webp",
+      "bytes": 20422,
+      "sha256": "a3988d20f71482cea848a6d14d311ae38e6517e111c2d7f125376425e463f59a",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/switch/phone.webp",
+      "bytes": 9480,
+      "sha256": "e92f8577f9ac15384f4c467890333dc5f566c19adf2b14c0b09fd0c3426d70fe",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/switch/states.webp",
+      "bytes": 42922,
+      "sha256": "c5f28810d13b72349d4fc0c164ee63428cf8f4b4e7469320f9a8d080035bd24d",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/text-field/composer.webp",
+      "bytes": 14440,
+      "sha256": "ca43fcb07a90d324b36cc2fe062297abbdf17d6fdd7e4be344b93467147e512c",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/text-field/field.webp",
+      "bytes": 24444,
+      "sha256": "955e8d3b5e26cf115025ad71ab7d29a0819e21e276d6366b9c5582d9b1915945",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/text-field/phone.webp",
+      "bytes": 15334,
+      "sha256": "58893b2be5a0d2086cc1445182b16c00321435ffdf536f8c4b3dae1908e14673",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/text-field/states.webp",
+      "bytes": 37602,
+      "sha256": "4dfa2b84cffbbb093122757f4e3cda98432b72ed4d7b070bded36f360d3af68e",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/tray/app-shell.webp",
+      "bytes": 55314,
+      "sha256": "515b7d6d810f1ab0fdefbbd17439706102ef0bb9020b129987a627df65ab4105",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/tray/el1-header.webp",
+      "bytes": 13512,
+      "sha256": "7b2ee9e49d0a588dd23f0a5f3601f9b58e2c3d06c8b3191437601747b8396883",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/tray/sheet.webp",
+      "bytes": 39548,
+      "sha256": "393cc4abbb976426adbafc89b90d926f3c9d3146f7ac7aa5b4dd5e539b14d957",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/tray/tray.webp",
+      "bytes": 91122,
+      "sha256": "a4f3d749a5c9781857ca928848261bb3b7cb22d33e113a4acf2e42e35a22b0d2",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/view-menu/corners.webp",
+      "bytes": 52156,
+      "sha256": "2d8bd126681d741b456afbf5d19980acd9cc3fd3ee72c5103614b6ef4b7e3528",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/view-menu/gestures-keys.webp",
+      "bytes": 113088,
+      "sha256": "29333fa0032afb7172a23cdffc20e6193af225ac19fdbad4519cd08894e7d94b",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/view-menu/phone.webp",
+      "bytes": 31878,
+      "sha256": "bc3fb62826c0fd3da7e28c17e43fd2bf0e656ba173749129afa20f301d8db24d",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/captures/view-menu/view-menu.webp",
+      "bytes": 112418,
+      "sha256": "b901f87ba479d31cb448a15c9d889df56bfc8be0dfe4c4746d9d6b5e865d23b9",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/fonts/OFL.txt",
+      "bytes": 4477,
+      "sha256": "1dc6255c3f36ba15736d427a9ee527608a297797255369926ca6952ecc7a781c",
+      "origin": "authored"
+    },
+    {
+      "path": "assets/component-library/fonts/geist-latin-ext.woff2",
+      "bytes": 16512,
+      "sha256": "824f485b5d26e2f2da3c2b236132ece1bc8e4e43373452950bb0e40548b4313f",
+      "origin": "font"
+    },
+    {
+      "path": "assets/component-library/fonts/geist-latin.woff2",
+      "bytes": 29400,
+      "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1",
+      "origin": "font"
+    },
+    {
+      "path": "assets/component-library/fonts/geist-mono-latin-ext.woff2",
+      "bytes": 14696,
+      "sha256": "1a189eb997c3e2ece68373e387afaec9e8617424186c4b1ab3cff7c54ba6223b",
+      "origin": "font"
+    },
+    {
+      "path": "assets/component-library/fonts/geist-mono-latin.woff2",
+      "bytes": 23128,
+      "sha256": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc",
+      "origin": "font"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-0300.webp",
+      "bytes": 187584,
+      "sha256": "0acb1a35e9e2c96589a92812f1b9bdc34965b7bb8c11408f178c9eb08378339f",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-0710.webp",
+      "bytes": 187556,
+      "sha256": "af494bc598b4b437ee1b8a40870f13a3fde77383c10f0c4c7dd60ad2f1076c1a",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-0900.webp",
+      "bytes": 188006,
+      "sha256": "569c621701266c8fa0a328bd927e8213ccc9fae96d919163e2e5c892ec624875",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-1020.webp",
+      "bytes": 188130,
+      "sha256": "efd224ea76727554424dc4c97fdbe9a3cbfb74b611181b6cfe1999f58c61492f",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-1160.webp",
+      "bytes": 184800,
+      "sha256": "fe5cf0ebd275459684ed2e90b4125dbbb83c0e94578ce168bf149155dbde8f4e",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-1310.webp",
+      "bytes": 185026,
+      "sha256": "959bb3f045f1fc87f3c935753f08ce2aad5a5150877c500374e68a6b097a95e9",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/pulse/switch-door-2100.webp",
+      "bytes": 187260,
+      "sha256": "43e69e0772af998c93cc8c597b83cb13773929124aa8c453fc00f13d938d7733",
+      "origin": "capture"
+    },
+    {
+      "path": "assets/component-library/tokens.css",
+      "bytes": 13007,
+      "sha256": "5f78c5f754c6269c13f8a154859e1d973cb667d2473640305d045554510e8364",
+      "origin": "generated"
+    },
+    {
+      "path": "assets/component-library/tokens.json",
+      "bytes": 54276,
+      "sha256": "7aa9523c3da26574c9dea47afe80a71eea5173d19b2ffbed1263f0557d351e7b",
+      "origin": "generated"
+    },
+    {
+      "path": "component-library/.gitattributes",
+      "bytes": 150,
+      "sha256": "2e4b6927a1cfbb1ed653bfed4e931efb53cbf051ddca1f773b7a6226a41f293e",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/.pages",
+      "bytes": 879,
+      "sha256": "d337d52f31d551ea17384ffa8bf04efbec8ac5f51ccbc015ca9a6171770b1d9e",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/button.md",
+      "bytes": 9852,
+      "sha256": "900d16775f1a77a12bb6ea3b461afa166fe65b3e99682d923a76aaea6f203156",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/changelog.md",
+      "bytes": 7093,
+      "sha256": "928900d4e7d4fa117d6509765ea10a0a1640d89120e89977f4def3d1e2127116",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/chat.md",
+      "bytes": 6791,
+      "sha256": "6691ea3b38442465aba017507fc1063d71e8b3c46bda252bd05c5a3d1c0f1419",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/choices.md",
+      "bytes": 8170,
+      "sha256": "0eeaff0cc019f29489047fd780b0998a2c6088e81582a800300e0de95c57b7a9",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/composed.md",
+      "bytes": 4129,
+      "sha256": "92ed64c62b97898230299ee6549f5497f4bd061832a813ed02eda6e08a5c2357",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/detail.md",
+      "bytes": 7121,
+      "sha256": "04e32640ea7b9e37211d17bf21a720fce41d6aab590ba68682708abf0e824a20",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/device-blocks.md",
+      "bytes": 6679,
+      "sha256": "20e979a0440ec92a4710a6b5f5c944e1ea91f24b89c1e80ce86b434507b9294d",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/el1-fixture.md",
+      "bytes": 7698,
+      "sha256": "f4d62972d5b3e6aef24e60c5092aa0a130e84cb2f310ea87f5e6321c45d4329d",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/fixture-row.md",
+      "bytes": 6326,
+      "sha256": "3a2d46e7f1cd777df60a1b80e75c0cc8b84856698b81c44b24085733e155d8c8",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/foundations.md",
+      "bytes": 15407,
+      "sha256": "f8aa11c6ea5863be79fb938d3bc90c99a118dfd1729a25cc9d738fe7fa0cb2bb",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/graph.md",
+      "bytes": 7567,
+      "sha256": "214f2359e0f57ccf0f268ec74da28907c0f80c5438673f90d4e366620ad3d69a",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/hue-scan-fixture.md",
+      "bytes": 4766,
+      "sha256": "9eda8b86f1f84fbc01cfb8ab2be2d129df38e19105206d458aa528f599fb5b90",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/index.md",
+      "bytes": 6339,
+      "sha256": "9de58c180e5b26fee93e4fcdb00566774bc20a86fa3c8db305abbae4bb5180e6",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/navigation.md",
+      "bytes": 7942,
+      "sha256": "29036d9c20c5100a320bea3e49deaf17d96cfb0f9f8bdaf336028e3b870a68c4",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/notices.md",
+      "bytes": 8152,
+      "sha256": "7a917093c6e6e984a0606c65db7855ca8eaafc2f3ffb94b3bbf36b88bc0fef57",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/rows.md",
+      "bytes": 6792,
+      "sha256": "02b1241098e03f9ad33fa70668671d087b7f91de56adb3eae9ae01a6cefd6720",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/scan-aim.md",
+      "bytes": 6143,
+      "sha256": "44492e0a4213f8e7628ccdc6c485714c243e4623aa8cb76b8fcc2a52046ce451",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/scan-camera.md",
+      "bytes": 6941,
+      "sha256": "30cd763987d844f2d5e2ae71786c27f035ad47177c8f7e71bce239fca0d33f02",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/scan-fixture.md",
+      "bytes": 7002,
+      "sha256": "b12eab88ee37df65052c197fa642bd7d17a0824e843125501ded03c32e043608",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/scan-label.md",
+      "bytes": 8228,
+      "sha256": "6f154b15649e14ce38d9a5fae1e9cca4750a42ed75c85ff53c4cd8d6f22fda9d",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/scan-sensing.md",
+      "bytes": 12174,
+      "sha256": "cc9766c3c4a7903b25c0fc09e502209698df16b97060017dc393d2836c2e99d1",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/segmented.md",
+      "bytes": 8014,
+      "sha256": "37b14f45275e3ba3aef7062d0b0e22039814505dbd809dd82161318cdcca502d",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/slider.md",
+      "bytes": 9086,
+      "sha256": "3e6552c494fc2aea856fb4fbfce13d8b278a88ed8d987409d0dd1e351a0cbfb5",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/status.md",
+      "bytes": 9213,
+      "sha256": "b614a43ac3faaea9b520556056663717098b06512c9232ccfcb2a11950b7248a",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/switch.md",
+      "bytes": 9563,
+      "sha256": "c2cc6d811ea132f34d5f4e371bfd5ff3078d9be61003e921efb1f75f1c5da1c7",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/text-field.md",
+      "bytes": 7381,
+      "sha256": "6d67073f5190569867791c1e98a74e85d641754c98a3e1e055697fc94e138bd4",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/tokens.md",
+      "bytes": 119124,
+      "sha256": "5597e6e88fcdf52d8c0887f6d3d7b3d5c63232810c754b78fdee05f49a9b5e83",
+      "origin": "generated"
+    },
+    {
+      "path": "component-library/tray.md",
+      "bytes": 7774,
+      "sha256": "e2db9342352337615c894be4711b9e68c11a127c20c9677149d926e34ee131fb",
+      "origin": "authored"
+    },
+    {
+      "path": "component-library/view-menu.md",
+      "bytes": 7122,
+      "sha256": "91841e6100de6960580b0eb46283266affa3c285bea7acdbedcf03b60ce03865",
+      "origin": "authored"
+    }
+  ]
+}

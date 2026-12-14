@@ -1,0 +1,291 @@
+/* PCB Explorer (/pcb-explorer/). Loads after the shared shell (assets/site/site.css)
+   and uses only its tokens: --field, --panel-*, --fg-*, --line, --edge*, --link,
+   --ice, --glass, --sans, --mono, --ease, --gutter. Everything here is scoped
+   under .pcbx. Layer colours repeat Doc 9's board palette (stylesheets/pcb.css)
+   so a board looks the same in the chapter, on /hardware/ and here. */
+
+.pcbx {
+  --pcbx-board: #111316;
+  --pcbx-edge: #a1a1a1;
+  --pcbx-cu-f: #d9834f;
+  --pcbx-cu-b: #6fa3c7;
+  --pcbx-in1: #7fb89a;
+  --pcbx-in2: #c9a24c;
+  --pcbx-in3: #7fa9b8;
+  --pcbx-in4: #c97f9e;
+  --pcbx-in5: #a79fcf;
+  --pcbx-in6: #6fb8b8;
+  --pcbx-mask: #b48ce0;
+  --pcbx-silk: #f2f2f2;
+  --pcbx-fab: #8f8f8f;
+  --pcbx-drawing: #b8d8ff;
+  --pcbx-app-h: max(600px, calc(100svh - 150px));
+  display: flex; flex-direction: column; min-height: 100svh; background: var(--field); color: var(--fg-0);
+}
+.pcbx [hidden] { display: none !important; }
+
+/* ---- Intro ---- */
+.pcbx-intro { padding: 12px var(--gutter) 20px; display: grid; gap: 8px; max-width: 1100px; }
+.pcbx-intro h1 { margin: 0; font-weight: 500; font-size: clamp(32px, 3.2vw, 46px); line-height: 1.02; letter-spacing: -0.025em; }
+.pcbx-lede { margin: 0; max-width: 62ch; font-size: 16px; line-height: 1.5; color: var(--fg-2); text-wrap: pretty; }
+.pcbx-meta { margin: 0; }
+@media (min-width: 1100px) {
+  .pcbx-intro { max-width: none; grid-template-columns: auto minmax(0, 64ch); align-items: end; column-gap: 48px; row-gap: 6px; padding-bottom: 16px; }
+  .pcbx-intro h1 { grid-row: 1 / span 2; align-self: center; }
+}
+
+/* ---- App grid: catalog | stage | inspector ---- */
+.pcbx-app {
+  display: grid; grid-template-columns: 264px minmax(0, 1fr) minmax(320px, 380px);
+  height: var(--pcbx-app-h); border-top: 1px solid var(--edge); border-bottom: 1px solid var(--edge);
+}
+
+.pcbx-catalog { border-right: 1px solid var(--line); overflow-y: auto; overscroll-behavior: contain; padding: 16px 12px 24px var(--gutter); }
+.pcbx-catalog__list { display: flex; flex-direction: column; gap: 20px; }
+.pcbx-fam { display: flex; flex-direction: column; gap: 4px; }
+.pcbx-fam__label { margin: 0 0 4px; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+.pcbx-board {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 4px; width: 100%; min-height: 44px;
+  padding: 10px 12px; text-align: left; color: var(--fg-0); background: transparent;
+  border: 1px solid transparent; border-radius: 0; cursor: pointer;
+  transition: background-color 120ms var(--ease), border-color 120ms var(--ease);
+}
+.pcbx-board:hover { background: rgba(255, 255, 255, 0.04); }
+.pcbx-board[aria-pressed="true"] { background: rgba(255, 255, 255, 0.07); border-color: var(--edge-hover); }
+.pcbx-board__name { font-size: 15px; font-weight: 500; line-height: 1.3; }
+.pcbx-board__rev { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--fg-3); }
+
+/* Status: luminance and line style, never red or green. Ice marks the one
+   board that is live on a bench. */
+.pcbx-status {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px; border-radius: 999px;
+  font-family: var(--mono); font-size: 10px; line-height: 1.6; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--fg-1); border: 1px solid var(--edge-hover); white-space: nowrap;
+}
+.pcbx-status[data-status="built"] { color: var(--ice); border-color: rgba(184, 216, 255, 0.6); }
+.pcbx-status[data-status="built"]::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--ice); }
+.pcbx-status[data-status="design"] { color: var(--fg-2); border-style: dashed; }
+.pcbx-status[data-status="archive"] { color: var(--fg-3); border-style: dotted; }
+
+/* ---- Stage ---- */
+.pcbx-stage { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.pcbx-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+.pcbx-bar__title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
+.pcbx-bar__board { font-size: 16px; font-weight: 500; }
+.pcbx-rev { min-width: 0; max-width: 100%; }
+.pcbx-rev select {
+  min-height: 36px; max-width: 100%; padding: 0 30px 0 10px; border-radius: 0;
+  font: inherit; font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--fg-0); background: var(--panel-2); border: 1px solid var(--edge);
+}
+.pcbx-rev select:disabled { opacity: 1; color: var(--fg-2); }
+.pcbx-bar__tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.pcbx-bar__zoom { display: inline-flex; gap: 6px; }
+
+.pcbx-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: var(--glass); color: var(--fg-1);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer;
+  text-decoration: none; list-style: none; user-select: none;
+}
+.pcbx-btn::-webkit-details-marker { display: none; }
+.pcbx-btn:hover { background: rgba(255, 255, 255, 0.08); opacity: 1; color: var(--fg-0); }
+.pcbx-btn--icon { width: 36px; padding: 0; font-size: 16px; letter-spacing: 0; }
+.pcbx-btn--quiet { border-color: transparent; background: transparent; color: var(--fg-2); }
+
+.pcbx-seg { display: inline-flex; border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 2px; gap: 2px; }
+.pcbx-seg__btn {
+  min-height: 30px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--fg-1); cursor: pointer;
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+}
+.pcbx-seg__btn[aria-pressed="true"] { background: var(--fg-0); color: #000; }
+.pcbx-seg__btn:disabled { cursor: default; opacity: 0.45; }
+
+.pcbx-pop { position: relative; }
+.pcbx-pop[open] > summary { background: rgba(255, 255, 255, 0.1); color: var(--fg-0); }
+.pcbx-pop__body {
+  position: absolute; z-index: 20; top: calc(100% + 6px); right: 0; min-width: 240px; max-height: min(60vh, 420px); overflow: auto;
+  display: flex; flex-direction: column; gap: 2px; padding: 8px;
+  background: rgba(10, 10, 10, 0.92); border: 1px solid var(--edge);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+}
+.pcbx-check { display: flex; align-items: center; gap: 10px; min-height: 36px; padding: 0 6px; font-size: 14px; color: var(--fg-1); cursor: pointer; }
+.pcbx-check:hover { background: rgba(255, 255, 255, 0.05); }
+.pcbx-check input { width: 16px; height: 16px; margin: 0; accent-color: var(--fg-0); }
+.pcbx-check.is-error { color: var(--fg-3); text-decoration: line-through; }
+.pcbx-swatch { width: 14px; height: 8px; background: currentColor; flex: none; }
+
+.pcbx-groups { flex-basis: 100%; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pcbx-groups__label { margin-right: 4px; }
+.pcbx-chip {
+  min-height: 32px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--edge); background: transparent; color: var(--fg-1);
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer;
+}
+.pcbx-chip:hover { background: rgba(255, 255, 255, 0.06); }
+.pcbx-chip[aria-pressed="true"] { border-color: var(--fg-0); color: var(--fg-0); }
+
+.pcbx-canvas-wrap { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: var(--field); }
+.pcbx-canvas { position: absolute; inset: 0; touch-action: none; cursor: crosshair; }
+.pcbx-canvas.is-panning { cursor: grabbing; }
+.pcbx-canvas:focus-visible { outline: 1px solid var(--link); outline-offset: -3px; }
+.pcbx-svg { display: block; width: 100%; height: 100%; }
+.pcbx-loading { position: absolute; left: 16px; bottom: 16px; padding: 8px 12px; font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; color: var(--fg-1); background: var(--glass); border: 1px solid var(--edge); }
+.pcbx-render-caption { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); line-height: 1.5; }
+.pcbx-hint { margin: 0; padding: 8px 16px; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 10px; line-height: 1.5; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); }
+
+/* ---- Board drawing ---- */
+.pcbx-substrate { fill: var(--pcbx-board); }
+.pcbx[data-view="rendered"] .pcbx-substrate { display: none; }
+.pcbx-render { pointer-events: none; }
+.pcbx-layer { color: var(--fg-2); }
+.pcbx-layer.is-far { opacity: 0.32; }
+.pcbx-layer[data-layer="Edge_Cuts"] { color: var(--pcbx-edge); }
+.pcbx-layer[data-layer="Edge_Cuts"] path { vector-effect: non-scaling-stroke; stroke-width: 1px; }
+.pcbx-layer[data-layer="F_Cu"], .pcbx-swatch[data-layer="F_Cu"] { color: var(--pcbx-cu-f); }
+.pcbx-layer[data-layer="B_Cu"], .pcbx-swatch[data-layer="B_Cu"] { color: var(--pcbx-cu-b); }
+.pcbx-layer[data-layer="In1_Cu"], .pcbx-swatch[data-layer="In1_Cu"] { color: var(--pcbx-in1); }
+.pcbx-layer[data-layer="In2_Cu"], .pcbx-swatch[data-layer="In2_Cu"] { color: var(--pcbx-in2); }
+.pcbx-layer[data-layer="In3_Cu"], .pcbx-swatch[data-layer="In3_Cu"] { color: var(--pcbx-in3); }
+.pcbx-layer[data-layer="In4_Cu"], .pcbx-swatch[data-layer="In4_Cu"] { color: var(--pcbx-in4); }
+.pcbx-layer[data-layer="In5_Cu"], .pcbx-swatch[data-layer="In5_Cu"] { color: var(--pcbx-in5); }
+.pcbx-layer[data-layer="In6_Cu"], .pcbx-swatch[data-layer="In6_Cu"] { color: var(--pcbx-in6); }
+.pcbx-layer[data-kind="mask"], .pcbx-swatch[data-kind="mask"] { color: var(--pcbx-mask); }
+.pcbx-layer[data-kind="mask"] { opacity: 0.4; }
+.pcbx-layer[data-kind="silk"], .pcbx-swatch[data-kind="silk"] { color: var(--pcbx-silk); }
+.pcbx-layer[data-kind="fab"], .pcbx-swatch[data-kind="fab"],
+.pcbx-layer[data-kind="courtyard"], .pcbx-swatch[data-kind="courtyard"] { color: var(--pcbx-fab); }
+.pcbx-layer[data-kind="material"], .pcbx-swatch[data-kind="material"] { color: var(--pcbx-drawing); }
+.pcbx-layer[data-kind="material"] path { vector-effect: non-scaling-stroke; stroke-width: 1px; stroke-dasharray: 5 4; fill: none; }
+.pcbx-layer[data-kind="holes"] { color: #000; }
+.pcbx-swatch[data-kind="holes"] { color: #000; outline: 1px solid var(--fg-3); }
+.pcbx-swatch[data-kind="edge"] { color: var(--pcbx-edge); }
+
+/* Highlights: hover is white, the pinned part ice, its string or net a softer ice. */
+.pcbx-hl { pointer-events: none; }
+.pcbx-mark__pad, .pcbx-mark__shape { vector-effect: non-scaling-stroke; }
+.pcbx-mark.is-hover .pcbx-mark__pad { fill: rgba(255, 255, 255, 0.28); stroke: #ffffff; stroke-width: 1.5px; }
+.pcbx-mark.is-pinned .pcbx-mark__pad { fill: rgba(184, 216, 255, 0.45); stroke: var(--ice); stroke-width: 2px; }
+.pcbx-mark.is-set .pcbx-mark__pad { fill: rgba(184, 216, 255, 0.2); stroke: rgba(184, 216, 255, 0.75); stroke-width: 1px; }
+.pcbx-mark__pad.is-far { fill-opacity: 0.1; stroke-dasharray: 3 2; }
+.pcbx-mark__box { fill: none; vector-effect: non-scaling-stroke; stroke-width: 1px; stroke-dasharray: 4 3; }
+.pcbx-mark.is-hover .pcbx-mark__box { stroke: rgba(255, 255, 255, 0.7); }
+.pcbx-mark.is-pinned .pcbx-mark__box { stroke: var(--ice); }
+.pcbx-mark__shape { fill: rgba(184, 216, 255, 0.35); stroke: var(--ice); stroke-width: 2px; }
+.pcbx-mark.is-hover .pcbx-mark__shape { fill: rgba(255, 255, 255, 0.22); stroke: #ffffff; }
+.pcbx-mark__shape.is-line { fill: none; stroke-width: 3px; stroke-linecap: round; stroke-linejoin: round; }
+.pcbx-mark__shape.is-annulus { stroke-width: 1px; }
+.pcbx-mark__shape.is-area { fill: rgba(184, 216, 255, 0.12); stroke-width: 1.5px; stroke-dasharray: 6 4; }
+.pcbx-mark.is-hover .pcbx-mark__shape.is-line { fill: none; }
+
+/* Hover summary near the pointer. */
+.pcbx-tip {
+  position: absolute; z-index: 10; pointer-events: none; display: flex; flex-direction: column; gap: 2px;
+  max-width: min(320px, calc(100% - 32px)); padding: 10px 12px;
+  font-size: 14px; line-height: 1.4; color: var(--fg-1);
+  background: rgba(0, 0, 0, 0.72); border: 1px solid var(--edge); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.pcbx-tip strong { font-weight: 500; color: var(--fg-0); }
+.pcbx-tip__meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-2); }
+
+/* ---- Inspector ---- */
+.pcbx-inspector { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--panel-1); border-left: 1px solid var(--line); }
+.pcbx-render-source { flex: none; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.pcbx-render-source summary { cursor: pointer; color: var(--fg-1); font-size: 14px; }
+.pcbx-render-source[open] summary { margin-bottom: 10px; }
+.pcbx-detail { display: flex; flex-direction: column; gap: 14px; padding: 18px 20px 20px; }
+.pcbx-eyebrow { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+.pcbx-dot { width: 6px; height: 6px; border-radius: 999px; background: var(--fg-2); }
+.pcbx-detail[data-mode="pinned"] .pcbx-dot { background: var(--ice); }
+.pcbx-title { margin: 0; font-weight: 500; font-size: 22px; line-height: 1.2; letter-spacing: -0.015em; color: var(--fg-0); overflow-wrap: anywhere; }
+.pcbx-revline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: -4px 0 0; }
+.pcbx-revline__rev { font-family: var(--mono); font-size: 12px; letter-spacing: 0.04em; color: var(--fg-1); }
+.pcbx-sec { display: flex; flex-direction: column; gap: 6px; }
+.pcbx-sec__label { margin: 0; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-3); }
+.pcbx-p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--fg-1); text-wrap: pretty; }
+.pcbx-lead { color: var(--fg-1); }
+.pcbx-note { color: var(--fg-2); font-size: 14px; }
+.pcbx-small { font-size: 13px; }
+.pcbx-hintline { margin: 0; font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--fg-3); }
+.pcbx-ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--fg-1); }
+.pcbx-facts { margin: 0; display: grid; grid-template-columns: 104px minmax(0, 1fr); gap: 8px 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 1.45; }
+.pcbx-facts dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-3); padding-top: 2px; }
+.pcbx-facts dd { margin: 0; color: var(--fg-1); min-width: 0; overflow-wrap: anywhere; }
+.pcbx-facts--receipt { border-top: 0; padding-top: 0; }
+.pcbx-mono { font-family: var(--mono); font-size: 12px; }
+.pcbx-pads { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 2px; }
+.pcbx-pads li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 8px; align-items: baseline; }
+.pcbx-pads__n { font-family: var(--mono); font-size: 12px; color: var(--fg-3); }
+.pcbx-pads__none, .pcbx-pads__more { color: var(--fg-3); font-size: 13px; }
+.pcbx-link {
+  padding: 0; border: 0; background: none; color: var(--link); cursor: pointer; text-align: left;
+  font: inherit; font-size: 14px; text-decoration: underline; text-decoration-color: rgba(0, 114, 245, 0.4); text-underline-offset: 3px;
+}
+.pcbx-link:hover { color: #3b93ff; }
+.pcbx-net { font-family: var(--mono); font-size: 12px; overflow-wrap: anywhere; }
+.pcbx-refs { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+.pcbx-refs--to { margin-top: 2px; }
+.pcbx-ref { font-family: var(--mono); font-size: 13px; }
+.pcbx-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+
+/* Parts list */
+.pcbx-parts { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px 24px; border-top: 1px solid var(--edge); }
+.pcbx-search { display: flex; flex-direction: column; gap: 6px; }
+.pcbx-search input {
+  min-height: 40px; padding: 0 12px; border-radius: 0; font: inherit; font-size: 15px; color: var(--fg-0);
+  background: var(--panel-2); border: 1px solid var(--edge);
+}
+.pcbx-search input::placeholder { color: var(--fg-3); }
+.pcbx-parts__count { margin: 0; }
+.pcbx-parts__list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; }
+.pcbx-item {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 10px; align-items: baseline; width: 100%; min-height: 40px;
+  padding: 9px 4px; text-align: left; color: var(--fg-0); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; font: inherit;
+}
+.pcbx-item:hover { background: rgba(255, 255, 255, 0.04); }
+.pcbx-item[aria-current="true"] { background: rgba(184, 216, 255, 0.08); border-inline-start: 2px solid var(--ice); padding-inline-start: 2px; }
+.pcbx-item__ref { font-family: var(--mono); font-size: 12px; color: var(--fg-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pcbx-item__title { font-size: 14px; line-height: 1.35; color: var(--fg-1); }
+
+/* ---- No-JS catalog ---- */
+.pcbx-static { padding: 8px var(--gutter) 0; max-width: 1100px; }
+.pcbx-static__note { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: var(--fg-1); }
+.pcbx-static-family h2 { margin: 32px 0 8px; font-family: var(--mono); font-weight: 400; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
+.pcbx-static-board { padding: 14px 0; border-top: 1px solid var(--line); }
+.pcbx-static-board h3 { margin: 0 0 6px; font-size: 18px; font-weight: 500; }
+.pcbx-static-board p { margin: 0 0 8px; font-size: 15px; line-height: 1.5; color: var(--fg-2); max-width: 70ch; }
+.pcbx-static-revs { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.5; color: var(--fg-2); }
+.pcbx-static-preview { font-family: var(--mono); font-size: 12px; }
+
+/* ---- Narrower screens: catalog across the top ---- */
+@media (max-width: 1099px) {
+  .pcbx-app { grid-template-columns: minmax(0, 1fr) minmax(300px, 360px); grid-template-rows: auto minmax(0, 1fr); height: auto; }
+  .pcbx-catalog { grid-column: 1 / -1; border-right: 0; border-bottom: 1px solid var(--line); padding: 12px var(--gutter); overflow-x: auto; overflow-y: visible; }
+  .pcbx-catalog__list { flex-direction: row; gap: 24px; }
+  .pcbx-fam { flex: none; }
+  .pcbx-fam .pcbx-board { width: auto; min-width: 200px; }
+  .pcbx-stage { height: max(520px, calc(100svh - 200px)); }
+  .pcbx-inspector { max-height: max(520px, calc(100svh - 200px)); }
+}
+
+/* ---- Phones: one column, board first ---- */
+@media (max-width: 759px) {
+  .pcbx-app { display: flex; flex-direction: column; }
+  .pcbx-catalog { padding: 10px 16px; }
+  .pcbx-catalog__list { gap: 16px; }
+  .pcbx-fam .pcbx-board { min-width: 180px; }
+  .pcbx-stage { height: auto; }
+  .pcbx-canvas-wrap { flex: none; height: 58svh; min-height: 300px; }
+  .pcbx-bar { position: relative; padding: 10px 16px; }
+  .pcbx-btn, .pcbx-seg__btn, .pcbx-chip { min-height: 44px; }
+  .pcbx-btn--icon { width: 44px; }
+  .pcbx-rev select { min-height: 44px; }
+  .pcbx-pop { position: static; }
+  .pcbx-pop__body { right: 16px; max-width: calc(100vw - 32px); }
+  .pcbx-inspector { max-height: none; border-left: 0; border-top: 1px solid var(--edge); overflow: visible; }
+  .pcbx-tip { display: none !important; }
+  .pcbx-item { min-height: 44px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pcbx-board { transition: none; }
+}
