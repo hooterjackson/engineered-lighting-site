@@ -1,41 +1,51 @@
 nav:
-  - notebook.md
-  - bom-checklist.md
-  - 00b-ai-native-workflow.md
-  # The component library is reference, not part of the build sequence, so it sits
-  # with the unnumbered pages above the chapters. Its own .pages orders the section.
-  - component-library
-  - Understand the choices:
-      - 01-how-we-got-here.md
-      - 02-choosing-the-motors.md
-  # Inside each build section the sidebar follows BUILD order, not letter
-  # order: 3c's bus proof happens between stage 2 and stage 3. The letters
-  # are accession order (3a and 3b were published first) and never change
-  # once live.
-  - Build the gimbal:
-      - 03-build-the-gimbal.md
-      - 03c-prove-the-bus.md
-      - 03a-wire-the-bench.md
-      - 03b-print-the-frame.md
-  # 4a/4b are the connector-level companions to Doc 4's stages, same
-  # pattern as 3a. Letters are accession order and never change.
-  - Build the bench:
-      - 04-full-fixture-bench.md
-      - 04a-wire-the-zones.md
-      - 04b-wire-the-spotlight.md
-  - Aim it, then program it:
-      - 05-teach-it-to-aim.md
-      - 06-message-contract.md
-      - 07-building-the-software.md
-  - Make it permanent:
-      - 08-build-the-fixture.md
-  # Docs 9 and 10 are the manufactured hardware: the integrated SMD board that
-  # replaces Doc 8's hand-soldered protoboards, and the flexible circuits that
-  # replace the wire between them. They close the reading sequence, so the group
-  # stays last; awesome-pages' "..." must remain after it.
-  - Understand the boards:
-      - 09-understand-the-pcb.md
-      - 09a-pcb-build-bom.md
-      - 10-the-flex-circuits.md
-      - PCB Explorer: pcb-explorer/
-  - ...
+  # The notebook shares the front pages' navigation: Vision · Hardware · Software
+  # are the top-level tabs on every Material page (navigation.tabs). The chapters
+  # live under Hardware and the component library under Software; each tab's first
+  # entry is its front page. A tab's sidebar lists only that tab's pages.
+  - Vision: vision/
+  - Hardware:
+      - Boards and docs: hardware/
+      - notebook.md
+      - bom-checklist.md
+      - 00b-ai-native-workflow.md
+      - Understand the choices:
+          - 01-how-we-got-here.md
+          - 02-choosing-the-motors.md
+      # Inside each build section the sidebar follows BUILD order, not letter
+      # order: 3c's bus proof happens between stage 2 and stage 3. The letters
+      # are accession order (3a and 3b were published first) and never change
+      # once live.
+      - Build the gimbal:
+          - 03-build-the-gimbal.md
+          - 03c-prove-the-bus.md
+          - 03a-wire-the-bench.md
+          - 03b-print-the-frame.md
+      # 4a/4b are the connector-level companions to Doc 4's stages, same
+      # pattern as 3a. Letters are accession order and never change.
+      - Build the bench:
+          - 04-full-fixture-bench.md
+          - 04a-wire-the-zones.md
+          - 04b-wire-the-spotlight.md
+      - Aim it, then program it:
+          - 05-teach-it-to-aim.md
+          - 06-message-contract.md
+          - 07-building-the-software.md
+      - Make it permanent:
+          - 08-build-the-fixture.md
+      # Docs 9 and 10 are the manufactured hardware: the integrated SMD board that
+      # replaces Doc 8's hand-soldered protoboards, and the flexible circuits that
+      # replace the wire between them. They close the reading sequence, so the group
+      # stays last; awesome-pages' "..." must remain after it, inside Hardware, so a
+      # new chapter lands in the Hardware tab.
+      - Understand the boards:
+          - 09-understand-the-pcb.md
+          - 09a-pcb-build-bom.md
+          - 10-the-flex-circuits.md
+          - PCB Explorer: pcb-explorer/
+      - ...
+  # The component library is reference for the den app's software, so it sits
+  # under Software. Its own .pages orders the section.
+  - Software:
+      - The loop and its status: software/
+      - component-library
