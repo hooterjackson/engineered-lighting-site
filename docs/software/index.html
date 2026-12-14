@@ -86,6 +86,17 @@
       <span class="label label--meta">Simple view · eight steps in a loop</span>
     </div>
     <p class="sw-p">The loop watches the room, works out what light each person needs, gives each of them that light, checks the result and learns. Then the camera sees the room in its new light, and it goes round again. It is being built in a den in Victoria.</p>
+    <p class="sw-p">Follow the arrows from See the room: the first four steps work out what each person needs, the last four give each of them that light, and each step’s mark says how much of it runs today.</p>
+    <!-- The loop: drawn by tools/diagrams/software_diagrams.py (see DIAGRAMS.md there) at
+         three widths the browser picks between. No photos, people, scans or place names. -->
+    <figure class="diagram">
+      <picture>
+        <source media="(max-width: 640px)" srcset="../assets/site/diagrams/software-loop-phone.svg" width="340" height="690">
+        <source media="(max-width: 1100px)" srcset="../assets/site/diagrams/software-loop-medium.svg" width="760" height="420">
+        <img src="../assets/site/diagrams/software-loop-wide.svg" width="1144" height="528" loading="lazy" alt="The eight steps as one loop, each with its mark. Perception, steps 1 to 4: See the room, works today; Spot people and things, Follow each person and Understand what each needs, each partly built. Light, steps 5 to 8: Plan the light and Change the lights, partly built; Check the result, not built yet; Learn from you, partly built. From step 8 an arrow leads back to step 1.">
+      </picture>
+      <figcaption class="label">The loop · <a href="../assets/site/diagrams/software-loop-wide.svg" style="display: inline">Open full size</a></figcaption>
+    </figure>
     <ol class="steps">
       <li class="step">
         <span class="step__n">01</span>
@@ -141,13 +152,6 @@
       <li><strong>Two people, two lights: the goal.</strong> A bright pool for one person and a soft glow for the other, at the same time. Today, two or more people in the den get ordinary room light.</li>
       <li><strong>No names needed.</strong> It is designed to tell people apart as anonymous A and B, without knowing who anyone is. Naming someone would be their choice.</li>
     </ul>
-    <!-- The Simple view as drawn, with its photos (owner's go-ahead for people and
-         camera frames, 2026-11-02; faces blurred, AI edits tagged, no place names).
-         Link target once the architecture page is hosted: /software/architecture/#simple -->
-    <figure class="diagram" data-privacy="owner-approved">
-      <a href="../assets/site/diagrams/software-simpleview-dark.png" aria-label="Open the Simple view drawing at full size"><img src="../assets/site/diagrams/software-simpleview-dark.png" width="2536" height="2566" loading="lazy" alt="The Simple view as drawn: the eight steps in a loop, each with a camera picture of what it handles, faces blurred, and its status today. The pictures for steps 6 and 7 are tagged AI-edited."></a>
-      <figcaption class="label">Simple view · eight steps, as drawn · photos from the owner's apartment, not the den · faces blurred, AI-edited pictures tagged</figcaption>
-    </figure>
   </section>
 
   <section id="ladder" class="sw-sec" aria-labelledby="ladder-h">
@@ -156,6 +160,17 @@
       <span class="label label--meta">Sheet A14 · the order to build</span>
     </div>
     <p class="sw-p">Each rung builds one part into today's loop, behind a gate written before the rung starts. The numbers in the gates are targets set before the work, not measured results.</p>
+    <p class="sw-p">These are the parts that run the loop: perception first, then light, then the record underneath, each tagged with the rung on the ladder that builds it.</p>
+    <!-- The parts: drawn by tools/diagrams/software_diagrams.py (see DIAGRAMS.md there) at
+         three widths the browser picks between. No photos, people, scans or place names. -->
+    <figure class="diagram">
+      <picture>
+        <source media="(max-width: 640px)" srcset="../assets/site/diagrams/software-parts-phone.svg" width="340" height="1109">
+        <source media="(max-width: 1100px)" srcset="../assets/site/diagrams/software-parts-medium.svg" width="760" height="513">
+        <img src="../assets/site/diagrams/software-parts-wide.svg" width="1144" height="579" loading="lazy" alt="The parts that run the loop, each with its mark and the rung that builds it. Perception: Sense, partly built, metering at rung 7; Detect and align, partly built, rungs 1 and 2; Tracks, not built yet, rung 3; Person bundles, not built yet, rung 5; Need, not built yet, rungs N2 and 6. Each person's state goes to the coordinator. Light: Measure light, not built yet, rung 7; Light model, partly built, rung 8; Coordinator, partly built, rung 9; Actuation, partly built, rung 11; Verify, not built yet, rung 10. Underneath, the record: Record and replay, partly built, rungs R and 0; A small gold set, not built yet, rungs N1 and 4; Correction attribution, partly built, rung 12.">
+      </picture>
+      <figcaption class="label">The parts · <a href="../assets/site/diagrams/software-parts-wide.svg" style="display: inline">Open full size</a></figcaption>
+    </figure>
     <ol class="rungs">
       <li class="rung"><span class="rung__n">R</span><span class="rung__name">Recording capability</span><span class="mark mark--not">Not built yet</span><span class="rung__gate">Keep single-person den sessions with checked capture timing, cutting any stretch with a second person in view. Waits on the owner's decision about what may be kept.</span></li>
       <li class="rung"><span class="rung__n">0</span><span class="rung__name">Record and replay</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Keep what today's loop writes, and replay every logged decision to the same scene.</span></li>
@@ -174,20 +189,6 @@
       <li class="rung"><span class="rung__n">11</span><span class="rung__name">Hand the bulbs to the coordinator</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">Only if it needs fewer corrections by hand per occupied hour than today's <code>den_lighting</code>.</span></li>
       <li class="rung"><span class="rung__n">12</span><span class="rung__name">Correction attribution</span><span class="mark mark--partly">Partly built</span><span class="rung__gate">When someone corrects a light, work out which part of the loop got it wrong.</span></li>
     </ol>
-    <!-- People-free export from the architecture build (no camera frames, checked
-         2026-11-02). Link target once the architecture page is hosted:
-         /software/architecture/#sheet-a14 -->
-    <figure class="diagram">
-      <a href="../assets/site/diagrams/software-ladder-drawing-dark.png" aria-label="Open the build ladder drawing at full size"><img src="../assets/site/diagrams/software-ladder-drawing-dark.png" width="2468" height="1460" loading="lazy" alt="The build ladder as drawn on sheet A14: the loop's thirteen parts in three rows, perception, light, and the record underneath, each with its state today and the rung that builds it."></a>
-      <figcaption class="label">Sheet A14 · the loop, and the rung that builds each part · as drawn</figcaption>
-    </figure>
-    <!-- The architecture's title block and key, exported without its photo note
-         (people-free, no place names; checked 2026-11-02). Link target once the
-         architecture page is hosted: /software/architecture/ -->
-    <figure class="diagram">
-      <a href="../assets/site/diagrams/software-titleblock-nophotos-dark.png" aria-label="Open the title block and key at full size"><img src="../assets/site/diagrams/software-titleblock-nophotos-dark.png" width="2536" height="1882" loading="lazy" alt="The architecture's title block and key: revision B, a draft of 27 October 2026 covering sheets A1 to A14, three notes on what the set is and how to read it, and the key to the people, line styles and status marks used on every sheet."></a>
-      <figcaption class="label">How to read the sheets · title block and key · as drawn</figcaption>
-    </figure>
   </section>
 
   <section id="next" class="sw-sec" aria-labelledby="next-h">
@@ -214,7 +215,6 @@
       <h2 id="parts-h">Every part</h2>
       <span class="label label--meta">Detailed view · sheets A1–A14</span>
     </div>
-    <p class="sw-p">The architecture is drawn on fourteen sheets. Sheet A1, the whole loop on one sheet, is below. The others are not published yet, apart from the build-ladder drawing from A14 above.</p>
     <ol class="sheets">
       <li><span class="sheet__id">A1</span><span>One closed loop between people and light</span></li>
       <li><span class="sheet__id">A2</span><span>What runs each part, on which machine, how fast</span></li>
@@ -231,14 +231,6 @@
       <li><span class="sheet__id">A13</span><span>Score the light people live with, then find the link that failed</span></li>
       <li><span class="sheet__id">A14</span><span>Eight problems, what each costs, and the order to build</span></li>
     </ol>
-    <!-- Sheet A1 as drawn, with its photos (owner's go-ahead for people and camera
-         frames, 2026-11-02; faces blurred, three AI edits tagged; place names in its
-         labels replaced with neutral ones for this export only). Link target once the
-         architecture page is hosted: /software/architecture/#ov-h -->
-    <figure class="diagram" data-privacy="owner-approved">
-      <a href="../assets/site/diagrams/software-a1-overview-dark.png" aria-label="Open sheet A1 at full size"><img src="../assets/site/diagrams/software-a1-overview-dark.png" width="2536" height="4392" loading="lazy" alt="Sheet A1 as drawn: the whole loop on one sheet. Perception runs along the top from the room's cameras to a separate person state for A and for B, the light side runs back along the bottom through the coordinator, actuation and verify, and slow loops for calibration, teaching, learning and evaluation sit underneath. Each box has a picture of what it handles; faces are blurred and three pictures are tagged AI-edited."></a>
-      <figcaption class="label">Sheet A1 · the whole loop on one sheet, as drawn · photos from the owner's apartment; the den appears only as a scan · faces blurred, AI-edited pictures tagged</figcaption>
-    </figure>
   </section>
 
   <section id="chapters" class="sw-sec" aria-labelledby="chapters-h">
